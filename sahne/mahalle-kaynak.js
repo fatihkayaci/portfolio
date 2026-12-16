@@ -11,7 +11,7 @@ let tohum = 5; const R = () => (tohum = (tohum * 1664525 + 1013904223) >>> 0) / 
 
 const IS = document.querySelector('main').dataset.is;   // iş sayfasındaysak binanın adı
 let r; try { r = new T.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance' }); } catch (h) {   // 3D açılmıyorsa sabit resim
-  const i = new Image(); i.className = 'yedek'; i.alt = ''; i.src = new URL(`../img/bina-${IS || 'ada'}.webp`, import.meta.url); kutu.append(i); throw h;
+  const i = new Image(); i.className = 'yedek'; i.alt = ''; i.src = new URL(`../img/bina-${IS || 'ada'}.webp?v=2`, import.meta.url); kutu.append(i); throw h;
 }
 r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping;
 const sc = new T.Scene(); sc.background = new T.Color();
@@ -84,7 +84,7 @@ const YOL = sekil(15.8, 15.8, 2.2).getSpacedPoints(400).map(v => new T.Vector3(v
   for (let i = 0; i < n; i++) { const k = Math.floor(i / n * 400), a = YOL[k], b = YOL[k + 1]; m.position.set(a.x, .02, a.z); m.lookAt(b.x, .02, b.z); m.updateMatrix(); im.setMatrixAt(i, m.matrix); }
   im.receiveShadow = true; sc.add(im);
 }
-[[-3.6, 3.7, '#efd9ae'], [3.6, 3.7, '#b5cb8e'], [3.6, -3.7, '#eec9b6'], [-3.6, -3.7, '#c9c0ae']].forEach(([x, z, c]) => blok(sc, 6.1, .1, 6, c, x, 0, z, .5));
+[[-3.6, 3.7, '#a9c983'], [3.6, 3.7, '#b5cb8e'], [3.6, -3.7, '#eec9b6'], [-3.6, -3.7, '#c9c0ae']].forEach(([x, z, c]) => blok(sc, 6.1, .1, 6, c, x, 0, z, .5));
 blok(sc, 1.1, .03, 14, '#dccbab', 0, 0, 0, .2); blok(sc, 14, .034, 1.1, '#dccbab', 0, 0, 0, .2);
 
 const bina = {}, lacivert = '#1b2238', sari = '#F2A900';
@@ -121,11 +121,14 @@ const yap = (ad, x, z) => { const g = grup(sc, x, .1, z); g.userData.ad = ad; re
 // ---- Borsa Panel: sütunlu cephe, çatıda mum grafiği, yan cephede dev ekran (örnek veri)
 let grafik; const mumlar = [];
 {
-  const g = yap('borsa', -3.6, 3.7), on = .95, gv = '#3565c4', ac = '#f1f4fb';
+  const g = grup(yap('borsa', 15.2, -3.6), 1.15, 0, -1.05), on = .95, gv = '#3565c4', ac = '#f1f4fb';
+  bina.borsa.position.y = 0; g.scale.setScalar(.75);
   blok(g, 5.3, .14, 4.9, '#cdd5e6', 0, 0, -.3, .1); blok(g, 5, .14, 4.5, ac, 0, .14, -.35, .1);
-  blok(g, 4.6, 3, 3, gv, 0, .28, -.75, .1);
-  [-1.45, 1.45].forEach(x => kup(g, 1, 1.75, .08, herCam(), x, 1.45, on - .18)); kup(g, 1, 2, .08, camM('#bfe0ff', 1.6, '#9fc6d6'), 0, 1.3, on - .18);
-  [-2.05, -.8, .8, 2.05].forEach(x => { blok(g, .5, .14, .5, ac, x, .28, on + .4, .04); sil(g, .17, .2, 2.5, ac, x, .42, on + .4, 20); blok(g, .5, .16, .5, ac, x, 2.9, on + .4, .04); });
+  // sol tarafı bitti, sağ tarafı hâlâ tuğla ve kolon
+  blok(g, 3.2, 3, 3, gv, -.7, .28, -.75, .1); [[2.12, .5], [2.12, -2], [1.1, -2]].forEach(([x, z]) => blok(g, .28, 2.9, .28, '#c9c6be', x, .28, z, .03));
+  for (let j = 0; j < 10; j++) { const n = 5 - (j > 6 ? j - 6 : 0); for (let i = 0; i < n; i++) kup(g, .25, .19, .16, (i + j) % 2 ? '#d9694a' : '#c85c3f', 1 + i * .27, .4 + j * .21, on - .3); }
+  kup(g, 1, 1.75, .08, herCam(), -1.45, 1.45, on - .18); kup(g, 1, 2, .08, camM('#bfe0ff', 1.6, '#9fc6d6'), 0, 1.3, on - .18);
+  [-2.05, -.8, .8, 2.05].forEach((x, i) => { const ac = i > 2 ? '#c9c6be' : '#f1f4fb'; blok(g, .5, .14, .5, ac, x, .28, on + .4, .04); sil(g, .17, .2, 2.5, ac, x, .42, on + .4, 20); blok(g, .5, .16, .5, ac, x, 2.9, on + .4, .04); });
   blok(g, 5, .82, 4.4, ac, 0, 3.06, -.35, .1);
   pano(g, 4.3, .6, (x, w, h) => { x.fillStyle = ac; x.fillRect(0, 0, w, h); yz(x, 'BORSA PANEL', w / 2, h * .76, `900 ${h * .72}px Archivo`, '#1f3f8a'); }, 0, 3.47, 1.87, 0, .8);
   const cz = (x, w, h, t = 0) => {
@@ -142,6 +145,7 @@ let grafik; const mumlar = [];
   };
   const yesil = camM('#2fd08f', .75, '#2fb583'), kirmizi = camM('#ff5d6c', .75, '#e2505f');
   [[.7, 0], [1.05, 0], [.8, 1], [1.3, 0], [1.1, 1], [1.65, 0], [2.1, 0]].forEach(([h, k], i) => {
+    if (i > 4) { [-.1, .1].forEach(a => sil(g, .025, .025, .6, '#b5623a', -1.95 + i * .65 + a, 3.88, -.5 + a, 5)); return; }   // son iki mum daha takılmadı
     const m = grup(g, -1.95 + i * .65, 3.88, -.5), c = k ? kirmizi : yesil; blok(m, .4, h, .4, c, 0, .18, 0, .05); sil(m, .04, .04, h + .5, c, 0, 0, 0, 8); mumlar.push(m);
   });
 }
@@ -254,18 +258,52 @@ let ben;
   [-1, 1].forEach(x => sil(g, .05, .05, .5, '#8d93a3', x, 5.2, 1.1)); blok(g, 3.2, .95, .16, ko, 0, 5.55, 1.1, .06); pano(g, 3, .78, tb, 0, 6.02, 1.2, 0, 1);
   blok(g, .9, .5, .9, '#b9bec9', -.8, 5.26, -1.2, .06);
 }
+// ---- Yapım aşaması: yeni başlayan işler (yarım bina + kule vinç, yanında kazılan temel)
+let vinc2, yuk2, kepce, usta;
+{
+  const X = 15.2, Z = -3.6, bt = '#c9c6be', dm = '#b5623a', is2 = '#d9a441', kr = '#fff4e2';
+  const s2 = duz(sekil(10.2, 9.6, 3.4), '#2a8f8e', -.925); s2.position.x = X; s2.position.z = Z; s2.material = sig.material;
+  blok(sc, 7.6, .5, 7, '#c9a877', X, -1, Z, 2); blok(sc, 7.2, .62, 6.6, '#d9b98a', X, -.62, Z, 1.9);
+  for (let i = 0; i < 6; i++) blok(sc, .3, .09, 1.2, i % 2 ? '#b98552' : '#a9794e', mix(9.8, 11.7, i / 5), -.03, Z, .03);
+  const g = bina.borsa;
+  // iskele
+  for (const x of [1.75, 2.45, 3.15]) for (const z of [.72, 1.12]) sil(g, .028, .028, 2.15, is2, x, 0, z, 6);
+  for (const y of [.65, 1.35]) { blok(g, 1.65, .06, .5, '#b98552', 2.45, y, .92, .02); kup(g, 1.5, .035, .035, is2, 2.45, y + .5, 1.12); } kup(g, .03, 1.15, .03, is2, 2.1, .42, 1.13).rotation.z = .85;
+  // kule vinç
+  const v = grup(g, -1.75, 0, -2.2); blok(v, 1, .3, 1, '#a9a498', 0, 0, 0, .08); for (let i = 0; i < 4; i++) kup(v, .06, 6.6, .06, sari, i & 1 ? .2 : -.2, 3.5, i & 2 ? .2 : -.2);
+  for (let i = 0; i < 12; i++) { const y = .55 + i * .53, a = i % 2 ? .65 : -.65; kup(v, .04, .66, .04, sari, 0, y, .2).rotation.z = a; kup(v, .04, .66, .04, sari, .2, y, 0).rotation.x = a; }
+  vinc2 = grup(v, 0, 6.8, 0); blok(vinc2, .6, .56, .6, sari, 0, -.1, 0, .08); kup(vinc2, 5.2, .1, .1, sari, 1.6, .58, 0); kup(vinc2, 4, .06, .06, sari, 1.4, .88, 0); for (let i = 0; i < 10; i++) kup(vinc2, .04, .4, .04, sari, -.4 + i * .4, .73, 0).rotation.z = i % 2 ? .6 : -.6; blok(vinc2, .6, .5, .5, '#8f8a80', -.85, .12, 0, .06);
+  yuk2 = grup(vinc2, 3, 0, 0); kup(yuk2, .025, 1.5, .025, '#333', 0, -.2, 0); { const c = camM('#2fd08f', .75, '#2fb583'); blok(yuk2, .32, .8, .32, c, 0, -1.75, 0, .04); sil(yuk2, .03, .03, 1.1, c, 0, -1.9, 0, 8); }
+  // yeni açılan temel ve kepçe
+  blok(g, 2.3, .05, 2, '#8a6038', -2, 0, 1.6, .25); blok(g, 1.8, .03, 1.5, '#6d4a2a', -2, .04, 1.6, .2); ekle(new T.ConeGeometry(.62, .6, 14), std('#a0713f', { flatShading: true }), g, -2.9, .3, -.2); ekle(new T.ConeGeometry(.4, .4, 12), std('#8a6038', { flatShading: true }), g, -2.3, .2, -.5);
+  const kp = grup(g, -.25, 0, 2.25); kp.rotation.y = -2.5; [-.3, .3].forEach(x => blok(kp, .2, .26, 1.1, '#2b3148', x, 0, 0, .1)); kepce = grup(kp, 0, .28, 0); blok(kepce, .74, .42, .8, sari, 0, 0, -.1, .1); blok(kepce, .36, .42, .42, '#26304a', -.16, .4, .04, .06); blok(kepce, .4, .06, .46, sari, -.16, .82, .04, .03);
+  const k1 = kup(kepce, .13, .13, 1, sari, .2, .68, .62); k1.rotation.x = -.6; const k2 = kup(kepce, .1, .75, .1, sari, .2, .66, 1.12); k2.rotation.x = -.25; blok(kepce, .36, .24, .28, '#2b3148', .2, .16, 1.2, .05);
+  // tabela, dubalar, usta
+  [-.75, .75].forEach(x => sil(g, .035, .035, 1.15, '#7d5638', 1.9 + x, 0, 2.6, 6)); blok(g, 2, .72, .08, sari, 1.9, .62, 2.6, .03);
+  pano(g, 1.9, .64, (x, w, h) => { x.fillStyle = sari; x.fillRect(0, 0, w, h); yz(x, 'Yapım', w / 2, h * .44, `900 ${h * .36}px Archivo`, lacivert); yz(x, 'aşamasında', w / 2, h * .83, `900 ${h * .36}px Archivo`, lacivert); }, 1.9, .98, 2.65, 0, .75);
+  [[.5, 2.9], [3.1, 2.1], [-.9, 2.95]].forEach(([x, z]) => { blok(g, .26, .04, .26, '#e2604a', x, 0, z, .03); ekle(new T.ConeGeometry(.1, .36, 12), std('#e2604a'), g, x, .2, z); sil(g, .062, .076, .08, kr, x, .18, z, 12); });
+  usta = grup(g, 2.4, 1.41, .92); sil(usta, .12, .16, .46, '#e2604a', 0, .14, 0, 12); kure(usta, .13, '#e7b48e', 0, .74, 0); ekle(new T.SphereGeometry(.16, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), std(sari), usta, 0, .77, 0); sil(usta, .19, .19, .03, sari, 0, .76, .02, 16); [-.07, .07].forEach(x => sil(usta, .045, .045, .18, '#2b3148', x, 0, 0, 6));
+}
 Object.values(bina).forEach(g => g.traverse(o => { if (o.isMesh) o.userData.bina = g.userData.ad; }));
 
+// ---- park: Borsa bitince binası buraya taşınacak
+{
+  const g = grup(sc, -3.6, .1, 3.7), ts = '#e9e2d2', su = new T.MeshStandardMaterial({ color: '#4fb3c4', roughness: .2 });
+  blok(g, .9, .02, 5.6, '#e3d2a8', 0, 0, 0, .2); blok(g, 5.7, .024, .9, '#e3d2a8', 0, 0, 0, .2); sil(g, 1.75, 1.75, .03, '#e3d2a8', 0, 0, 0, 40);
+  sil(g, 1.15, 1.2, .3, ts, 0, .02, 0, 36); sil(g, 1, 1, .02, su, 0, .315, 0, 32); sil(g, .12, .18, .8, ts, 0, .3, 0, 14); sil(g, .5, .2, .16, ts, 0, 1, 0, 24); sil(g, .42, .42, .02, su, 0, 1.15, 0, 24); kure(g, .12, ts, 0, 1.26, 0);
+  [[0, -2.15, 0], [-2.15, 0, Math.PI / 2], [2.15, 0, -Math.PI / 2]].forEach(([x, z, y]) => { const b = grup(g, x, 0, z); b.rotation.y = y; blok(b, 1.2, .07, .4, '#b98552', 0, .32, 0, .03); blok(b, 1.2, .36, .06, '#b98552', 0, .42, -.2, .03); [-.45, .45].forEach(a => blok(b, .07, .32, .34, '#2b3148', a, 0, 0, .02)); });
+  [[-2, 2.1, '#e88fa0'], [2, 2.2, '#f0b23c'], [2.1, -1.7, '#e2604a']].forEach(([x, z, c]) => { for (let i = 0; i < 7; i++) kure(g, .1, i % 3 ? c : '#fff4e2', x + Math.cos(i * 2.4) * .32, .1, z + Math.sin(i * 2.4) * .32); });
+}
 // ---- meydan: ağaçlar, lambalar, insanlar, kediler
 const agac = (x, z, s = 1, c = '#4f9a63') => {
   const g = grup(sc, x, .02, z); g.scale.setScalar(s); g.rotation.y = R() * 6; sil(g, .09, .13, .8, '#7d5638', 0, 0, 0, 8);
   [[0, 1.25, 0, .62], [.34, 1, .16, .42], [-.3, 1.02, -.2, .44]].forEach(([a, b, d, q]) => ekle(new T.IcosahedronGeometry(q, 2), std(c, { flatShading: true }), g, a, b, d));
 };
 const yesil2 = '#6fae5e', pembe = '#e88fa0';
-[[-9.1, 4.4, .95], [-16.9, 0, .95, yesil2], [-16.6, 3.3, .7, pembe], [-9.1, -4.6, 1], [-4.5, 9.15, 1, yesil2], [.4, 9.2, .85], [6, 9.1, 1], [9.15, 5, .95, yesil2], [9.1, -.6, 1.1], [9.1, -5.6, .95], [4.5, -9.1, 1, yesil2], [-2.6, -9.1, 1.1], [-1.15, 1.2, .8, pembe], [1.15, -1.2, .85, pembe]].forEach(a => agac(...a));
+[[-9.1, 4.4, .95], [-16.9, 0, .95, yesil2], [-16.6, 3.3, .7, pembe], [-9.1, -4.6, 1], [-4.5, 9.15, 1, yesil2], [.4, 9.2, .85], [6, 9.1, 1], [9.15, 5, .95, yesil2], [9.1, -.6, 1.1], [9.1, -5.6, .95], [4.5, -9.1, 1, yesil2], [-2.6, -9.1, 1.1], [-1.15, 1.2, .8, pembe], [-5.7, 1.7, .9], [-1.9, 5.8, .75, yesil2], [-5.6, 5.5, .8, pembe], [1.15, -1.2, .85, pembe]].forEach(a => agac(...a));
 const lm = camM('#ffcf87', 5, '#fff3d6');
 [[-1.1, 6.4], [1.1, -6.4], [6.4, -1.1], [-6.4, -1.1], [1.15, 1.2], [-1.15, -1.2]].forEach(([x, z]) => { sil(sc, .04, .06, 1.7, '#2b3148', x, 0, z, 8); ekle(new T.SphereGeometry(.17, 14, 10), lm, sc, x, 1.82, z); });
-const gIsik = [[-3.6, 1.6, 6.4], [3.6, 1.7, 6], [3.8, 1.6, -.6], [-2.6, 2, -.4], [-14.4, 1.5, 3.4], [2.2, 1.5, -12.2], [-3, 1.5, -12.2]].map(p => { const l = new T.PointLight('#ffb566', 0, 8, 1.4); l.position.set(...p); sc.add(l); return l; });
+const gIsik = [[16, 1, -3.1], [3.6, 1.7, 6], [3.8, 1.6, -.6], [-2.6, 2, -.4], [-14.4, 1.5, 3.4], [2.2, 1.5, -12.2], [-3, 1.5, -12.2]].map(p => { const l = new T.PointLight('#ffb566', 0, 8, 1.4); l.position.set(...p); sc.add(l); return l; });
 const insan = (c, s = '#3a2a22') => { const g = grup(); sil(g, .12, .17, .5, c, 0, .12, 0, 12); kure(g, .14, '#e7b48e', 0, .76, 0); kure(g, .145, s, 0, .81, -.02).scale.set(1, .7, 1); [-.07, .07].forEach(x => sil(g, .045, .045, .16, '#2b3148', x, 0, 0, 6)); return g; };
 const YURUR = [[insan('#e2604a'), 0, .3, [0, -6], [0, 6]], [insan('#f5ead6', '#7a4a2c'), .45, .22, [-6, 0], [6, 0]], [insan('#3f78b5'), .7, .26, [.3, 6.2], [.3, -6.2]]];
 const kedi = (x, z, c, ry) => {
@@ -302,7 +340,7 @@ const marti = [0, 1, 2, 3].map(i => {
 });
 
 // ---- ışık: gündüz ve gece
-const gunes = new T.DirectionalLight('#fff', 1); gunes.castShadow = true; gunes.shadow.mapSize.set(2048, 2048); Object.assign(gunes.shadow.camera, { left: -19, right: 15, top: 22, bottom: -16, near: 1, far: 75 }); gunes.shadow.normalBias = .04; gunes.shadow.radius = 3; gunes.position.set(-9, 21, 17);
+const gunes = new T.DirectionalLight('#fff', 1); gunes.castShadow = true; gunes.shadow.mapSize.set(2048, 2048); Object.assign(gunes.shadow.camera, { left: -19, right: 20, top: 22, bottom: -16, near: 1, far: 75 }); gunes.shadow.normalBias = .04; gunes.shadow.radius = 3; gunes.position.set(-9, 21, 17);
 const gok = new T.HemisphereLight('#fff', '#fff', 1); sc.add(gunes, gunes.target, gok); const Rk = c => new T.Color(c);
 const GUN = { d: Rk('#0c4f58'), s: Rk('#1d7c7e'), g: Rk('#fff0d8'), gi: 2.9, h: Rk('#d9f0ff'), hz: Rk('#c79a6a'), hi: .85, o: .28, e: .92 };
 const GEC = { d: Rk('#15304c'), s: Rk('#23546f'), g: Rk('#ffb58a'), gi: 1.15, h: Rk('#7f93dc'), hz: Rk('#3a2f4a'), hi: .95, o: .16, e: 1.08 };
@@ -320,16 +358,16 @@ const DURAK = {
   dost: { x: 2.8, y: 2.5, z: -14.8, u: 31, yaw: .74, el: .34, g: 1, p: 1 },
   cyf: { x: -1.5, y: 3.2, z: -14.8, u: 34, yaw: .98, el: .38, g: 1, p: 1 },
   sophram: { x: 3.5, y: 1.3, z: 4.1, u: 25, yaw: .62, el: .42, g: 1, p: 1 },
-  borsa: { x: -3.5, y: 2.6, z: 3.7, u: 29, yaw: .62, el: .36, g: .85, p: 1 },
   leyla: { x: 3.6, y: 2.9, z: -3.4, u: 29, yaw: .86, el: .36, g: .55, p: 1 },
   sayda: { x: -3, y: 5.4, z: -3.5, u: 43, yaw: .72, el: .3, g: .25, p: 1 },
+  borsa: { x: 15.7, y: 2.3, z: -3.8, u: 28, yaw: .5, el: .36, g: IS ? .85 : .12, p: 1 },
   fatih: { x: -14.4, y: 1.5, z: 1.9, u: 23, yaw: .42, el: .32, g: 0, p: 1 },
   iletisim: { g: 0, p: 0 },
 };
 // iş sayfalarında okudukça binanın başka yanına bakılır
 const YAN = {
   sophram: [{ x: 3.6, y: .9, z: 5.1, u: 18, yaw: .95, el: .5 }, { x: 3.6, y: 2.1, z: 2.8, u: 20, yaw: .35, el: .34 }],
-  borsa: [{ x: -1.7, y: 1.9, z: 3, u: 19, yaw: 1.05, el: .3 }, { x: -3.6, y: 4.3, z: 3.4, u: 21, yaw: .3, el: .45 }],
+  borsa: [{ x: 17.8, y: 1.6, z: -4.6, u: 17, yaw: 1.05, el: .3 }, { x: 16.2, y: 3.3, z: -4.6, u: 18, yaw: .3, el: .45 }],
   leyla: [{ x: 3.4, y: 3.2, z: -2.2, u: 17.5, yaw: .05, el: .58 }, { x: 3.8, y: 4.9, z: -4, u: 22, yaw: 1.15, el: .36 }],
   sayda: [{ x: -3.2, y: 8.2, z: -3.6, u: 32, yaw: .6, el: .24 }, { x: -3, y: 4.4, z: -3.2, u: 34, yaw: 1.05, el: .34 }],
 };
@@ -339,8 +377,8 @@ const hd = { x: 0, y: 2.6, z: 0, u: 71, ox: -.2, oy: 0, yaw: Math.PI / 4, el: .5
 const durak = ad => {
   const d = DURAK[ad], a = W / H, tn = Math.tan(T.MathUtils.degToRad(9)), o = { yaw: Math.PI / 4, el: .56, ...d };
   if (d.u) Object.assign(o, { u: dar ? Math.max(d.u * 1.3, d.u * .9 / a) : Math.max(d.u, d.u * 1.75 / a), ox: dar ? 0 : -.21, oy: dar ? .22 : 0 });
-  else if (dar) Object.assign(o, { x: 0, y: 3, z: 0, u: Math.max(140, 15.8 / (tn * a)), ox: 0, oy: .21 });
-  else Object.assign(o, { x: 0, y: 3.6, z: 0, u: Math.max(89, 25.5 / (tn * a)), ox: -.2, oy: 0 });
+  else if (dar) Object.assign(o, { x: 1.2, y: 3, z: -1.2, u: Math.max(150, 18 / (tn * a)), ox: 0, oy: .21 });
+  else Object.assign(o, { x: 2.6, y: 3, z: -1.2, u: Math.max(94, 27 / (tn * a)), ox: -.2, oy: 0 });
   return o;
 };
 let yer = [];
@@ -402,7 +440,7 @@ const birlestir = (kok, haric = []) => {
     const o = new T.Mesh(g, m); o.castShadow = ilk.castShadow; o.receiveShadow = ilk.receiveShadow; o.userData.bina = ilk.userData.bina; kok.add(o);
   }
 };
-const kisi = YURUR.map(a => a[0]), oynar = [fis, vinc, yuk, ben, ben.userData.kol, ...mumlar];
+const kisi = YURUR.map(a => a[0]), oynar = [vinc2, yuk2, kepce, usta, fis, vinc, yuk, ben, ben.userData.kol, ...mumlar];
 birlestir(sc, [...Object.values(bina), ...kisi, taksi, kurye, vapur, ...marti.map(a => a.g), deniz, ...kopuk]);
 Object.values(bina).forEach(g => birlestir(g, oynar)); [...oynar, ...kisi, taksi, kurye, vapur].forEach(g => birlestir(g, oynar));
 r.shadowMap.autoUpdate = false; let oran = 9, kareNo = 0, sure = 0, say = 0;   // telefon zorlanırsa çözünürlük bir kademe iner
@@ -424,6 +462,7 @@ function kare(ms) {
   ben.userData.kol.rotation.z = -.55 + Math.sin(t * 5) * .28 * (Math.sin(t * .9) > -.3 ? 1 : 0); ben.position.y = .02 + Math.abs(Math.sin(t * 2.5)) * .02;
   if ((sayac = (sayac + 1) % (dar ? 10 : 5)) === 0) grafik(t);
   vinc.rotation.y = Math.sin(t * .22) * .9 - .5; yuk.position.x = 3.6 + Math.sin(t * .31) * 1.1;
+  vinc2.rotation.y = Math.sin(t * .27 + 2) * .8 - .7; yuk2.position.x = 2.7 + Math.sin(t * .37) * .8; kepce.rotation.y = Math.sin(t * .55) * .55; usta.position.x = 2.45 + Math.sin(t * .4) * .5; usta.rotation.y = Math.cos(t * .4) > 0 ? 1.2 : -1.2;
   surdur(taksi, t * .021 + .1, 1); surdur(kurye, t * .034 + .38, -1);
   YURUR.forEach(([o, f, h, a, b]) => { const k = (t * h * .16 + f) % 2, i = k < 1 ? k : 2 - k; o.position.set(mix(a[0], b[0], i), .04 + Math.abs(Math.sin(t * 7 + f * 9)) * .05, mix(a[1], b[1], i)); o.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]) + (k < 1 ? 0 : Math.PI); });
   vapur.position.set(mix(-34, 40, (t * .014 + .56) % 1), Math.sin(t) * .05, -24); vapur.rotation.set(0, Math.PI / 2, Math.sin(t * .8) * .015);
