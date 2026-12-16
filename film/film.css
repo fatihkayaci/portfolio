@@ -19,9 +19,13 @@ body{overflow:hidden}
 #oynat svg{display:block;fill:var(--l)}
 .p2,.oynuyor .p1{display:none}
 .oynuyor .p2{display:inline}
-#cubuk{flex:1;appearance:none;height:24px;background:none;cursor:pointer;margin:0}
+#ses{flex:none;height:46px;border:0;border-radius:30px;padding:0 20px 0 14px;display:flex;align-items:center;gap:8px;background:#2b3a5c;color:var(--k);font:inherit;font-weight:650;cursor:pointer}
+#ses svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ses .h{fill:currentColor}
+#ses[aria-pressed=true] .x,#ses[aria-pressed=false] .d{display:none}
+#cubuk{min-width:0;flex:1;appearance:none;height:24px;background:none;cursor:pointer;margin:0}
 #cubuk::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--s) var(--d,0%),#fff6e455 0)}
 #cubuk::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--s);margin-top:-7px}
 #cubuk::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--s) var(--d,0%),#fff6e455 0)}
 #cubuk::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--s)}
-@media (max-width:700px){.alt,.kapak{bottom:92px}.kumanda{bottom:24px}}
+@media (max-width:700px){.kumanda{gap:12px}#ses{padding:0 14px 0 10px;font-size:.95rem}.alt,.kapak{bottom:92px}.kumanda{bottom:24px}}

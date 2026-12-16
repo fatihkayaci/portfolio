@@ -1,5 +1,6 @@
 // Sophram filmi: çatı kalkar, içeride bir akşam servisi geçer. Derleme: derle.sh
 import { T, karakter, bildirim, kis, ara, mix, gec, geri, rastgele, std, isik, ekle, grup, sekil, blok, kup, sil, kure, torna, yz, yuvar, pano, doku, balon, insan, yuruyus, yurut, birlestir, kur, oynat } from './ortak.js';
+import { sesli } from './ses.js';
 const S = kur(), { sc } = S, R = rastgele(11), YS = '#2c5a47', KR = '#fbf3e4', KI = '#b4532a', SA = '#F2A900', PI = Math.PI;
 sc.background = new T.Color('#15304c');
 
@@ -160,4 +161,4 @@ function kare(t) {
   const bl = (o, a, b) => o.goster(geri(ara(t, a, a + .35)) * (1 - gec(t, b - .25, b))); bl(B.nerede, 6.7, 9.3); bl(B.kayip, 5.4, 7.6); bl(B.kac, 7.2, 9.2); bl(B.siparis, 12.8, 13.8); bl(B.afiyet, 23.2, 24.5); bl(B.alo, 24.5, 26); bl(bGar, 19.05, 20.9); bGar.position.set(garson.position.x, 2.35, garson.position.z); bl(bKur, 30.1, 31.6); bKur.position.set(kurye.position.x, 2.3, kurye.position.z); bl(B.yolda, 35, 37); bl(B.hesap, 41.2, 42.4); B.yolda.position.x = motor.position.x;
   icI.forEach((l, i) => l.intensity = [26, 20, 14, 14][i] * (a > .05 || i === 3 ? mix(.4, 1, a) : .25)); tabela.material.emissiveIntensity = .75 + gec(t, 44, 45) * .25;
 }
-oynat(S, { sure: 47, kamera: KAM, yazilar: YAZI, kare });
+oynat(S, { sure: 47, kamera: KAM, yazilar: YAZI, kare, ses: sesli(document.querySelector('#ses')) });

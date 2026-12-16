@@ -116,20 +116,20 @@ export const kur = () => {
   const sc = new T.Scene(); sc.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .3;
   return { r, sc, cam: new T.PerspectiveCamera(22, 1, 1, 300) };
 };
-export const oynat = ({ r, sc, cam }, { sure, kamera, yazilar, kare }) => {
+export const oynat = ({ r, sc, cam }, { sure, kamera, yazilar, kare, ses }) => {
   const $ = s => document.querySelector(s), kutu = $('.film'), cubuk = $('#cubuk'), dugme = $('#oynat'), yazi = $('.altyazi'); let t = 0, son = 0, oynuyor = false, W, H, n = 0, sonYazi = -1, oran = 9, top = 0, say = 0;
   const boy = () => { W = kutu.clientWidth; H = kutu.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, W < 800 ? 1.6 : 1.75, oran)); r.setSize(W, H, false); ciz(); };
   const ciz = () => {
     let i = 0; while (i < kamera.length - 2 && t >= kamera[i + 1][0]) i++; const a = kamera[i], b = kamera[i + 1], k = gec(t, a[0], b[0]), [x, y, z, u0, yaw0, el] = [1, 2, 3, 4, 5, 6].map(j => mix(a[j], b[j], k));
     const en = W / H, u = u0 * Math.max(1, 1.5 / en * .92), yaw = yaw0 + Math.sin(t * .35) * .035;
     cam.position.set(x + Math.sin(yaw) * Math.cos(el) * u, y + Math.sin(el) * u, z + Math.cos(yaw) * Math.cos(el) * u); cam.lookAt(x, y, z); cam.aspect = en; cam.setViewOffset(W, H, 0, H * .085, W, H);
-    kare(t); if (n++ % 2 === 0 || !oynuyor) r.shadowMap.needsUpdate = true; r.render(sc, cam);
+    kare(t); ses?.kare(t, oynuyor); if (n++ % 2 === 0 || !oynuyor) r.shadowMap.needsUpdate = true; r.render(sc, cam);
     let y2 = yazilar.findIndex(s => t >= s[0] && t < s[1]); if (!kutu.classList.contains('basladi')) y2 = -1; if (y2 !== sonYazi) { sonYazi = y2; yazi.classList.remove('gor'); if (y2 >= 0) { void yazi.offsetWidth; yazi.textContent = yazilar[y2][2]; yazi.classList.add('gor'); } }
     cubuk.value = t; cubuk.style.setProperty('--d', t / sure * 100 + '%');
   };
   const don = ms => { if (!oynuyor) return; const d = ms - son; son = ms; t = Math.min(sure, t + Math.min(.1, d / 1000)); if (d < 200) { top += d; if (++say === 60) { if (top / say > 22 && oran > 1) { oran = Math.max(1, r.getPixelRatio() - .25); boy(); } top = say = 0; } } ciz(); if (t >= sure) { dur(); kutu.classList.add('bitti'); } else requestAnimationFrame(don); };
   const bas = () => { if (t >= sure) t = 0; oynuyor = true; kutu.classList.add('basladi', 'oynuyor'); kutu.classList.remove('bitti'); dugme.setAttribute('aria-label', 'Durdur'); son = performance.now(); requestAnimationFrame(don); };
-  const dur = () => { oynuyor = false; kutu.classList.remove('oynuyor'); dugme.setAttribute('aria-label', 'Oynat'); };
+  const dur = () => { oynuyor = false; ses?.kare(t, false); kutu.classList.remove('oynuyor'); dugme.setAttribute('aria-label', 'Oynat'); };
   const degis = () => oynuyor ? dur() : bas();
   dugme.onclick = degis; $('#sahne').onclick = degis; $('#basla').onclick = () => { bas(); dugme.focus({ preventScroll: true }); }; $('#bastan').onclick = () => { t = 0; bas(); };
   addEventListener('keydown', e => { if (e.code === 'Space' && !e.target.closest('button,a')) { e.preventDefault(); degis(); } });
