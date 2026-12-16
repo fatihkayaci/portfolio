@@ -1,6 +1,7 @@
 // Filmlerin ortak parçaları: malzeme, biçim, insan, oynatıcı
 import * as T from 'three';
 import { RoomEnvironment } from 'ortam';
+import { GLTFLoader } from 'gltf';
 export { T };
 export const kis = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ara = (t, a, b) => kis((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
 export const yum = k => k * k * (3 - 2 * k), gec = (t, a, b) => yum(ara(t, a, b));                     // yumuşak geçiş
@@ -45,6 +46,16 @@ export const balon = (p, yazi, x, y, z, renk = '#fffdf8', yc = '#1b2238', en = 2
   s.goster = k => { s.visible = k > .01; s.scale.set(en * k, en * .344 * k, 1); }; s.goster(0); return s;
 };
 
+// telefona/tablete düşen bildirim: zil, başlık, satır. balon gibi kameraya bakar
+export const bildirim = (p, baslik, satir, en = 3.3) => {
+  const t = doku(760, 250, (c, w, h) => {
+    c.fillStyle = '#151b2c'; yuvar(c, 6, 6, w - 12, h - 42, 44); c.beginPath(); c.moveTo(w / 2 - 26, h - 38); c.lineTo(w / 2, h - 6); c.lineTo(w / 2 + 26, h - 38); c.fill(); c.fillStyle = '#F2A900'; yuvar(c, 34, 38, 132, 132, 34);
+    c.fillStyle = '#151b2c'; c.beginPath(); c.moveTo(66, 130); c.quadraticCurveTo(78, 118, 78, 96); c.bezierCurveTo(78, 62, 122, 62, 122, 96); c.quadraticCurveTo(122, 118, 134, 130); c.closePath(); c.fill(); c.beginPath(); c.arc(100, 136, 11, 0, Math.PI); c.fill(); c.beginPath(); c.arc(100, 68, 7, 0, 7); c.fill();
+    yz(c, baslik, 196, 96, '800 60px Dm', '#fff6e4'); c.font = '600 44px Dm'; yz(c, satir, 196, 156, `600 ${Math.min(44, 44 * 530 / c.measureText(satir).width)}px Dm`, '#b9c4dd');
+  });
+  const s = new T.Sprite(new T.SpriteMaterial({ map: t, depthTest: false, toneMapped: false })); s.center.set(.5, 0); s.renderOrder = 10; p.add(s); s.goster = k => { s.visible = k > .01; s.scale.set(en * k, en * 250 / 760 * k, 1); }; s.goster(0); return s;
+};
+
 // ---- insan: ayakta 1,95 boyunda; +z yönüne bakar
 export const insan = (p, { ust = '#54585f', alt = '#2b3148', sac = '#3a2a22', ten = '#e9b795', onluk, sapka, uzun } = {}) => {
   const g = grup(p), ic = grup(g), u = g.userData; u.ic = ic;   // ic: otururken/yürürken oynayan bütün gövde; birleştirme bunun içinde yapılmalı
@@ -67,9 +78,18 @@ export const yuruyus = d => t => {
   const yon = n => { const a = d[n], b = d[n + 1]; return Math.hypot(b[1] - a[1], b[2] - a[2]) < .02 ? (a[3] ?? (n ? yon(n - 1) : 0)) : Math.atan2(b[1] - a[1], b[2] - a[2]); };
   const a = d[i], b = d[i + 1], k = ara(t, a[0], b[0]), e = yum(k), L = Math.hypot(b[1] - a[1], b[2] - a[2]); let y = yon(i);
   if (i) { const o = yon(i - 1), f = Math.atan2(Math.sin(y - o), Math.cos(y - o)); y = o + f * gec(t, a[0], a[0] + .3); }
-  return { x: mix(a[1], b[1], e), z: mix(a[2], b[2], e), yon: y, yol: L * e * 3.6, hiz: L > .02 ? Math.min(1, k * 8, (1 - k) * 8) : 0 };
+  return { x: mix(a[1], b[1], e), z: mix(a[2], b[2], e), yon: y, yol: L * e * 3.6, boy: L, oran: e, sn: b[0] - a[0], hiz: L > .02 ? Math.min(1, k * 8, (1 - k) * 8) : 0 };
 };
 export const yurut = (g, y) => { g.position.x = y.x; g.position.z = y.z; g.rotation.y = y.yon; g.userData.adim(y.yol); g.userData.bac.forEach(b => b.rotation.x *= y.hiz); g.userData.kol.forEach((k, i) => k.rotation.x = Math.sin(y.yol) * (i ? .55 : -.55) * y.hiz); };
+
+// ---- Blender'dan gelen karakter. Bacaklar ve gövde ayrı ayrı karıştırılır; poz yalnızca verilen ağırlık ve saniyelere bağlıdır.
+export const karakter = async url => {
+  const c = await fetch(url); if (!c.ok) throw new Error(url + ' ' + c.status); let b = await c.arrayBuffer(); const i = new Uint8Array(b, 0, 2);
+  if (i[0] === 31 && i[1] === 139) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const { scene: kok, animations } = await new GLTFLoader().parseAsync(b, ''), mx = new T.AnimationMixer(kok), h = {}; kok.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } });
+  for (const a of animations) for (const yer of ['alt', 'ust']) { const k = a.clone(); k.name = a.name + yer; k.tracks = k.tracks.filter(x => /^(kalca|but|baldir|ayak)/.test(x.name) === (yer === 'alt')); h[k.name] = mx.clipAction(k).play(); }
+  return { kok, kemik: ad => kok.getObjectByName(T.PropertyBinding.sanitizeNodeName(ad)), poz: l => { for (const k in h) h[k].setEffectiveWeight(0); for (const [ad, yer, w, s] of l) { const a = h[ad + yer], n = a.getClip().duration; a.setEffectiveWeight(a.getEffectiveWeight() + w); a.time = (s % n + n) % n; } mx.update(0); } };
+};
 
 // ---- kımıldamayan parçaları birleştir
 const turM = new Map();

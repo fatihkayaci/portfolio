@@ -3,7 +3,8 @@
 # three Sophram video klasöründen, esbuild sayda projesinden okunur.
 cd "$(dirname "$0")"
 L=$(cygpath -m "$HOME/Desktop/Sophram_Reklam/video-3d-tam/lib")
+G=$(cygpath -m "$HOME/Desktop/maymun-muz-video/work3d/node_modules/three/examples/jsm/loaders/GLTFLoader.js")
 E=../../sayda/node_modules/@esbuild/win32-x64/esbuild.exe
-derle() { "$E" "$1" --bundle --minify --format=esm --alias:three="$L/three.module.js" --alias:ortam="$L/RoomEnvironment.js" --outfile="$2"; }
+derle() { "$E" "$1" --bundle --minify --format=esm --alias:three="$L/three.module.js" --alias:ortam="$L/RoomEnvironment.js" --alias:gltf="$G" --outfile="$2"; }
 derle mahalle-kaynak.js mahalle.js
 derle film-sophram-kaynak.js film-sophram.js
