@@ -11,7 +11,7 @@ let tohum = 5; const R = () => (tohum = (tohum * 1664525 + 1013904223) >>> 0) / 
 
 const IS = document.querySelector('main').dataset.is;   // iş sayfasındaysak binanın adı
 let r; try { r = new T.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance' }); } catch (h) {   // 3D açılmıyorsa sabit resim
-  const i = new Image(); i.className = 'yedek'; i.alt = ''; i.src = new URL(`../img/bina-${IS || 'ada'}.webp?v=2`, import.meta.url); kutu.append(i); throw h;
+  const i = new Image(); i.className = 'yedek'; i.alt = ''; i.src = new URL(`../img/bina-${IS || 'ada'}.webp?v=3`, import.meta.url); kutu.append(i); throw h;
 }
 r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping;
 const sc = new T.Scene(); sc.background = new T.Color();
@@ -190,20 +190,18 @@ const masalar = []; let fis;
   sil(s, .3, .3, .26, '#e4b765', 0, 1.72, 0, 24, { metalness: .5, roughness: .3 }); sil(s, .07, .07, .3, '#e4b765', 0, 1.95, 0); blok(s, .22, .12, .62, '#e4b765', 0, 2.2, .16, .05); sil(s, .69, .69, .62, lc, 0, .37, 0, 32);
 }
 
-// ---- Sayda: yükselen bina ve vinç
-let vinc, yuk;
+// ---- Sayda: bitmiş bina, çatısında dev baret
 {
-  const g = yap('sayda', -3.6, -3.7), s = '#f0a21a'; blok(g, 3.6, 6.6, 3.6, '#454a86', .5, 0, .3, .12);
-  for (let k = 0; k < 6; k++) { const y = .95 + k * 1.02; blok(g, 3.72, .1, 3.72, '#e8e6f2', .5, y + .42, .3, .12); for (let i = 0; i < 4; i++) { kup(g, .6, .66, .08, herCam(), -.78 + i * .85, y, 2.1); kup(g, .08, .66, .6, herCam(), 2.3, y, -.98 + i * .85); } }
-  for (let k = 0; k < 2; k++) { const y = 6.6 + k * 1.05; [[-1, -1.2], [2, -1.2], [-1, 1.8], [2, 1.8], [.5, 1.8], [2, .3]].forEach(([x, z]) => sil(g, .09, .09, 1, '#b9b4a8', x, y, z, 8)); blok(g, 3.6, .14, 3.6, '#cfcabd', .5, y + .95, .3, .08); }
+  const g = yap('sayda', -3.6, -3.7), s = '#f6b417'; blok(g, 3.6, 7.62, 3.6, '#454a86', .5, 0, .3, .12);
+  for (let k = 0; k < 7; k++) { const y = .95 + k * 1.02; blok(g, 3.72, .1, 3.72, '#e8e6f2', .5, y + .42, .3, .12); for (let i = 0; i < 4; i++) { kup(g, .6, .66, .08, herCam(), -.78 + i * .85, y, 2.1); kup(g, .08, .66, .6, herCam(), 2.3, y, -.98 + i * .85); } }
   const ta = (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); yz(x, 'SAYDA', w / 2, h * .76, `900 ${h * .74}px Archivo`, '#2f3192'); };
-  blok(g, 3, .74, .12, '#fff', .5, 6.72, 2.12, .05); pano(g, 2.8, .62, ta, .5, 7.09, 2.2, 0, .8); blok(g, .12, .74, 3, '#fff', 2.32, 6.72, .3, .05); pano(g, 2.8, .62, ta, 2.4, 7.09, .3, Math.PI / 2, .8);
-  const v = grup(g, -2.2, 0, -1.6); blok(v, 1, .3, 1, '#a9a498', 0, 0, 0, .08);
-  for (let i = 0; i < 4; i++) kup(v, .06, 9.6, .06, s, i & 1 ? .2 : -.2, 5, i & 2 ? .2 : -.2);
-  for (let i = 0; i < 17; i++) { const y = .6 + i * .55, a = i % 2 ? .65 : -.65; kup(v, .04, .68, .04, s, 0, y, .2).rotation.z = a; kup(v, .04, .68, .04, s, .2, y, 0).rotation.x = a; }
-  vinc = grup(v, 0, 9.9, 0); blok(vinc, .62, .6, .62, s, 0, -.1, 0, .08); kup(vinc, 6.4, .1, .1, s, 2.1, .62, 0); kup(vinc, 5.2, .06, .06, s, 1.9, .95, 0);
-  for (let i = 0; i < 13; i++) kup(vinc, .04, .42, .04, s, -.5 + i * .4, .78, 0).rotation.z = i % 2 ? .6 : -.6; blok(vinc, .7, .6, .5, '#8f8a80', -1.1, .15, 0, .06);
-  yuk = grup(vinc, 4, 0, 0); kup(yuk, .025, 1.6, .025, '#333', 0, -.2, 0); blok(yuk, .9, .26, .5, '#d9694a', 0, -1.2, 0, .04);
+  blok(g, 3.76, .16, 3.76, '#e8e6f2', .5, 7.56, .3, .12); blok(g, 3.7, .34, .12, '#e8e6f2', .5, 7.7, -1.5, .05); blok(g, .12, .34, 3.7, '#e8e6f2', -1.3, 7.7, .3, .05);
+  blok(g, 3, .74, .12, '#fff', .5, 7.74, 2.12, .05); pano(g, 2.8, .62, ta, .5, 8.11, 2.2, 0, .8); blok(g, .12, .74, 3, '#fff', 2.32, 7.74, .3, .05); pano(g, 2.8, .62, ta, 2.4, 8.11, .3, Math.PI / 2, .8);
+  // baret: kubbe, üç kabartma, çepeçevre kenar, önde siperlik
+  sil(g, .95, 1.05, 1.02, '#cfcabd', .5, 7.7, .3, 32); const b = grup(g, .5, 8.8, .3), sr = std(s, { roughness: .32 }); b.rotation.y = .42; b.scale.setScalar(1.12);
+  const kub = ekle(new T.SphereGeometry(1.14, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2), sr, b); kub.scale.set(1, .98, 1.16);
+  [[0, .1, 1], [-.42, .065, .925], [.42, .065, .925]].forEach(([x, q, k]) => { const o = ekle(new T.TorusGeometry(1.14 * k, q, 10, 40, Math.PI), sr, b, x, 0, 0); o.rotation.y = Math.PI / 2; o.scale.set(1.16, .98, 1); });
+  const kn = sil(b, 1.3, 1.34, .1, sr, 0, -.08, 0, 56); kn.scale.z = 1.16; const sp = sil(b, 1.02, 1.1, .09, sr, 0, -.09, .86, 48); sp.scale.z = .98;
 }
 // ---- Fatih'in evi: köprüyle bağlı adacık
 let ben;
@@ -440,7 +438,7 @@ const birlestir = (kok, haric = []) => {
     const o = new T.Mesh(g, m); o.castShadow = ilk.castShadow; o.receiveShadow = ilk.receiveShadow; o.userData.bina = ilk.userData.bina; kok.add(o);
   }
 };
-const kisi = YURUR.map(a => a[0]), oynar = [vinc2, yuk2, kepce, usta, fis, vinc, yuk, ben, ben.userData.kol, ...mumlar];
+const kisi = YURUR.map(a => a[0]), oynar = [vinc2, yuk2, kepce, usta, fis, ben, ben.userData.kol, ...mumlar];
 birlestir(sc, [...Object.values(bina), ...kisi, taksi, kurye, vapur, ...marti.map(a => a.g), deniz, ...kopuk]);
 Object.values(bina).forEach(g => birlestir(g, oynar)); [...oynar, ...kisi, taksi, kurye, vapur].forEach(g => birlestir(g, oynar));
 r.shadowMap.autoUpdate = false; let oran = 9, kareNo = 0, sure = 0, say = 0;   // telefon zorlanırsa çözünürlük bir kademe iner
@@ -461,7 +459,6 @@ function kare(ms) {
   const uc = ara(d, 2.6, 4), q = uc * uc * (3 - 2 * uc); fis.visible = d > 1.2 && d < 4.1; fis.position.set(mix(m.x, .75, q), mix(1.75, 1.35, q) + Math.sin(q * Math.PI) * 1.9 + Math.sin(t * 3) * .05, mix(m.z, -.3, q)); fis.scale.setScalar(Math.max(.001, geri(ara(d, 1.2, 1.8)) * (1 - ara(d, 3.75, 4.1)) * (genel ? 1.5 : 1)));
   ben.userData.kol.rotation.z = -.55 + Math.sin(t * 5) * .28 * (Math.sin(t * .9) > -.3 ? 1 : 0); ben.position.y = .02 + Math.abs(Math.sin(t * 2.5)) * .02;
   if ((sayac = (sayac + 1) % (dar ? 10 : 5)) === 0) grafik(t);
-  vinc.rotation.y = Math.sin(t * .22) * .9 - .5; yuk.position.x = 3.6 + Math.sin(t * .31) * 1.1;
   vinc2.rotation.y = Math.sin(t * .27 + 2) * .8 - .7; yuk2.position.x = 2.7 + Math.sin(t * .37) * .8; kepce.rotation.y = Math.sin(t * .55) * .55; usta.position.x = 2.45 + Math.sin(t * .4) * .5; usta.rotation.y = Math.cos(t * .4) > 0 ? 1.2 : -1.2;
   surdur(taksi, t * .021 + .1, 1); surdur(kurye, t * .034 + .38, -1);
   YURUR.forEach(([o, f, h, a, b]) => { const k = (t * h * .16 + f) % 2, i = k < 1 ? k : 2 - k; o.position.set(mix(a[0], b[0], i), .04 + Math.abs(Math.sin(t * 7 + f * 9)) * .05, mix(a[1], b[1], i)); o.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]) + (k < 1 ? 0 : Math.PI); });
