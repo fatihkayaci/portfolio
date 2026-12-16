@@ -71,6 +71,8 @@ h2{font-size:clamp(2.3rem,4.9vw,5.4rem);letter-spacing:-.045em;line-height:.94}
 .mektup .uyari{margin:0;font-weight:650;color:#ffd27a}
 .yolda{outline:0}
 .yolda .durum{font-size:clamp(1.2rem,1.7vw,1.7rem);line-height:1.35}
+.maille{margin:20px 24px 0 0}
+.maille[hidden]{display:none}
 .yeniden{margin-top:20px;border:0;padding:0;background:none;color:inherit;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .yedek{position:absolute;right:4vw;top:50%;translate:0 -50%;width:46vw;height:80vh;object-fit:contain}
 
