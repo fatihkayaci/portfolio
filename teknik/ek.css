@@ -1,0 +1,89 @@
+/* teknik.css'e eklenen, yalnız pencereden girişte geçerli kurallar (@scope(.tk) içine girer) */
+/* ortadaki alan pano taslağındaki .alan ile aynı ölçüde: zeminden yükselen pano, içi sütun */
+.tk-alan{display:flex;flex-direction:column;margin:20px 20px 20px 0;padding:30px 40px;overflow:hidden}
+/* "Mahalleye dön" penceresi: binadan girildiyse o binanın resmi (kaynak.js data-bina'yı koyar); resimlerin en-boy oranı farklı, pencereye sığsın */
+.tk-cam[data-bina=sophram] img{width:86%;bottom:-4%}
+.tk-cam[data-bina=leyla] img{width:70%}
+.tk-cam[data-bina=borsa] img{width:62%;bottom:-4%}
+.tk-cam[data-bina=sayda] img{width:40%;bottom:-3%}
+@media (max-width:980px),(max-aspect-ratio:115/100){
+ .tk-cam[data-bina=sophram] img{width:110%;bottom:-2%}
+ .tk-cam[data-bina=leyla] img{width:92%}
+ .tk-cam[data-bina=borsa] img{width:80%}
+ .tk-cam[data-bina=sayda] img{width:52%}
+}
+
+/* ---- Filmler: dört bina yan yana, katları açık; altında hangi katta ne var */
+.n.f{width:0;height:0;margin:0 1px 0 2px;border-radius:0;background:none;border:6px solid transparent;border-left:10px solid #fff6e4;border-right:0}
+[aria-current] .n.f{border-left-color:#1b2238}
+.fl-d{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 17px 9px 13px;border-radius:99px;background:#fff6e4;color:#1b2238;font-weight:700;font-size:1rem;line-height:1.2;transition:background .15s}
+.fl-d:hover{background:#fff}
+.fl-d svg,.fl-o svg{width:17px;height:17px;fill:currentColor;flex:none}
+.fl-d small{font-weight:600;font-size:.88rem;opacity:.72}
+.fl-d.buyuk{margin:0;padding:12px 22px 12px 17px;background:var(--s)}
+.fl-d.buyuk:hover{background:#ffbd1f}
+.fl-ust{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+.fl-ust h1{font-size:clamp(1.8rem,2.45vw,2.5rem)}
+.fl-ust p{margin-top:10px;font-weight:550;opacity:.78;text-wrap:pretty}
+.fl-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:30px 22px;margin:26px 0 8px;padding:0;list-style:none}
+.fl-k{display:block}
+.fl-k img{display:block;width:100%;height:auto;aspect-ratio:640/852;object-fit:cover;border-radius:20px;box-shadow:0 0 0 2px color-mix(in srgb,var(--i) 45%,transparent);transition:box-shadow .15s}
+.fl-k:hover img{box-shadow:0 0 0 3px var(--i)}
+.fl-b{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:13px 0 10px}
+.fl-ad{font-weight:750;font-size:1.22rem;line-height:1.2}
+.fl-o{display:flex;align-items:center;gap:5px;flex:none;padding:6px 12px 6px 8px;border-radius:99px;background:#fff6e4;color:#1b2238;font-weight:700;font-size:.95rem;line-height:1.2;transition:background .15s}
+.fl-k:hover .fl-o{background:var(--s)}
+.fl-l dl{display:grid;gap:5px;margin:0}
+.fl-l dl div{display:grid;grid-template-columns:4.1em 1fr;gap:8px;line-height:1.35}
+.fl-l dt{opacity:.7;font-weight:550}
+.fl-l dd{margin:0;font-weight:650}
+.fl-p{display:inline-block;margin-top:10px;padding:4px 0;font-weight:650;text-decoration:underline;text-decoration-color:var(--s);text-decoration-thickness:2px;text-underline-offset:.25em}
+
+/* ---- telefon ve dar ekran: pano tek sütun, .tk'nin kendisi kayar (giris.css) */
+@media (max-width:980px),(max-aspect-ratio:115/100){
+ .tk-alan{margin:16px 10px 0;padding:24px 16px 20px}
+ .tk-nav{flex-wrap:nowrap;gap:4px}
+ .sec{width:auto;flex:1 1 auto;justify-content:center;gap:7px;padding:10px;font-size:.96rem;background:var(--hap)}
+ .sec .say{display:none}
+ .kay,.pj,.gorunum{overflow:visible;flex:none;min-height:0}
+ .gorunum.kay,.kay{margin:0;padding:0}
+ .pj{padding-top:20px;-webkit-mask-image:none;mask-image:none}
+ [data-surum=b] .durus{padding-bottom:20px}
+ [data-surum=b] .durus h1{font-size:clamp(1.55rem,7vw,2.6rem);white-space:normal;text-wrap:balance}
+ .sayilar{flex-wrap:wrap;gap:16px 0}
+ .sayilar .odeme{padding-right:0}
+ .sayilar .odeme span{white-space:normal}
+ .sayilar a.sy{margin:0;flex:1 1 100%;justify-content:flex-start}
+ .sayilar a.sy i{margin-left:auto}
+ [data-surum=b] .karolar{display:grid;flex:none;grid-template-columns:1fr;grid-template-rows:none;min-height:0;gap:12px}
+ [data-surum=b] .karolar .karo{grid-column:auto;grid-row:auto;min-height:300px}
+ [data-surum=b] .karolar .k-sophram{min-height:560px}
+ [data-surum=b] .karolar .kucuk{min-height:0}
+ [data-surum=b] .k-sophram .k-bina{top:24%;width:min(92%,400px)}
+ [data-surum=b] .k-sophram .k-say{gap:8px 16px}
+ [data-surum=b] .k-sophram .k-say b{font-size:1.35rem}
+ .yk-ust{display:block}.yk-ust .yk-giris{margin:10px 0 14px}
+ .yk-govde{grid-template-columns:minmax(0,1fr);gap:24px}
+ .yk-govde .kat{display:block;padding:14px 0}
+ .yk-govde .kat h3{margin-bottom:8px}
+ .yk-sag{overflow:visible}
+ .ps{margin:0;gap:8px;max-width:100%}
+ .ps-l{overflow-x:auto;scrollbar-width:none;padding-left:8px}
+ .pj .pj-bas.pj-bas{grid-template-columns:minmax(0,1fr);min-height:0;padding:22px 20px 200px}
+ .pj .pj-bas.pj-bas .pj-bina{left:50%;right:auto;translate:-50% 0;bottom:-30px;height:220px;width:auto}
+ .pj .pj-bas.pj-bas .pj-arsa{left:50%;right:auto;top:auto;translate:-50% 0;bottom:24px;height:150px!important}
+ .pj .pj-bas.pj-bas .pj-ad{font-size:min(var(--ad,3.4rem),9vw);white-space:normal}
+ .pj-say{justify-content:start;justify-self:start}
+ .pj .pj-kunye.pj-kunye{display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 16px}
+ .pj .pj-kunye.pj-kunye>div{border:0;padding:0;margin:0;min-width:0}
+ .pj pre,.pj .sat{overflow-wrap:anywhere}
+ /* yetkinliğe dokununca bilgisi ekranın altında çıkar */
+ [data-surum=b]:has(.y.on) .yk-kart{position:fixed;z-index:4;left:10px;right:10px;bottom:10px;padding:16px 18px;border-radius:18px;background:#26345f;box-shadow:0 18px 40px #000b,0 0 0 1px #fff6e42b}
+ .pj-ac-ic,.pj-ac-ic.yanli,.pj-adimlar{display:block!important}
+ .pj-adim,.pj-kanit{margin-top:16px}
+ .fl-d.buyuk{width:100%;justify-content:center}
+}
+@media (min-width:640px) and (max-width:980px){
+ [data-surum=b] .karolar{grid-template-columns:1fr 1fr}
+ [data-surum=b] .karolar .k-sophram{grid-column:1/-1}
+}

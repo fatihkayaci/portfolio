@@ -1,0 +1,22 @@
+/* "Dört dert, bir mahalle": film.css'in üstüne yalnız bölüm çubuğu ve tek satır altyazı */
+.altyazi{font-size:clamp(1.25rem,3vw,3.2rem);max-width:none;white-space:nowrap;text-wrap:nowrap}
+.alt{bottom:118px}
+.kapak{bottom:118px}
+.iz{position:relative;flex:1;min-width:0;display:flex}
+.bolumler{position:absolute;left:10px;right:10px;bottom:100%;height:30px;pointer-events:none}
+.bolumler button{position:absolute;left:var(--x);bottom:0;translate:-1px 0;border:0;border-left:2px solid #fff6e488;border-radius:0;background:none;color:var(--k);padding:0 10px 7px 7px;font:650 .86rem/1 Dm,system-ui,sans-serif;white-space:nowrap;opacity:.7;pointer-events:auto;cursor:pointer}
+.bolumler button:hover,.bolumler button[aria-current=true]{opacity:1}
+.bolumler button[aria-current=true]{border-left-color:var(--s);color:var(--s)}
+.film:not(.basladi) .bolumler{visibility:hidden}
+.cagri .son{display:flex}
+@media (prefers-reduced-motion:reduce){.altyazi.gor{animation:none}}
+@media (max-width:700px){
+ .altyazi{font-size:clamp(1.05rem,5.4vw,1.5rem);white-space:normal;text-wrap:balance}
+ .alt,.kapak{bottom:112px}
+ .bolumler{height:24px}
+ /* dar ekranda yalnız bulunulan bölümün adı yazar, ötekiler çentik olarak kalır */
+ .bolumler button{font-size:0;height:18px;padding:0 9px 0 7px}
+ .bolumler button[aria-current=true]{font-size:.74rem;height:auto;padding:0 6px 6px 6px;z-index:1;background:#0b1428cc;border-radius:0 6px 0 0}
+ #ses span{display:none}
+ #ses{padding:0 11px}
+}

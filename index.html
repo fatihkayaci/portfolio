@@ -23,6 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
 <link href="site.css?v=26" rel="stylesheet">
+<link href="teknik/giris.css?v=1" rel="stylesheet">
+<link href="teknik/teknik.css?v=1" rel="stylesheet">
 </head>
 <body>
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><div class="perde"></div></div>
@@ -40,6 +42,7 @@
   <li><a href="#borsa" style="--c:#4f7fe0"><i></i>Borsa Panel</a></li>
   <li><a href="#hakkimda" style="--c:#F2A900"><i></i>Benim evim</a></li>
 </ul>
+<div class="dugme"><button type="button" class="btn tk-ac">Teknik taraf</button><a href="film/mahalle.html#oynat">Filmi izle</a></div>
 </div></div></section>
 <section class="durak" data-durak="dost" id="dost"><div class="ic"><div class="soz">
 <h2>Dost</h2>
@@ -57,25 +60,25 @@
 <h2>Sophram</h2>
 <p>Restoranın masası, mutfağı, kuryesi ve kasası tek yerde. Şu terasa bak: masa sipariş veriyor, fiş mutfağa uçuyor, hazır olunca masa yeşile dönüyor. Gerçeği de böyle çalışıyor.</p>
 <dl class="sayi"><div><dt>pilot restoran</dt><dd>3</dd></div><div><dt>işlenen sipariş</dt><dd>400+</dd></div></dl>
-<div class="dugme"><a class="btn" href="is/sophram.html">Nasıl yaptığımı oku</a><a href="film/sophram.html#oynat">Filmini izle</a><a href="https://sophram.com" target="_blank" rel="noopener">sophram.com</a></div>
+<div class="dugme"><a class="btn" href="is/sophram.html">Nasıl yaptığımı oku</a><a class="tk-ac" href="?teknik=sophram" data-proje="sophram">Teknik taraf</a><a href="film/sophram.html#oynat">Filmini izle</a><a href="https://sophram.com" target="_blank" rel="noopener">sophram.com</a></div>
 </div></div></section>
 <section class="durak" data-durak="leyla" id="leyla-pektas"><div class="ic"><div class="soz">
 <h2>Leyla Pektaş</h2>
 <p>Protez saç bakım ürünleri satan bir mağaza. Müşterinin gördüğü vitrini de, siparişlerin yönetildiği paneli de baştan yazdım.</p>
-<div class="dugme"><a class="btn" href="is/leyla-pektas.html">Nasıl yaptığımı oku</a><a href="https://magaza.hairhotel.com.tr" target="_blank" rel="noopener">Mağazayı gez</a></div>
+<div class="dugme"><a class="btn" href="is/leyla-pektas.html">Nasıl yaptığımı oku</a><a class="tk-ac" href="?teknik=leyla" data-proje="leyla">Teknik taraf</a><a href="https://magaza.hairhotel.com.tr" target="_blank" rel="noopener">Mağazayı gez</a></div>
 </div></div></section>
 <section class="durak" data-durak="sayda" id="sayda"><div class="ic"><div class="soz">
 <h2>Sayda İnşaat</h2>
 <p>1996'dan beri çalışan inşaat şirketinin yeni sitesi. Yalnızca yenilemedim, Google'da bulunur hale de getirdim.</p>
 <dl class="sayi"><div><dt>günlük gösterim, önce</dt><dd>33</dd></div><div><dt>günlük gösterim, şimdi</dt><dd>453</dd></div></dl>
-<div class="dugme"><a class="btn" href="is/sayda.html">Nasıl yaptığımı oku</a><a href="https://www.sayda.com.tr" target="_blank" rel="noopener">sayda.com.tr</a></div>
+<div class="dugme"><a class="btn" href="is/sayda.html">Nasıl yaptığımı oku</a><a class="tk-ac" href="?teknik=sayda" data-proje="sayda">Teknik taraf</a><a href="https://www.sayda.com.tr" target="_blank" rel="noopener">sayda.com.tr</a></div>
 </div></div></section>
 <section class="durak" data-durak="borsa" id="borsa"><div class="ic"><div class="soz">
 <h2>Borsa Panel</h2>
 <p>Hangi kurum hangi hisseyi topluyor, hangisi boşaltıyor, gün gün gösteriyor. Tek müşteri için başladı, CyfTech ile abonelikli bir ürüne dönüştürüyoruz.</p>
 <p>O yüzden hâlâ şantiyede. Bitince ortadaki adaya taşınacak.</p>
 <dl class="sayi"><div><dt>en yavaş sayfa, önce</dt><dd>38 sn</dd></div><div><dt>en yavaş sayfa, şimdi</dt><dd>1,4 sn</dd></div></dl>
-<div class="dugme"><a class="btn" href="is/borsa.html">Nasıl yaptığımı oku</a><a href="https://borsa.cyftech.com.tr/tanitim" target="_blank" rel="noopener">borsa.cyftech.com.tr</a></div>
+<div class="dugme"><a class="btn" href="is/borsa.html">Nasıl yaptığımı oku</a><a class="tk-ac" href="?teknik=borsa" data-proje="borsa">Teknik taraf</a><a href="https://borsa.cyftech.com.tr/tanitim" target="_blank" rel="noopener">borsa.cyftech.com.tr</a></div>
 </div></div></section>
 <section class="durak" data-durak="fatih" id="hakkimda"><div class="ic"><div class="soz">
 <div class="kimlik"><img src="img/fatih-dekupe.webp" width="1063" height="1247" alt="Fatih Kayacı"><h2>Burası da benim evim</h2></div>
@@ -85,7 +88,7 @@
   <div><dt>Ekim–Kasım 2023</dt><dd>IAS, ERP ekibinde stajyer</dd></div>
   <div><dt>2018–2024</dt><dd>Sivas Cumhuriyet Üniversitesi, Bilgisayar Mühendisliği</dd></div>
 </dl>
-<div class="dugme"><a href="https://github.com/fatihkayaci" target="_blank" rel="noopener">Açık kaynak kodlarım</a></div>
+<div class="dugme"><button type="button" class="btn tk-ac">Teknik taraf</button><a href="https://github.com/fatihkayaci" target="_blank" rel="noopener">Açık kaynak kodlarım</a></div>
 </div></div></section>
 <section class="durak" data-durak="iletisim" id="iletisim"><div class="ic"><div class="soz">
 <h2>Bana mektup yaz</h2>
@@ -107,7 +110,18 @@
 </ul>
 </div></div></section>
 </main>
+
+<!-- teknik taraf: evin penceresindeki ekranın içi; içerik teknik/ic.js -->
+<div class="tk" role="dialog" aria-modal="true" aria-labelledby="tk-baslik" inert>
+<aside class="tk-serit">
+  <div class="tk-kim"><p class="tk-baslik" id="tk-baslik">Teknik taraf</p><p class="tk-alt">Fatih Kayacı</p></div>
+  <nav class="tk-nav" aria-label="Teknik taraf"></nav>
+  <button type="button" class="tk-pencere"><span class="tk-cam"><img src="img/bina-fatih.webp" width="930" height="1041" alt=""></span><span class="tk-don"><u>Mahalleye dön</u><kbd>Esc</kbd></span></button>
+</aside>
+<section class="tk-alan" aria-live="polite"></section>
+<p class="tk-tel-kanit" aria-live="polite"></p>
+</div>
 <script type="module" src="sahne/posta.js?v=3"></script>
-<script type="module" src="sahne/mahalle.js?v=75"></script>
+<script type="module" src="teknik/giris.js?v=1"></script>
 </body>
 </html>
