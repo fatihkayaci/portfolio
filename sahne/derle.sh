@@ -10,3 +10,6 @@ derle mahalle-kaynak.js mahalle.js
 derle film-sophram-kaynak.js film-sophram.js
 derle film-mahalle-kaynak.js film-mahalle.js
 derle film-neyle-kaynak.js film-neyle.js
+derle film-leyla-kaynak.js film-leyla.js
+derle film-sayda-kaynak.js film-sayda.js
+derle film-borsa-kaynak.js film-borsa.js

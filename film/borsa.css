@@ -1,0 +1,29 @@
+/* "Borsa Panel": film.css'in üstüne küçük ekler */
+.iz{flex:1;min-width:0;display:flex}
+.golge{height:38%;background:linear-gradient(transparent,#0b142873 60%,#0b1428d9)}
+.altyazi{min-height:1.04em}
+.son .btn{font-weight:650;padding:14px 24px}
+@media (prefers-reduced-motion:reduce){.altyazi.gor{animation:none}}
+@media (max-width:700px){#ses span{display:none}#ses{padding:0 11px}}
+@media (max-width:700px){.altyazi{font-size:5.7vw}}
+/* film bitince yazı yerinden kalkmasın: düğmeler yanına gelir, bina kapanmaz */
+@media (min-aspect-ratio:1/1){.bitti .alt{flex-direction:row;align-items:center;gap:34px}.bitti .altyazi{flex:0 1 auto}.bitti .son{flex:none;flex-wrap:nowrap;white-space:nowrap}}
+/* alçak ekran ve yan tutulan telefon: yazı aşağı iner, düğmeler sağa yaslanır; bina açıkta kalır */
+@media (max-height:700px) and (min-aspect-ratio:1/1){.alt{bottom:84px}.bitti .son{margin-left:auto}.son .btn{padding:9px 16px}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.alt{bottom:58px}.altyazi{font-size:17px}.bitti .alt{gap:16px}.kumanda{bottom:8px}.son .btn{padding:9px 16px}}
+/* dar ekranda düğmeler iki sıraya sığar */
+@media (max-width:700px){.son{gap:12px 16px;font-size:.92rem}.son .btn{padding:11px 16px}}
+
+/* kısa cümleler yatayda tek satır: tezgâhların önüne çıkmasın */
+@media (min-aspect-ratio:1/1){.altyazi{max-width:30em}}
+/* kapanış notu: son yazının hemen altında, küçük. Son cümle uzun, yazısı biraz küçülür */
+.kaynakli .altyazi{font-size:clamp(1.3rem,2.5vw,2.7rem);max-width:21em}
+.kaynak{display:none;margin:-12px 0 0;font-size:1rem;font-weight:600;color:var(--k)}
+.kaynakli .kaynak{display:block}
+@media (min-aspect-ratio:1/1){.bitti .alt{flex-wrap:wrap;gap:8px 34px}.bitti .kaynak{order:3;flex-basis:100%;margin:0}}
+@media (max-width:700px){.kaynak{font-size:.88rem;margin-top:-14px}}
+@media (max-width:700px){.kaynakli .altyazi{font-size:5.2vw}}
+@media (max-width:700px){.kaynak{text-wrap:balance}}
+/* kapanış cümlesi yatayda iki satır; arkası koyulaşır, açık zeminde okunur */
+@media (min-aspect-ratio:1/1){.kaynakli .altyazi{max-width:24em}.bitti.kaynakli .altyazi{flex-basis:100%}}
+.kaynakli .golge{height:52%;background:linear-gradient(transparent,#0b142899 45%,#0b1428e6)}
