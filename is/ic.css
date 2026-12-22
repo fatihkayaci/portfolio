@@ -49,7 +49,8 @@
 .asansor button[aria-current]::after{background:#F2A900;box-shadow:0 0 12px #F2A900b0}
 /* bodrumdaki kâğıtların klavye düğmeleri: odaklanınca kâğıdın çevresi çizilir */
 /* kapı katı: sıradaki bina */
-.sirada{margin-top:44px;font-weight:650}
+.sirada .dugme{margin-top:0}
+.sirada{margin-top:28px;font-weight:650}
 .sirada p{margin:0 0 14px}
 .icerde .btn.iki{background:#3a4a78}
 /* bodrum: açık duranlar ve tıklayınca açılanlar */

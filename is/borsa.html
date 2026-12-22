@@ -23,40 +23,33 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
 <link href="../site.css?v=31" rel="stylesheet">
-<link href="ic.css?v=17" rel="stylesheet">
+<link href="ic.css?v=18" rel="stylesheet">
 </head>
 <body class="ayrinti icerde" style="--gece:#101a33;--pano:#101a33">
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><p class="olay" aria-hidden="true"></p></div>
 <nav class="menu" aria-label="Ana menü"><a href="../#borsa">Mahalleye dön</a><a href="../#iletisim">Bana yaz</a></nav>
 <main data-is="borsa">
-<section class="bolum" data-kat="Giriş" data-durak="borsa"><div class="soz">
+<section class="bolum" data-sahne="0" data-kat="Giriş" data-durak="borsa"><div class="soz">
 <h1>Borsa Panel</h1>
-<p class="ozet">Borsa İstanbul hisselerinde lotların hangi kurumdan çıkıp hangisine girdiğini gün gün gösteren panel. CyfTech ile geliştiriyoruz.</p>
+<p class="ozet">Borsa İstanbul'da hangi kurum hangi hisseyi topluyor, hangisi azaltıyor, gün gün gösteren bir panel. CyfTech ile geliştiriyoruz.</p>
 </div></section>
-<section class="bolum" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
+<section class="bolum" data-sahne="1" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
 <h2>Lotlar nereye gidiyor?</h2>
 <p>Lotlar her gün kurumdan kuruma el değiştiriyor, elle takip edilmiyor. Panelin ne işe yaradığı 42 saniyelik küçük bir filmde.</p>
 <div class="dugme"><a class="btn" href="../film/borsa.html?izle" data-film="hikaye">Filmi izle</a><span>Sesi istersen filmin içinden açarsın.</span></div>
 </div></section>
-<section class="bolum" data-kat="Gişeler" data-yer="zemin" data-durak="borsa-2"><div class="soz">
-<h2>Neye bakıyor?</h2>
-<p>Bir hisseyi hangi kurumun topladığı, hangisinin boşalttığı takas verisinde yazar. Ama o veri her gün binlerce satırdır ve elle takip edilmez.</p>
-<p>Panel 2020'den bugüne veriyi tutuyor, iki gün arasındaki farkı hesaplıyor ve payını belirgin değiştiren kurumları öne çıkarıyor.</p>
+<section class="bolum" data-sahne="2" data-kat="Gişeler" data-yer="zemin" data-durak="borsa-2"><div class="soz">
+<h2>Binlerce satır yerine tek ekran</h2>
+<p>Hangi kurumun ne aldığı takas verisinde yazıyor. Ama her gün binlerce satır, elle takip edilmiyor.</p>
+<p>Panel iki gün arasındaki farkı kendisi hesaplıyor, payını belirgin değiştiren kurumları öne çıkarıyor. 2020'ye kadar geriye de bakılabiliyor.</p>
 <figure><a class="buyut" href="../img/borsa-akis.webp?v=2"><img src="../img/borsa-akis.webp?v=2" width="1500" height="900" loading="lazy" alt="Lotların hangi kurumdan çıkıp hangisine girdiğini gösteren ekran"><span aria-hidden="true">Büyüt</span></a><figcaption>Hisse ve kurum adları ile değerler örnektir.</figcaption></figure>
 </div></section>
-<section class="bolum" id="kapi" data-kat="Kapı" data-durak="borsa"><div class="soz">
-<h2>Şimdi nereye gidiyor?</h2>
-<p>Tek bir müşteri için başladı. Şimdi CyfTech ile onu herkesin abone olabileceği bir ürüne dönüştürüyoruz. Yatırım tavsiyesi vermiyor, yalnızca veriyi okunur hale getiriyor.</p>
-<dl class="kunye"><dt>Ekip</dt><dd>CyfTech</dd><dt>Durum</dt><dd>Kullanımda, geliştirme sürüyor</dd><dt>Neyle yazdık</dt><dd>.NET, Next.js, PostgreSQL, Docker</dd></dl>
-<div class="dugme"><a class="btn" href="../#iletisim">Bana yaz</a><a href="https://borsa.cyftech.com.tr/tanitim" target="_blank" rel="noopener">borsa.cyftech.com.tr</a></div>
-<div class="sirada"><p>Sıradaki bina Leyla Pektaş.</p><a class="btn iki" href="leyla-pektas.html">Leyla Pektaş'a geç</a></div>
+<section class="bolum" data-sahne="4" data-kat="Arşiv" data-yer="alt kat" data-durak="borsa-3"><div class="soz">
+<h2>Yarım dakika beklemek yok</h2>
+<p>Veri büyüdükçe bir hisse sayfasının ilk açılışı 20 ile 38 saniye arasında sürmeye başlamıştı. Kimse bir ekranı o kadar beklemez.</p>
+<p>Sorunun kaynağını bulup düzelttim. Aynı sayfa artık en geç 1,4 saniyede açılıyor.</p>
 </div></section>
-<section class="bolum" data-kat="Arşiv" data-yer="alt kat" data-durak="borsa-3"><div class="soz">
-<h2>38 saniyeyi nasıl 1,4’e indirdim?</h2>
-<p>Veri büyüyünce ilk kez açılan bir hisse sayfası 20 ile 38 saniye arasında sürmeye başladı. Veri tarihe göre diziliydi, tek bir hissenin satırları ise farklı yerlere dağılmıştı.</p>
-<p>Kayıtları hisseye göre düzenledim, günlük farkları da önceden hesaplattım. Aynı sayfa artık en geç 1,4 saniyede açılıyor.</p>
-</div></section>
-<section class="bolum" id="bodrum" data-kat="Bodrum" data-yer="en alt"><div class="soz">
+<section class="bolum" data-sahne="5" id="bodrum" data-kat="Bodrum" data-yer="en alt"><div class="soz">
 <h2>Teknik taraf</h2>
 <!-- bodrum -->
 <p>Lotların hangi kurumdan çıkıp hangisine girdiğini gün gün gösteren panel. CyfTech ile geliştiriyoruz; veri toplayıcı, veritabanı ve yayın tarafı benim.</p>
@@ -76,7 +69,14 @@
 </div>
 <!-- /bodrum -->
 </div></section>
+<section class="bolum" data-sahne="3" id="kapi" data-kat="Kapı" data-yer="sıradaki proje" data-durak="borsa"><div class="soz">
+<h2>Tek müşteriden abonelikli ürüne</h2>
+<p>Tek bir müşterinin ihtiyacı için başladı. Şimdi CyfTech ile herkesin abone olabileceği bir ürüne dönüştürüyoruz. Yatırım tavsiyesi vermiyor, yalnızca veriyi okunur hale getiriyor.</p>
+<dl class="kunye"><dt>Ekip</dt><dd>CyfTech</dd><dt>Benim payım</dt><dd>Verinin toplanması, saklanması ve yayın</dd><dt>Durum</dt><dd>Kullanımda, yeni sürüm hazırlanıyor</dd></dl>
+<div class="dugme"><a href="https://borsa.cyftech.com.tr/tanitim" target="_blank" rel="noopener">borsa.cyftech.com.tr</a></div>
+<div class="sirada"><p>Senin de böyle bir işin varsa anlat, nasıl yapılacağını konuşalım.</p><div class="dugme"><a class="btn" href="../#iletisim">Bana yaz</a><a class="btn iki" href="sophram.html">Sıradaki proje: Sophram</a></div></div>
+</div></section>
 </main>
-<script type="module" src="../sahne/ic-borsa.js?v=7"></script>
+<script type="module" src="../sahne/ic-borsa.js?v=11"></script>
 </body>
 </html>

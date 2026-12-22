@@ -23,45 +23,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
 <link href="../site.css?v=31" rel="stylesheet">
-<link href="ic.css?v=17" rel="stylesheet">
+<link href="ic.css?v=18" rel="stylesheet">
 </head>
 <body class="ayrinti icerde" style="--gece:#101a33;--pano:#101a33">
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><p class="olay" aria-hidden="true"></p></div>
 <nav class="menu" aria-label="Ana menü"><a href="../#isler">Mahalleye dön</a><a href="../#iletisim">Bana yaz</a></nav>
 <main data-is="sophram">
-<section class="bolum" data-kat="Giriş" data-durak="sophram"><div class="soz">
+<section class="bolum" data-sahne="0" data-kat="Giriş" data-durak="sophram"><div class="soz">
 <h1>Sophram</h1>
-<p class="ozet">Kendi ürünüm. Restoranda sipariş bir kez girilsin, mutfak da kurye de kasa da aynı anda görsün diye yazıyorum.</p>
+<p class="ozet">Restoranlar için kendi ürünüm. Sipariş bir kez giriliyor; mutfak, kurye ve kasa aynı anda görüyor.</p>
 </div></section>
-<section class="bolum" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
+<section class="bolum" data-sahne="1" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
 <h2>Sophram'da bir akşam</h2>
 <p>Bir restoranın akşam servisi: sipariş masadan mutfağa, mutfaktan kasaya nasıl gidiyor, 47 saniyelik küçük bir filmde.</p>
 <div class="dugme"><a class="btn" href="../film/sophram.html?izle" data-film="hikaye">Filmi izle</a><span>Sesi istersen filmin içinden açarsın.</span></div>
 </div></section>
-<section class="bolum" data-kat="Salon" data-durak="sophram-2"><div class="soz">
-<h2>Neden uğraşıyorum?</h2>
-<p>Restoranda sipariş elden ele dolaşır: garson yazar, mutfak okur, kasa yeniden hesaplar. Biri geç kalınca ya da bir satır atlanınca müşteri bekler.</p>
-<p>Ben bu zinciri tek adıma indirmeye çalışıyorum. Garson siparişi girdiği anda mutfak ve kasa da görüyor.</p>
+<section class="bolum" data-sahne="2" data-kat="Salon" data-durak="sophram-2"><div class="soz">
+<h2>Sipariş elden ele dolaşmasın</h2>
+<p>Restoranda garson yazar, mutfak okur, kasa yeniden hesaplar. Biri geç kalınca ya da bir satır atlanınca müşteri bekler.</p>
+<p>Sophram bunu tek adıma indiriyor. Garson siparişi masada giriyor, mutfak ve kasa aynı anda görüyor.</p>
 <figure><a class="buyut" href="../img/sophram-ekran.webp?v=1"><img src="../img/sophram-ekran.webp?v=1" width="1301" height="705" loading="lazy" alt="Sophram yönetim ekranı: günün özeti ve salondaki masalar"><span aria-hidden="true">Büyüt</span></a><figcaption>Yönetim ekranı, örnek verilerle.</figcaption></figure>
 </div></section>
-<section class="bolum" data-kat="Mutfak" data-durak="sophram-3"><div class="soz">
-<h2>Gerçek restoranda ne öğrendim?</h2>
-<p>3 restoranda pilot olarak kullanıldı, 400'ü aşkın sipariş geçti. Pilot, masa başında fark edemeyeceğim bir hatayı gösterdi: set menüler bazen siparişe eklenmiyordu.</p>
-<p>Aynı masaya aynı anda iki istek gelince biri kayboluyormuş. İkisini tek işlemde topladım, takılırsa kendisi yeniden deniyor. Sorun çözüldü.</p>
-
+<section class="bolum" data-sahne="3" data-kat="Mutfak" data-durak="sophram-3"><div class="soz">
+<h2>Yoğun saatte de sipariş kaybolmasın</h2>
+<p>Akşam servisinde aynı masaya iki kişi birden sipariş girebilir. Sophram'ı, ikisi de mutfağa eksiksiz ulaşsın diye kurdum.</p>
+<p>Mutfak ne hazırlayacağını ekranında görüyor, yemek hazır olunca garsona haber gidiyor.</p>
 </div></section>
-<section class="bolum" data-kat="Şubeler" data-durak="sophram"><div class="soz">
-<h2>Nasıl kurdum?</h2>
-<p>Bir işletme sahibi birden fazla şubeyi tek hesaptan yönetebiliyor. Her şubenin menüsü, masaları, çalışanları ve kasası ayrı. Garson, kasiyer ve mutfak yalnızca kendi ekranını görüyor.</p>
-<dl class="kunye"><dt>Benim payım</dt><dd>Ürünün sahibi ve geliştiricisiyim</dd><dt>Durum</dt><dd>Pilot tamamlandı, geliştirme sürüyor</dd><dt>Neyle yazdım</dt><dd>.NET, React, PostgreSQL, SignalR, Docker</dd></dl>
+<section class="bolum" data-sahne="4" data-kat="Şubeler" data-durak="sophram"><div class="soz">
+<h2>Bütün şubeler tek hesapta</h2>
+<p>İşletme sahibi şubelerinin hepsini tek yerden yönetiyor. Her şubenin menüsü, masaları, çalışanları ve kasası ayrı.</p>
+<p>Garson, kasiyer ve mutfak yalnızca kendi işine yarayan ekranı görüyor.</p>
 </div></section>
-<section class="bolum" id="kapi" data-kat="Kapı" data-yer="zemin"><div class="soz">
-<h2>Buradan nereye?</h2>
-<p>Sophram'ın kendi sitesi açık, istersen oradan devam et. Senin de böyle bir işin varsa anlat, nasıl yapılacağını konuşalım.</p>
-<div class="dugme"><a class="btn" href="../#iletisim">Bana yaz</a><a href="https://sophram.com" target="_blank" rel="noopener">sophram.com</a></div>
-<div class="sirada"><p>Denizin karşısında sıradaki bina var.</p><a class="btn iki" href="borsa.html">Borsa Panel'e geç</a></div>
-</div></section>
-<section class="bolum" id="bodrum" data-kat="Bodrum" data-yer="en alt"><div class="soz">
+<section class="bolum" data-sahne="6" id="bodrum" data-kat="Bodrum" data-yer="en alt"><div class="soz">
 <h2>Teknik taraf</h2>
 <!-- bodrum -->
 <p>Kendi ürünüm: restoranda sipariş, mutfak, kasa ve paket servisi tek sistemde, birden çok şube tek hesaptan.</p>
@@ -90,7 +83,15 @@
 </div>
 <!-- /bodrum -->
 </div></section>
+<section class="bolum" data-sahne="5" id="kapi" data-kat="Kapı" data-yer="sıradaki proje"><div class="soz">
+<h2>Gerçek restoranlarda denendi</h2>
+<dl class="sayi"><div><dt>pilot restoran</dt><dd>3</dd></div><div><dt>işlenen sipariş</dt><dd>400+</dd></div></dl>
+<p>Pilot tamamlandı. Çıkan sorunları düzelttim, geliştirmeye devam ediyorum.</p>
+<dl class="kunye"><dt>Benim payım</dt><dd>Ürünün sahibi ve geliştiricisiyim</dd></dl>
+<div class="dugme"><a href="https://sophram.com" target="_blank" rel="noopener">sophram.com</a></div>
+<div class="sirada"><p>Senin de böyle bir işin varsa anlat, nasıl yapılacağını konuşalım.</p><div class="dugme"><a class="btn" href="../#iletisim">Bana yaz</a><a class="btn iki" href="leyla-pektas.html">Sıradaki proje: Leyla Pektaş</a></div></div>
+</div></section>
 </main>
-<script type="module" src="../sahne/ic-sophram.js?v=22"></script>
+<script type="module" src="../sahne/ic-sophram.js?v=28"></script>
 </body>
 </html>

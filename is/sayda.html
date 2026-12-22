@@ -23,44 +23,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
 <link href="../site.css?v=31" rel="stylesheet">
-<link href="ic.css?v=17" rel="stylesheet">
+<link href="ic.css?v=18" rel="stylesheet">
 </head>
 <body class="ayrinti icerde" style="--gece:#101a33;--pano:#101a33">
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><p class="olay" aria-hidden="true"></p></div>
 <nav class="menu" aria-label="Ana menü"><a href="../#sayda">Mahalleye dön</a><a href="../#iletisim">Bana yaz</a></nav>
 <main data-is="sayda">
-<section class="bolum" data-kat="Giriş" data-durak="sayda"><div class="soz">
+<section class="bolum" data-sahne="0" data-kat="Giriş" data-durak="sayda"><div class="soz">
 <h1>Sayda İnşaat</h1>
-<p class="ozet">1996'dan beri çalışan bir inşaat şirketi. Sitesini baştan yazdım, sonra Google'da bulunması için uğraştım.</p>
+<p class="ozet">1996'dan beri çalışan bir inşaat şirketi. Sitesini baştan yaptım, Google'da daha çok kişinin karşısına çıkardım.</p>
 </div></section>
-<section class="bolum" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
+<section class="bolum" data-sahne="1" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
 <h2>Bina nasıl yenilendi?</h2>
 <p>Kimsenin dönüp bakmadığı bir bina kat kat yenileniyor, eski adresler yeni kapıya bağlanıyor. 45 saniyelik küçük bir film.</p>
 <div class="dugme"><a class="btn" href="../film/sayda.html?izle" data-film="hikaye">Filmi izle</a><span>Sesi istersen filmin içinden açarsın.</span></div>
 </div></section>
-<section class="bolum" data-kat="Eski site" data-yer="3. kat" data-durak="sayda-2"><div class="soz">
-<h2>Nereden başladım?</h2>
-<p>Şirketin sitesi eski bir altyapıda çalışıyordu ve Google'da günde yaklaşık 33 kez görünüyordu.</p>
-<p>Önce daha hızlı bir sunucuya taşıdım, sonra Astro ile baştan yazdım. Eski adresleri tek tek yenilerine yönlendirdim ki yılların birikimi kaybolmasın.</p>
+<section class="bolum" data-sahne="2" data-kat="Eski site" data-yer="3. kat" data-durak="sayda-2"><div class="soz">
+<h2>Google'da pek görünmüyordu</h2>
+<p>Eski site Google'da günde yaklaşık 33 kez görünüyor, oradan günde bir iki tıklama alıyordu.</p>
+<p>Siteyi baştan yaptım, daha hızlı bir sunucuya taşıdım. Eski adresleri yenilerine yönlendirdim ki yılların birikimi kaybolmasın.</p>
 <figure><a class="buyut" href="../img/sayda-acilis.webp"><img src="../img/sayda-acilis.webp" width="1600" height="1000" loading="lazy" alt="Sayda İnşaat sitesinin ana sayfası"><span aria-hidden="true">Büyüt</span></a><figcaption>Yeni sitenin ana sayfası.</figcaption></figure>
 </div></section>
-<section class="bolum" data-kat="Aramalar" data-yer="2. kat" data-durak="sayda-3"><div class="soz">
-<h2>İnsanlar ne arıyor?</h2>
-<p>Ardından insanların gerçekten aradığı konulara döndüm: kentsel dönüşüm, 6306 sayılı kanun, iş bitirme belgesi. Her biri için soruya ilk cümlede cevap veren yazılar hazırlandı.</p>
+<section class="bolum" data-sahne="3" data-kat="Aramalar" data-yer="2. kat" data-durak="sayda-3"><div class="soz">
+<h2>Müşterinin sorusuna cevap veren yazılar</h2>
+<p>Binasını yenilemek isteyen biri önce Google'a soruyor: kentsel dönüşüm nasıl oluyor, 6306 sayılı kanun ne diyor, iş bitirme belgesi ne işe yarıyor?</p>
+<p>Her konu için, cevabı ilk cümlede veren yazılar hazırlandı. Arayan kişi şirketi böyle buluyor.</p>
 </div></section>
-<section class="bolum" data-kat="Sonuç" data-yer="1. kat" data-durak="sayda"><div class="soz">
-<h2>Ne değişti?</h2>
+<section class="bolum" data-sahne="4" data-kat="Sonuç" data-yer="1. kat" data-durak="sayda"><div class="soz">
+<h2>Günde 33'ten 453 görünmeye</h2>
 <table><thead><tr><th>Günlük ortalama</th><th>Eski site<br>31 Ağu–10 Eki 2026</th><th>Yeni site<br>11 Kas–12 Ara 2026</th></tr></thead><tbody><tr><td>Google'da günlük gösterim</td><td>33</td><td>453</td></tr><tr><td>Siteye tıklama</td><td>1,6</td><td>8,2</td></tr></tbody></table>
-<p>Rakamlar Google Search Console'dan.</p>
+<p>Google'dan gelen tıklama da yaklaşık 5 katına çıktı. Rakamlar Google Search Console'dan.</p>
 </div></section>
-<section class="bolum" id="kapi" data-kat="Kapı" data-yer="zemin" data-durak="sayda"><div class="soz">
-<h2>Sırada ne var?</h2>
-<p>Siteyle ilgilenmeye devam ediyorum. Senin de böyle bir işin varsa anlat, nasıl yapılacağını konuşalım.</p>
-<dl class="kunye"><dt>Benim payım</dt><dd>Tasarım, geliştirme ve Google görünürlüğü</dd><dt>Durum</dt><dd>Yayında</dd><dt>Neyle yazdım</dt><dd>Astro</dd></dl>
-<div class="dugme"><a class="btn" href="../#iletisim">Bana yaz</a><a href="https://www.sayda.com.tr" target="_blank" rel="noopener">sayda.com.tr</a></div>
-<div class="sirada"><p>Sıradaki bina Sophram.</p><a class="btn iki" href="sophram.html">Sophram'a geç</a></div>
-</div></section>
-<section class="bolum" id="bodrum" data-kat="Bodrum" data-yer="en alt"><div class="soz">
+<section class="bolum" data-sahne="6" id="bodrum" data-kat="Bodrum" data-yer="en alt"><div class="soz">
 <h2>Teknik taraf</h2>
 <!-- bodrum -->
 <p>1996'dan beri çalışan bir inşaat şirketinin kurumsal sitesi. Veritabanı yok, sunucuda çalışan tek kod form dosyası.</p>
@@ -81,7 +75,14 @@
 </div>
 <!-- /bodrum -->
 </div></section>
+<section class="bolum" data-sahne="5" id="kapi" data-kat="Kapı" data-yer="sıradaki proje" data-durak="sayda"><div class="soz">
+<h2>Yayından sonra da ilgileniyorum</h2>
+<p>Site yayına çıkınca iş bitmedi. Google'daki durumunu takip ediyorum, yeni yazılar ekleniyor.</p>
+<dl class="kunye"><dt>Benim payım</dt><dd>Tasarım, geliştirme ve Google görünürlüğü</dd><dt>Durum</dt><dd>Yayında</dd></dl>
+<div class="dugme"><a href="https://www.sayda.com.tr" target="_blank" rel="noopener">sayda.com.tr</a></div>
+<div class="sirada"><p>Senin de böyle bir işin varsa anlat, nasıl yapılacağını konuşalım.</p><div class="dugme"><a class="btn" href="../#iletisim">Bana yaz</a><a class="btn iki" href="borsa.html">Sıradaki proje: Borsa Panel</a></div></div>
+</div></section>
 </main>
-<script type="module" src="../sahne/ic-sayda.js?v=1"></script>
+<script type="module" src="../sahne/ic-sayda.js?v=5"></script>
 </body>
 </html>

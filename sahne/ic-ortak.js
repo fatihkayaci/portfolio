@@ -24,7 +24,7 @@ export const sayfa = ({ yedek, zemin }) => {
   let r; try { r = new T.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance' }); } catch (h) { const i = new Image(); i.src = yedek; i.alt = ''; i.className = 'yedek'; tuval.replaceWith(i); throw h; }   // 3D açılmıyorsa sabit resim
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   const sc = new T.Scene(); sc.background = new T.Color(zemin); sc.fog = new T.Fog(zemin, 60, 130); sc.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .32;
-  const cam = new T.PerspectiveCamera(40, 1, .1, 320), bolum = [...document.querySelectorAll('.bolum')];
+  const cam = new T.PerspectiveCamera(40, 1, .1, 320), sirali = [...document.querySelectorAll('.bolum')], bolum = sirali.map((e, i) => [+(e.dataset.sahne ?? i), e]).sort((a, b) => a[0] - b[0]).map(a => a[1]), P = sirali.map(e => bolum.indexOf(e));   // bolum: sahnedeki durak sırası (data-sahne) · P: sayfadaki sıra (kapı katı bodrumdan sonra gelir)
   let ciz = () => {}, dur = null, ek = { k: 0, yon: 0 };
   let kataGitD = () => {}, isitD = () => {};
   return {
@@ -54,14 +54,14 @@ export const sayfa = ({ yedek, zemin }) => {
       kataGitD = h => kataGit(h); let bas = [], tas = [], ADIM = 600;
       const olc = () => {
         const dar = darMi(), boyu = dar ? kutu.offsetHeight / .46 : innerHeight, alan = dar ? boyu - kutu.offsetHeight : boyu; ADIM = boyu * .7;
-        tas = soz.map(e => Math.max(0, Math.ceil(e.scrollHeight - alan))); bolum.forEach((e, i) => e.style.height = (i < SON ? ADIM : Math.max(innerHeight, boyu) + 2) + tas[i] + 'px'); bas = bolum.map(e => e.offsetTop - bolum[0].offsetTop);
+        tas = soz.map(e => Math.max(0, Math.ceil(e.scrollHeight - alan))); bolum.forEach((e, i) => e.style.height = (i !== P[SON] ? ADIM : Math.max(innerHeight, boyu) + 2) + tas[i] + 'px'); bas = bolum.map(e => e.offsetTop - sirali[0].offsetTop);
       };
-      const sec = () => { const y = scrollY; let i = 0; while (i < SON && y >= bas[i + 1] - ADIM / 2) i++; if (Math.abs(i - hd) === 1 && Math.abs(y - (bas[Math.max(i, hd)] - ADIM / 2)) < ADIM * .04) return hd; return i; };
+      const sec = () => { const y = scrollY, e = P.indexOf(hd); let i = 0; while (i < SON && y >= bas[P[i + 1]] - ADIM / 2) i++; if (Math.abs(i - e) === 1 && Math.abs(y - (bas[P[Math.max(i, e)]] - ADIM / 2)) < ADIM * .04) return hd; return P[i]; };
       const git = (i, dip) => scrollTo({ top: bas[i] + (dip ? tas[i] : 0), behavior: 'instant' });
 
       // ---- kenardaki durak göstergesi; bölümlerde kat adı (data-kat) varsa asansör paneli
       const katli = !!bolum[0].dataset.kat, nav = document.createElement('nav'); nav.className = katli ? 'asansor' : 'duraklar'; nav.setAttribute('aria-label', katli ? 'Asansör' : 'Sayfadaki duraklar');
-      const nokta = bolum.map((e, i) => { const d = document.createElement('button'); d.type = 'button'; d.innerHTML = '<span></span>'; d.firstChild.textContent = e.dataset.kat || e.querySelector('h1,h2').textContent; if (e.dataset.yer) d.firstChild.append(' ', Object.assign(document.createElement('small'), { textContent: e.dataset.yer })); d.onclick = () => { git(i); }; nav.append(d); return d; });
+      const nokta = []; P.forEach(i => { const e = bolum[i]; const d = document.createElement('button'); d.type = 'button'; d.innerHTML = '<span></span>'; d.firstChild.textContent = e.dataset.kat || e.querySelector('h1,h2').textContent; if (e.dataset.yer) d.firstChild.append(' ', Object.assign(document.createElement('small'), { textContent: e.dataset.yer })); d.onclick = () => { git(i); }; nav.append(d); nokta[i] = d; });
       const kataGit = h => { atla = true; git(h); };
       const isaretle = () => nokta.forEach((d, i) => i === hd ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
 
@@ -142,7 +142,9 @@ export const sayfa = ({ yedek, zemin }) => {
       const adres = () => { const j = bolum.findIndex(e => e.id && '#' + e.id === location.hash); if (j >= 0) git(j); }; addEventListener('hashchange', adres);   // is/sophram.html#sinema
       addEventListener('scroll', () => { kayT = performance.now(); yaziKoy(); }, { passive: true }); addEventListener('resize', olc);
       // klavyeyle başka durağın bağlantısına gelinirse o durağa git
-      addEventListener('focusin', e => { const j = bolum.findIndex(b => b.contains(e.target)); if (j < 0) return; if (j !== sec()) git(j); if (tas[j] && e.target.matches(':focus-visible')) git(j, e.target.offsetTop > soz[j].clientHeight / 2); });
+      // başka sekmeden ya da pencereden dönünce tarayıcı son tıklanan düğmeyi yeniden odaklar; o zaman yerinde kalır
+      let eskiOdak = null; addEventListener('blur', () => { eskiOdak = document.activeElement; });
+      addEventListener('focusin', e => { const ayni = e.target === eskiOdak; eskiOdak = null; if (ayni) return; const j = bolum.findIndex(b => b.contains(e.target)); if (j < 0) return; if (j !== sec()) git(j); if (tas[j] && e.target.matches(':focus-visible')) git(j, e.target.offsetTop > soz[j].clientHeight / 2); });
       Promise.all(['900 40px Archivo', '700 60px Fr', '700 40px Dm'].map(f => document.fonts.load(f, 'Şğı'))).catch(() => {}).then(() => {
         const y = scrollY; try { giris = !azHareket && sessionStorage.getItem('giris') === document.querySelector('main').dataset.is && !location.hash && y < 9; sessionStorage.removeItem('giris'); } catch {} document.body.classList.add('canli'); document.body.append(nav); hazirla?.(); olc(); scrollTo({ top: y, behavior: 'instant' }); adres();
         W = kutu.clientWidth; H = kutu.clientHeight; elle = true; D.forEach((d, i) => { q = b = i; s = d.son / 2; ciz(); }); elle = false;   // bütün odalar bir kez çizilir, ilk geçiş takılmaz

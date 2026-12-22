@@ -1,9 +1,8 @@
 // Sophram iş sayfası: binanın içi. Her bölümün kendi odası ve olayı var; olay saniyeyle, kamera bölümle oynar. Derleme: derle.sh
 import { T, karakter, ara, mix, gec, geri, yum, rastgele, std, isik, ekle, grup, sekil, blok, kup, sil, kure, torna, yz, yuvar, pano, doku, balon, insan, yuruyus, yurut, birlestir, yenile } from './ortak.js';
 import { sayfa } from './ic-ortak.js';
-import { sophramCevresi } from './ic-mahalle.js';
+import { sophramCevresi, leyla } from './ic-mahalle.js';
 import { gokDeniz, kiyi } from './ic-deniz.js';
-import { borsaUzak } from './ic-borsa-dis.js';
 import { ada, asansor, sinema, bodrum, KESIT, BODRUM, SU, SUA, EKRAN } from './ic-alt.js';
 import { yeralti, solan, ozel, aksamGok, KES } from './ic-yeralti.js';
 import { cerceve, onPanel, yanDuvar, onu, doseme, baca } from './ic-sophram-dis.js';
@@ -128,13 +127,13 @@ const mahzen = bodrum(yer, RENK, bodSoru, (p, y) => { kup(p, 7, .1, .7, '#6b4a33
 const ev = insan(sc, { ust: '#1b2238', sac: '#2b2020' }), mus = insan(sc, { ust: '#e2604a', sac: '#7a4a2c', uzun: 1 }); ev.position.set(2.35, .01, -10); ev.rotation.y = .35; ev.userData.kol[0].rotation.x = -.8;
 // iskele, deniz ve karşıda sıradaki bina
 const IX = AKX, arka = grup(sc); for (let i = 0; i < 12; i++) blok(arka, 2.9, .16, .88, i % 2 ? '#b98552' : '#a9794e', IX, -.15, -9.4 - i * .97, .04); [-1.35, 1.35].forEach(k => { for (let i = 0; i < 12; i += 2) sil(arka, .09, .09, 1.9, '#f6e9d0', IX + k, -1.2, -9.4 - i * .97, 8); const o = kure(arka, .16, isik('#ffd28a', 2), IX + k, .8, -19.1); o.castShadow = false; });
-const kopru = [-1.52, 1.52].map(k => { const o = kup(arka, .12, .1, 11.8, new T.MeshBasicMaterial({ color: SA, toneMapped: false, fog: false }), IX + k, .05, -14.8); o.castShadow = false; return o; }); birlestir(arka, kopru); const ufuk = gokDeniz(sc, IX, SU, -40), borsa = grup(sc, IX, 0, -32), BY = SU + .8, KIY = SU + .16; borsa.scale.setScalar(.5); borsa.rotation.y = -.12; borsaUzak(borsa);
+const kopru = [-1.52, 1.52].map(k => { const o = kup(arka, .12, .1, 11.8, new T.MeshBasicMaterial({ color: SA, toneMapped: false, fog: false }), IX + k, .05, -14.8); o.castShadow = false; return o; }); birlestir(arka, kopru); const ufuk = gokDeniz(sc, IX, SU, -40), komsu = grup(sc, IX, 0, -32), BY = SU + .8, KIY = SU + .16; komsu.scale.setScalar(.5); komsu.rotation.y = -.12; leyla(komsu, 0, 0, 3.4, rastgele(4)); birlestir(komsu);
 ufuk.gok.removeFromParent(); aksam.material.transparent = true;   // gök her durakta girişteki akşam
 const gokM = ufuk.g.children.map(o => { o.material.transparent = true; return [o.material, o.material.opacity]; });
-const karsi = kiyi(sc, IX, KIY, -60, { L: [17, -13, 1.9], S: [-27, -16, 1.5] }); birlestir(karsi);
+const karsi = kiyi(sc, IX, KIY, -60, { S: [-27, -16, 1.5] }); birlestir(karsi);
 // kesit: bu düzlemin önünde kalan çizilmez; ada önden dilimlenip katlar açılır
 const kesit = new T.Plane(new T.Vector3(0, 0, -1), 1000); S.r.localClippingEnabled = true;   // yalnız binanın malzemelerinde; ada gövdesi, deniz ve karşı kıyı kesilmez
-const kesilir = () => { const haric = new Set([...cizgi, top.g, on.g, alt.g, aksam, mah, mah.userData.on, mah.userData.taksi, teras, cephe, sagD, bc.g, kenar, ufuk.g, karsi, borsa, arka]), gez = o => { if (haric.has(o)) return; if (o.material) o.material.clippingPlanes = [kesit]; o.children.forEach(gez); }; gez(sc); };
+const kesilir = () => { const haric = new Set([...cizgi, top.g, on.g, alt.g, aksam, mah, mah.userData.on, mah.userData.taksi, teras, cephe, sagD, bc.g, kenar, ufuk.g, karsi, komsu, arka]), gez = o => { if (haric.has(o)) return; if (o.material) o.material.clippingPlanes = [kesit]; o.children.forEach(gez); }; gez(sc); };
 const perde = filmPerdesi(S), HIK = '../film/sophram.html?izle', TEK = '../film/neyle.html?bolum=sophram';
 const yerde = (x, y, z, w, h) => () => { const a = new T.Vector3(x - w / 2, y + h / 2, z).project(S.cam), b = new T.Vector3(x + w / 2, y - h / 2, z).project(S.cam), k = document.querySelector('.sahne-kap').getBoundingClientRect(); return { x: k.left + (a.x + 1) / 2 * k.width, y: k.top + (1 - a.y) / 2 * k.height, w: (b.x - a.x) / 2 * k.width, h: (a.y - b.y) / 2 * k.height }; };
 // kameranın perdeye yaklaşacağı yer: perde, açılacak film kutusuyla aynı yere ve boya gelir (ic.css .film-kap)
@@ -159,7 +158,7 @@ karakter(new URL('../sahne/garson.bin?v=1', import.meta.url)).then(k => {
 const dk = (b, w, h, d, x, y, z) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d)); o.visible = false; o.position.set(x, y, z); o.updateMatrixWorld(); sc.add(o); return { b, kutu: o, k: 0 }; };
 const MI = [0, 0, 1, 1, 2, 3, 3], dMasa = masa.map(m => dk([2], 3.6, 1.9, 1.7, m.x, 1, m.z)), dEkran = dk([2, 3], 3.2, 2.1, .3, -3.75, 2.5, -5.36), dKasa = dk([2], 1.9, 1.7, 1.2, -4.7, 2.1, 3.1), dSef = dk([2, 3], 1.3, 2.4, 1.3, -6.4, 1.3, -3.5);
 const dSube = [dk([4], 16.6, 2.4, 11.6, SX, 1, 0), dk([4], 16.6, 2.4, 11.6, 0, 1, SZ)], dSube1 = dk([4], 16.6, 2.4, 11.6, 0, 1, 0), dHesap = dk([4], 7, 6, 4, SX, 4, SZ + .4);
-const dPerde = { ...dk([1], EKRAN.w, EKRAN.h, .3, 0, CT + EKRAN.y, EKRAN.z), tik: filmAc }, dKopru = { ...dk([5], 3.1, .5, 11.6, AKX, .1, -14.8), tik: () => location.href = BORSA }, dMasaK = dk([5], 1.1, 2.4, 1, 2.35, 1.2, -10), dTek = { ...dk([6], 2.3, 1.4, .4, mahzen.ekran.x, mahzen.ekran.y, 3.9), tik: teknikAc };
+const dPerde = { ...dk([1], EKRAN.w, EKRAN.h, .3, 0, CT + EKRAN.y, EKRAN.z), tik: filmAc }, dKopru = { ...dk([5], 3.1, .5, 11.6, AKX, .1, -14.8), tik: () => location.href = SIRADAKI }, dMasaK = dk([5], 1.1, 2.4, 1, 2.35, 1.2, -10), dTek = { ...dk([6], 2.3, 1.4, .4, mahzen.ekran.x, mahzen.ekran.y, 3.9), tik: teknikAc };
 const dFis = mahzen.fis.map((o, i) => ({ ...dk([6], 1.55, 1.55, .3, o.position.x, o.position.y - .75, o.position.z), tik: () => oku.ac(i) }));
 masa.forEach(m => m.m.emissive.set('#ffb74a'));
 // mutfaktaki olayın saatini 5 saniyeye sığdırır: [olayın saniyesi, sahnedeki an]
@@ -217,7 +216,7 @@ function altKare({ t, b, s, cik, i, hi, y, L, in_, cam, yak }) {
   const yakin = i === 5 || hi === 5 && !dur, a5 = an(5, 1.4), ka = gec(a5, .1, 1.3); arkaKapi.forEach((o, j) => o.rotation.y = (j ? -1 : 1) * ka * 1.75); ev.visible = mus.visible = yakin;
   if (yakin) { ev.userData.kol[1].rotation.x = -2.5 * Math.max(gec(a5, .7, 1.2) * (1 - gec(s, 3, 3.5) * (b === 5 ? 1 : 0)), dMasaK.k); ev.userData.kol[1].rotation.z = .12 + Math.sin(t * 7) * .22 * (b === 5 && s > .7 && s < 3.4 || dMasaK.k > .1 ? 1 : 0); const u = b === 5 ? ara(s, 1.2, 4) : 0, yu = yum(u), h = u > 0 && u < 1 ? Math.sin(u * PI) : 0; mus.position.set(AKX + 1.05, .12 - .1 * gec(yu, .15, .3), mix(-5.1, -15.5, yu)); mus.rotation.y = PI; mus.userData.adim(yu * 26); mus.userData.bac.forEach(q => q.rotation.x *= h); mus.userData.kol.forEach((q, j) => q.rotation.x = Math.sin(yu * 26) * (j ? .5 : -.5) * h); }
   // akşam göğü, deniz ve karşı kıyı
-  ufuk.g.visible = karsi.visible = borsa.visible = arka.visible = v && !sokak; if (v) { const sn = b === 1 ? 1 - .82 * gec(yak, 0, .7) : 1; gokM.forEach(([m, o]) => { m.opacity = o * in_; m.color?.setScalar(sn); }); aksam.material.color.setScalar(sn); aksam.material.opacity = sokak ? 1 : in_; S.r.toneMappingExposure = 1.05 * mix(.3, 1, sn); ufuk.kare(t, cam); const yu = 1 - gec(in_, .15, 1); borsa.position.y = BY - 26 * yu + dY; karsi.position.y = KIY - 26 * yu + dY; arka.position.y = -6 * yu + dY; if (yakin) { ev.position.y = .01 - 6 * yu + dY; mus.position.y -= 6 * yu - dY; } } denizE.visible = in_ < 1 && !sokak;
+  ufuk.g.visible = karsi.visible = komsu.visible = arka.visible = v && !sokak; if (v) { const sn = b === 1 ? 1 - .82 * gec(yak, 0, .7) : 1; gokM.forEach(([m, o]) => { m.opacity = o * in_; m.color?.setScalar(sn); }); aksam.material.color.setScalar(sn); aksam.material.opacity = sokak ? 1 : in_; S.r.toneMappingExposure = 1.05 * mix(.3, 1, sn); ufuk.kare(t, cam); const yu = 1 - gec(in_, .15, 1); komsu.position.y = BY - 26 * yu + dY; karsi.position.y = KIY - 26 * yu + dY; arka.position.y = -6 * yu + dY; if (yakin) { ev.position.y = .01 - 6 * yu + dY; mus.position.y -= 6 * yu - dY; } } denizE.visible = in_ < 1 && !sokak;
   const sf = sokak ? 0 : in_; sc.fog.color.lerpColors(FA, FB2, sf).multiplyScalar(b === 1 ? 1 - .82 * gec(yak, 0, .7) : 1); sc.fog.near = mix(60, 45, sf); sc.fog.far = mix(130, 190, sf);
   if (cik === null && b === 1 && s >= 1.5) perde.hazirla(HIK);
 }
@@ -236,12 +235,12 @@ const v2c = new T.Color(SA), renk3 = (g, h, z) => ({ g: new T.Color(g), h: new T
 const KS = { p: S.dar ? [15, 6.6, 43] : [12, 6.1, 33], l: [2.4, .35, 0] };   // binanın kesiti: bütün katlar görünür
 // kesitte tıklanan katlar: çatı, zemin, bodrum
 const katlar = [[1, CT + 2.9, 5], [2, 1.7, 4.1], [6, BODRUM + 1.3, 6.2]].map(([h, y, b], j) => ({ h, kutu: dk([], 16.6, b, .2, 0, y, KESIT).kutu, isik: k => cizgi[j].visible = !!k }));
-const BORSA = 'borsa.html';
+const SIRADAKI = 'leyla-pektas.html';
 // tıklanabilen her yerin sarı işareti (anlamları ic-ortak.js'te)
 const isaretler = [
   ...[['Sinemaya çık', 'Çatı: açık hava sineması', CT + 1.3, 5.2, -90], ['Restorana gir', 'Zemin: restoran ve kapı', 1.55, 6, 0], ['Bodruma in', 'Bodrum: teknik taraf', BODRUM + 2.1, 6.1, 90]].map(([yazi, etiket, y, z, don], j) => ({ b: 'kesit', tur: 'ok', don, yazi, etiket: S.dar ? etiket.split(':')[0] : etiket, yer: [-8.35, y, z], d: katlar[j], solda: true, tik: () => S.kataGit(katlar[j].h) })),
   { b: 1, tur: 'oynat', buyuk: true, yazi: 'Filmi izle, 47 saniye', kisa: 'Filmi izle, 47 sn', yer: [0, CT + EKRAN.y, EKRAN.z], d: dPerde, tik: filmAc, bas: .4 },
-  { b: 5, tur: 'ok', don: -90, yazi: "Borsa Panel'e geç", yer: [AKX + .1, .1, -13], d: dKopru, href: BORSA, bas: 1.2 },
+  { b: 5, tur: 'ok', don: -90, yazi: "Leyla Pektaş'a geç", yer: [AKX + .1, .1, -13], d: dKopru, href: SIRADAKI, bas: 1.2 },
   { b: 6, tur: 'oynat', buyuk: true, yazi: 'Teknik filmi izle, 9 saniye', kisa: '', yer: [e2.x, e2.y, e2.z], d: dTek, tik: teknikAc, bas: .4 },
   ...bodSoru.map((q, i) => { const o = mahzen.fis[i].position; return { b: 6, tur: 'arti', yazi: 'Kararı oku', kisa: 'Oku', solM: true, ad: 'Kararı oku: ' + q, yer: [o.x + .62, o.y - (S.dar ? 1.52 : 1.32), o.z + .1], d: dFis[i], tik: () => oku.ac(i), bas: .9 + i * .26 }; }),
 ];
@@ -252,7 +251,7 @@ S.basla({
   // Üst üste iki katın kamerası aynı uzaklıkta ve aynı yöne bakar: geçiş dikey bir kaymadır, aradaki döşeme görüntüden geçer. Kesit yalnız girişten sonra.
   durak: [   // son: olayın bittiği saniye · sure: önceki duraktan yolculuk, saniye · kes: kesitten geçen yol (çekil, dur, gir)
     { p: S.dar ? [20, 9.4, 32] : [17.5, 8, 28.5], l: [.2, 2.9, 1.5], f: 36, son: 0 },
-    { p: [3.6, CT + 3.2, 8.4], l: [-1.45, CT + 1.75, -4], f: 47, ara: [KS.p], arabak: [KS.l], orta: true, kes: [2.2, 2, .85], son: 1.5 },
+    { p: [3.6, CT + 3.2, 8.4], l: [-1.45, CT + 1.75, -4], f: 47, ara: [KS.p], arabak: [KS.l], orta: true, kes: [1.25, 1, .75], son: 1.5 },
     { p: [3.6, 2.6, 8.4], l: [-4.2, 1.15, -2], f: 47, sure: 1.05, son: 5.2 },
     { p: [-1.7, 2.6, 4.7], l: [-3.6, 1.65, -3.9], f: 48, sure: .95, son: 5 },
     { p: [40, 38, 25.2], l: [10.2, 0, -7.2], f: 46, ara: [[3, 3.1, 12], [15, 17, 25]], sure: 1.2, son: 3.4 },

@@ -4,7 +4,7 @@ import { sayfa } from './ic-ortak.js';
 import { K, oda, asansor, sinema, EKRAN } from './ic-alt.js';
 import { solan, ozel, aksamGok } from './ic-yeralti.js';
 import { cerceve, onYuz, yanDuvar, yanAlin, arkaBlok, cevre, onu, yeralti, GV, GK, AC, GU, DUV, AY, BY } from './ic-borsa-dis.js';
-import { leyla } from './ic-mahalle.js';
+import { sophramUzak } from './ic-sayda-dis.js';
 import { filmPerdesi, okuma } from './ic-film.js';
 const PI = Math.PI, SA = '#F2A900', R = rastgele(17), CT = DUV + .44, ON = 4.85, ARKA = -5.8;
 const oku = okuma(document.querySelector('#bodrum'));
@@ -17,7 +17,7 @@ const mah = cevre(sc), on = cerceve(sc), arka = arkaBlok(sc), alt = yeralti(sc),
 const ic = grup(sc), DV = '#c3d0ec';
 K(ic, -8.3, 8.3, -.75, -.02, -6, 5.5, '#c3cde2'); { const c = document.createElement('canvas'); c.width = 768; c.height = 528; const x = c.getContext('2d'); for (let j = 0; j < 11; j++) for (let i = 0; i < 16; i++) { x.fillStyle = (i + j) % 2 ? '#cdd6ea' : '#8fa5d6'; x.fillRect(i * 48, j * 48, 48, 48); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ekle(new T.PlaneGeometry(16, 11.2).rotateX(-PI / 2), new T.MeshStandardMaterial({ map: t, roughness: .45 }), ic, 0, .01, -.2).castShadow = false; }
 K(ic, -8.3, 8.3, 0, DUV, -6, ARKA, DV); K(ic, -8, 8, 0, 1.1, ARKA, ARKA + .1, GK); K(ic, -8, 8, 1.1, 1.2, ARKA, ARKA + .14, AC);
-const KP = [-.2, 3]; K(ic, -8.3, -8, 0, DUV, ARKA, KP[0], DV); K(ic, -8.3, -8, 0, DUV, KP[1], ON, DV); K(ic, -8.3, -8, 3.2, DUV, KP[0], KP[1], DV); KP.forEach(z => K(ic, -8.36, -7.86, 0, 3.2, z - .1, z + .1, AC)); K(ic, -8.36, -7.86, 3.2, 3.42, KP[0] - .1, KP[1] + .1, AC); K(ic, -8, -7.9, 0, 1.1, ARKA, KP[0] - .1, GK); K(ic, -8, -7.9, 0, 1.1, KP[1] + .1, ON, GK);
+const KP = [-.2, 3]; K(ic, -8.3, -8, 0, DUV, ARKA, KP[0], DV); K(ic, -8.3, -8, 0, DUV, KP[1], ON, DV); K(ic, -8.3, -8, 3.2, DUV, KP[0], KP[1], DV); KP.forEach(z => K(ic, -8.36, -7.86, 0, 3.2, z - .1, z + .1, AC)); K(ic, -8.36, -7.86, 3.18, 3.42, KP[0] - .1, KP[1] + .1, AC); K(ic, -8, -7.9, 0, 1.1, ARKA, KP[0] - .1, GK); K(ic, -8, -7.9, 0, 1.1, KP[1] + .1, ON, GK);
 K(ic, 8, 8.3, 0, DUV, ARKA, 1.6, DV); K(ic, 8, 8.3, 3.4, DUV, 1.6, 4.6, DV); K(ic, 8, 8.3, 0, DUV, 4.6, ON, DV);
 pano(ic, 2.3, .5, (x, w, h) => { x.fillStyle = GK; x.fillRect(0, 0, w, h); yz(x, 'Aboneler', w / 2, h * .74, `800 ${h * .68}px Dm`, '#fff', 'center'); }, -7.9, 3.82, 1.4, PI / 2, 1);
 const kapi = KP.map((z, k) => { const g = grup(sc, -8.15, .02, z + (k ? -.1 : .1)), s = k ? -1 : 1; blok(g, .1, 3.1, 1.46, GK, 0, 0, s * .73, .03); kup(g, .14, 1.9, .9, isik('#cfe4ff', .7), 0, 1.75, s * .73); kure(g, .08, SA, .12, 1.4, s * 1.28); birlestir(g); return g; });
@@ -94,7 +94,7 @@ const bekleyen = [[-5, 8.8, 2.2, { ust: '#e8edf8', sac: '#4b2f22' }], [-4.1, 9.3
 
 // ---- aboneler kapıdan girer, turnikeden geçer; kapının dışında sıradaki bina
 const SX4 = [-1.4, -2.6, -3.7, -4.8], abone = [['#5a88e2', '#3a2a22', 0], ['#c96f8d', '#7a4a2c', 1], ['#f0b23c', '#1f1a1a', 0], ['#7a5aa8', '#4b2f22', 1]].map(([c, r, u], i) => { const g = insan(sc, { ust: c, sac: r, uzun: u }), z = i % 2 ? 2.275 : .525, h = i * .5; g.userData.yol = yuruyus([[0, -17 - i * 1.5, 1.4], [1.1 + h, -9.6, 1.4], [1.5 + h, -8.2, 1.4], [2 + h, -6.9, z], [2.5 + h, -5.2, z], [3.2 + h, SX4[i], .6, PI], [99, SX4[i], .6, PI]]); g.userData.g = 2.1 + h; return g; });
-const kapiDis = grup(sc); leyla(kapiDis, 0, 0, 1.05, rastgele(4)); kapiDis.position.set(-23.2, 0, -5.4); kapiDis.rotation.y = 1.16; birlestir(kapiDis);
+const kapiDis = grup(sc); sophramUzak(kapiDis).scale.setScalar(.64); kapiDis.position.set(-26, 0, -6.6); kapiDis.rotation.y = 1.12;
 { const y = new T.Mesh(new T.PlaneGeometry(13, 2.6).rotateX(-PI / 2), new T.MeshStandardMaterial({ color: '#b9c6e2', roughness: .9 })); y.position.set(-14.6, .02, 1.4); y.receiveShadow = true; sc.add(y); kapiDis.userData.yol = y; }
 
 // ---- film
@@ -111,7 +111,7 @@ const gok = new T.HemisphereLight('#7583d8', '#3a2f4a', .9), onI = new T.PointLi
 [...gise.map(g => g.m), ...gelen, ...abone, ...giden, memur, uzman].forEach(g => { const u = g.userData, o = [...u.bac, ...u.kol, u.bas]; birlestir(u.ic, o); o.forEach(p => birlestir(p)); }); const gidenSol = solan(gidenG);
 
 const dk = (b, w, h, d, x, y, z) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d)); o.visible = false; o.position.set(x, y, z); o.updateMatrixWorld(); sc.add(o); return { b, kutu: o, k: 0 }; };
-const dPerde = { ...dk([1], EKRAN.w, EKRAN.h, .3, ...E1.slice(0, 3)), tik: filmAc }, dTek = { ...dk([5], 2.3, 1.4, .3, ...E2.slice(0, 3)), tik: teknikAc }, LEY = 'leyla-pektas.html', dKapi = { ...dk([3], .8, 3.2, 3.2, -8.3, 1.6, 1.4), tik: () => location.href = LEY };
+const dPerde = { ...dk([1], EKRAN.w, EKRAN.h, .3, ...E1.slice(0, 3)), tik: filmAc }, dTek = { ...dk([5], 2.3, 1.4, .3, ...E2.slice(0, 3)), tik: teknikAc }, SIRADAKI = 'sophram.html', dKapi = { ...dk([3], .8, 3.2, 3.2, -8.3, 1.6, 1.4), tik: () => location.href = SIRADAKI };
 const dGise = gise.map(g => dk([2], 2.5, 3.6, 2.6, g.x, 1.8, -3.4)), dDolap = AD.map((_, i) => dk([4], 2.4, 3.4, 1.2, DX(i), AY + 1.7, DZ)), dSayac = dk([4], 5.7, 1, .3, 0, AY + 4.02, DZ + .75), dKod = kod.map((_, i) => ({ ...dk([5], KG - .16, 1.1, .3, KX[i], KU[i] - .55, .5), tik: () => oku.ac(i) }));
 const m4 = new T.Matrix4(), po = new T.Vector3(), qu = new T.Quaternion(), eu = new T.Euler(), bir = new T.Vector3(1, 1, 1), kf = new T.Color(); let dosyaSon = '';
 const KY = [0, CT, 0, 0, AY, BY], FA = new T.Color('#101a33'), renk3 = (g, h, z) => ({ g: new T.Color(g), h: new T.Color(h), z: new T.Color(z) }), AK = renk3('#ff9d78', '#7583d8', '#3a2f4a'), IC = renk3('#ffe0c0', '#a9b8ee', '#4a4660'), SI = new T.Color('#ffc98a'), BE = new T.Color('#fff0dc'), MA = new T.Color('#5f9dff');
@@ -163,14 +163,14 @@ const isaretler = [
   ...[['Sinemaya çık', 'Çatı: açık hava sineması', CT + 1.2, -90], ['Gişelere gir', 'Zemin: gişeler ve aboneler', 2, 0], ['Arşive in', 'Alt kat: arşiv', AY + 2.1, 90], ['Bodruma in', 'Bodrum: teknik taraf', BY + 2, 90]].map(([yazi, etiket, y, don], j) => ({ b: 'kesit', tur: 'ok', don, yazi, etiket: S.dar ? etiket.split(':')[0] : etiket, yer: [-8.4, y, 6], d: katlar[j], solda: true, tik: () => S.kataGit(katlar[j].h) })),
   { b: 1, tur: 'oynat', buyuk: true, yazi: 'Filmi izle, 42 saniye', kisa: 'Filmi izle, 42 sn', yer: E1.slice(0, 3), d: dPerde, tik: filmAc, bas: .4 },
   { b: 5, tur: 'oynat', buyuk: true, yazi: 'Teknik filmi izle, 7 saniye', kisa: '', yer: E2.slice(0, 3), d: dTek, tik: teknikAc, bas: .4 },
-  { b: 3, tur: 'ok', don: 180, yazi: "Leyla Pektaş'a geç", yer: [-9.6, .5, 1.3], d: dKapi, href: LEY, bas: 1.2 },
+  { b: 3, tur: 'ok', don: 180, yazi: "Sophram'a geç", yer: [-9.6, .5, 1.3], d: dKapi, href: SIRADAKI, bas: 1.2 },
   ...kodAd.map((q, i) => ({ b: 5, tur: 'arti', yazi: 'Kararı oku', kisa: '', solM: true, ad: 'Kararı oku: ' + q, yer: [KX[i] + KG / 2 - .28, KU[i] - (S.dar ? .14 : 1), .7], d: dKod[i], tik: () => oku.ac(i), bas: .7 + i * .16 })),
 ];
 S.basla({
   katlar, isaretler, kare, kapiZ: 5.4,
   durak: [
     { p: S.dar ? [20, 9.6, 40] : [19.5, 8.4, 33], l: [.2, 4.6, 0], f: 37, son: 0 },
-    { p: [3.6, CT + 3.2, 8.4], l: [-1.45, CT + 1.75, -4], f: 47, ara: [KS.p], arabak: [KS.l], orta: true, kes: [2.2, 2, .85], son: 1.5 },
+    { p: [3.6, CT + 3.2, 8.4], l: [-1.45, CT + 1.75, -4], f: 47, ara: [KS.p], arabak: [KS.l], orta: true, kes: [1.25, 1, .75], son: 1.5 },
     { p: S.dar ? [1.7, 2.7, 11.4] : [1.3, 2.5, 8.4], l: S.dar ? [.5, 1.7, -3.6] : [-.1, 1.6, -3.6], f: 55, sure: 1.05, son: 3.8 },
     { p: [2.4, 2.7, 6.2], l: [-7.6, 1.5, .6], f: 50, sure: .95, son: 4.8 },
     { p: [1.3, AY + 2.5, 6.3], l: [.25, AY + 2.3, -3], f: 49, ara: [[2.9, 1.6, 9.6], [2.9, -2.4, 9.8]], arabak: [[-3.4, .9, -1.6], [-1.2, -2.6, -2.6]], sure: 1.25, son: 7 },

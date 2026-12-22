@@ -21,7 +21,7 @@ const kureLamba = (g, x, y, z, b = .55, q = .2) => { sil(g, .018, .018, b, AL, x
 const ic = grup(sc), DV = '#e6b9aa';
 K(ic, -8.3, 8.3, -.75, -.02, -6, 5.5, '#d9b8ac'); K(ic, -8, 8, -.02, .03, ARKA, ON, '#b98a62'); doseme(ic, .03, '', '#9b7049');
 K(ic, -8.3, 8.3, 0, DUV, -6, ARKA, DV); K(ic, -8, 8, 0, .3, ARKA, ARKA + .1, AC);
-const KP = [-.2, 3]; K(ic, -8.3, -8, 0, DUV, ARKA, KP[0], DV); K(ic, -8.3, -8, 0, DUV, KP[1], ON, DV); K(ic, -8.3, -8, 3.2, DUV, KP[0], KP[1], DV); KP.forEach(z => K(ic, -8.36, -7.86, 0, 3.2, z - .1, z + .1, AC)); K(ic, -8.36, -7.86, 3.2, 3.42, KP[0] - .1, KP[1] + .1, AC); [[ARKA, KP[0] - .1], [KP[1] + .1, ON]].forEach(([a, b]) => { K(ic, -8, -7.92, 0, 1, a, b, AC); K(ic, -8, -7.88, 1, 1.07, a, b, altin); });
+const KP = [-.2, 3]; K(ic, -8.3, -8, 0, DUV, ARKA, KP[0], DV); K(ic, -8.3, -8, 0, DUV, KP[1], ON, DV); K(ic, -8.3, -8, 3.2, DUV, KP[0], KP[1], DV); KP.forEach(z => K(ic, -8.36, -7.86, 0, 3.2, z - .1, z + .1, AC)); K(ic, -8.36, -7.86, 3.18, 3.42, KP[0] - .1, KP[1] + .1, AC); [[ARKA, KP[0] - .1], [KP[1] + .1, ON]].forEach(([a, b]) => { K(ic, -8, -7.92, 0, 1, a, b, AC); K(ic, -8, -7.88, 1, 1.07, a, b, altin); });
 K(ic, 8, 8.3, 0, DUV, ARKA, 1.6, DV); K(ic, 8, 8.3, 3.4, DUV, 1.6, 4.6, DV); K(ic, 8, 8.3, 0, DUV, 4.6, ON, DV);
 const kapi = KP.map((z, k) => { const g = grup(sc, -8.15, .02, z + (k ? -.1 : .1)), s = k ? -1 : 1; blok(g, .1, 3.1, 1.46, LC, 0, 0, s * .73, .03); kup(g, .14, 1.9, .9, isik('#ffd9b8', .7), 0, 1.75, s * .73); kure(g, .08, altin, .12, 1.4, s * 1.28); birlestir(g); return g; });
 // tavanda krem kirişler ve lambalar
@@ -195,7 +195,7 @@ S.basla({
   katlar, isaretler, kare, kapiZ: 5.4,
   durak: [
     { p: S.dar ? [20, 9.6, 41] : [19.5, 8.6, 34], l: [.2, 5, 0], f: 37, son: 0 },
-    { p: [3.6, CT + 3.2, 8.4], l: [-1.45, CT + 1.75, -4], f: 47, ara: [KS.p], arabak: [KS.l], orta: true, kes: [2.2, 2, .85], son: 1.5 },
+    { p: [3.6, CT + 3.2, 8.4], l: [-1.45, CT + 1.75, -4], f: 47, ara: [KS.p], arabak: [KS.l], orta: true, kes: [1.25, 1, .75], son: 1.5 },
     { p: S.dar ? [1.9, 2.5, 5.4] : [1.5, 2.4, 6.6], l: S.dar ? [1.1, 1.8, -3.6] : [.5, 1.75, -3.6], f: S.dar ? 74 : 53, sure: 1.05, son: 4 },
     { p: [2.4, 2.7, 6.2], l: [-7.6, 1.5, .6], f: 50, sure: .95, son: 5.6 },
     { p: S.dar ? [1, AY + 2.6, 7.4] : [1.2, AY + 2.5, 6], l: S.dar ? [.5, AY + 2.2, -3] : [.12, AY + 2.2, -3], f: 50, ara: [[2.9, 1.6, 9.6], [2.9, -2.4, 9.8]], arabak: [[-3.4, .9, -1.6], [-1.2, -2.6, -2.6]], sure: 1.25, son: 6 },
