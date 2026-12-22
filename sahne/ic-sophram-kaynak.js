@@ -3,7 +3,7 @@ import { T, karakter, ara, mix, gec, geri, yum, rastgele, std, isik, ekle, grup,
 import { sayfa } from './ic-ortak.js';
 import { sophramCevresi } from './ic-mahalle.js';
 import { gokDeniz, kiyi } from './ic-deniz.js';
-import { borsaBina } from './ic-borsa-bina.js';
+import { borsaUzak } from './ic-borsa-dis.js';
 import { ada, asansor, sinema, bodrum, KESIT, BODRUM, SU, SUA, EKRAN } from './ic-alt.js';
 import { yeralti, solan, ozel, aksamGok, KES } from './ic-yeralti.js';
 import { cerceve, onPanel, yanDuvar, onu, doseme, baca } from './ic-sophram-dis.js';
@@ -128,7 +128,7 @@ const mahzen = bodrum(yer, RENK, bodSoru, (p, y) => { kup(p, 7, .1, .7, '#6b4a33
 const ev = insan(sc, { ust: '#1b2238', sac: '#2b2020' }), mus = insan(sc, { ust: '#e2604a', sac: '#7a4a2c', uzun: 1 }); ev.position.set(2.35, .01, -10); ev.rotation.y = .35; ev.userData.kol[0].rotation.x = -.8;
 // iskele, deniz ve karşıda sıradaki bina
 const IX = AKX, arka = grup(sc); for (let i = 0; i < 12; i++) blok(arka, 2.9, .16, .88, i % 2 ? '#b98552' : '#a9794e', IX, -.15, -9.4 - i * .97, .04); [-1.35, 1.35].forEach(k => { for (let i = 0; i < 12; i += 2) sil(arka, .09, .09, 1.9, '#f6e9d0', IX + k, -1.2, -9.4 - i * .97, 8); const o = kure(arka, .16, isik('#ffd28a', 2), IX + k, .8, -19.1); o.castShadow = false; });
-const kopru = [-1.52, 1.52].map(k => { const o = kup(arka, .12, .1, 11.8, new T.MeshBasicMaterial({ color: SA, toneMapped: false, fog: false }), IX + k, .05, -14.8); o.castShadow = false; return o; }); birlestir(arka, kopru); const ufuk = gokDeniz(sc, IX, SU, -40), borsa = grup(sc, IX, 0, -32), BY = SU + .8, KIY = SU + .16; borsa.scale.setScalar(.5); borsa.rotation.y = -.12; const bb = borsaBina(borsa); bb.kare(0, 0, 0);
+const kopru = [-1.52, 1.52].map(k => { const o = kup(arka, .12, .1, 11.8, new T.MeshBasicMaterial({ color: SA, toneMapped: false, fog: false }), IX + k, .05, -14.8); o.castShadow = false; return o; }); birlestir(arka, kopru); const ufuk = gokDeniz(sc, IX, SU, -40), borsa = grup(sc, IX, 0, -32), BY = SU + .8, KIY = SU + .16; borsa.scale.setScalar(.5); borsa.rotation.y = -.12; borsaUzak(borsa);
 ufuk.gok.removeFromParent(); aksam.material.transparent = true;   // gök her durakta girişteki akşam
 const gokM = ufuk.g.children.map(o => { o.material.transparent = true; return [o.material, o.material.opacity]; });
 const karsi = kiyi(sc, IX, KIY, -60, { L: [17, -13, 1.9], S: [-27, -16, 1.5] }); birlestir(karsi);
@@ -217,7 +217,7 @@ function altKare({ t, b, s, cik, i, hi, y, L, in_, cam, yak }) {
   const yakin = i === 5 || hi === 5 && !dur, a5 = an(5, 1.4), ka = gec(a5, .1, 1.3); arkaKapi.forEach((o, j) => o.rotation.y = (j ? -1 : 1) * ka * 1.75); ev.visible = mus.visible = yakin;
   if (yakin) { ev.userData.kol[1].rotation.x = -2.5 * Math.max(gec(a5, .7, 1.2) * (1 - gec(s, 3, 3.5) * (b === 5 ? 1 : 0)), dMasaK.k); ev.userData.kol[1].rotation.z = .12 + Math.sin(t * 7) * .22 * (b === 5 && s > .7 && s < 3.4 || dMasaK.k > .1 ? 1 : 0); const u = b === 5 ? ara(s, 1.2, 4) : 0, yu = yum(u), h = u > 0 && u < 1 ? Math.sin(u * PI) : 0; mus.position.set(AKX + 1.05, .12 - .1 * gec(yu, .15, .3), mix(-5.1, -15.5, yu)); mus.rotation.y = PI; mus.userData.adim(yu * 26); mus.userData.bac.forEach(q => q.rotation.x *= h); mus.userData.kol.forEach((q, j) => q.rotation.x = Math.sin(yu * 26) * (j ? .5 : -.5) * h); }
   // akşam göğü, deniz ve karşı kıyı
-  ufuk.g.visible = karsi.visible = borsa.visible = arka.visible = v && !sokak; if (v) { const sn = b === 1 ? 1 - .82 * gec(yak, 0, .7) : 1; gokM.forEach(([m, o]) => { m.opacity = o * in_; m.color?.setScalar(sn); }); aksam.material.color.setScalar(sn); aksam.material.opacity = sokak ? 1 : in_; S.r.toneMappingExposure = 1.05 * mix(.3, 1, sn); ufuk.kare(t, cam); const yu = 1 - gec(in_, .15, 1); borsa.position.y = BY - 26 * yu + dY; karsi.position.y = KIY - 26 * yu + dY; arka.position.y = -6 * yu + dY; if (yakin) { ev.position.y = .01 - 6 * yu + dY; mus.position.y -= 6 * yu - dY; } bb.usta.rotation.y = PI + Math.sin(t * .7) * .3; } denizE.visible = in_ < 1 && !sokak;
+  ufuk.g.visible = karsi.visible = borsa.visible = arka.visible = v && !sokak; if (v) { const sn = b === 1 ? 1 - .82 * gec(yak, 0, .7) : 1; gokM.forEach(([m, o]) => { m.opacity = o * in_; m.color?.setScalar(sn); }); aksam.material.color.setScalar(sn); aksam.material.opacity = sokak ? 1 : in_; S.r.toneMappingExposure = 1.05 * mix(.3, 1, sn); ufuk.kare(t, cam); const yu = 1 - gec(in_, .15, 1); borsa.position.y = BY - 26 * yu + dY; karsi.position.y = KIY - 26 * yu + dY; arka.position.y = -6 * yu + dY; if (yakin) { ev.position.y = .01 - 6 * yu + dY; mus.position.y -= 6 * yu - dY; } } denizE.visible = in_ < 1 && !sokak;
   const sf = sokak ? 0 : in_; sc.fog.color.lerpColors(FA, FB2, sf).multiplyScalar(b === 1 ? 1 - .82 * gec(yak, 0, .7) : 1); sc.fog.near = mix(60, 45, sf); sc.fog.far = mix(130, 190, sf);
   if (cik === null && b === 1 && s >= 1.5) perde.hazirla(HIK);
 }

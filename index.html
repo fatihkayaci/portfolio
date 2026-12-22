@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<script>if(/[?&]teknik=sophram(&|$)/.test(location.search))location.replace("is/sophram.html#bodrum")</script>
+<script>{const m=/[?&]teknik=(sophram|borsa)(&|$)/.exec(location.search);m&&location.replace("is/"+m[1]+".html#bodrum")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fatih Kayacı, yazılım geliştirici</title>
 <meta name="description" content="Fatih Kayacı, İstanbul'da yaşayan bilgisayar mühendisi. Restoran sistemi Sophram'ı geliştiriyor, Dost'un yazılım tarafını yürütüyor, CyfTech ile yazılım üretiyor.">
@@ -79,7 +79,7 @@
 <p>Hangi kurum hangi hisseyi topluyor, hangisi boşaltıyor, gün gün gösteriyor. Tek müşteri için başladı, CyfTech ile abonelikli bir ürüne dönüştürüyoruz.</p>
 <p>O yüzden hâlâ şantiyede. Bitince ortadaki adaya taşınacak.</p>
 <dl class="sayi"><div><dt>en yavaş sayfa, önce</dt><dd>38 sn</dd></div><div><dt>en yavaş sayfa, şimdi</dt><dd>1,4 sn</dd></div></dl>
-<div class="dugme"><a class="btn" href="is/borsa.html">Nasıl yaptığımı oku</a><a class="tk-ac" href="?teknik=borsa" data-proje="borsa">Teknik taraf</a><a href="film/borsa.html#oynat">Filmini izle</a><a href="https://borsa.cyftech.com.tr/tanitim" target="_blank" rel="noopener">borsa.cyftech.com.tr</a></div>
+<div class="dugme"><a class="btn" href="is/borsa.html">Binaya gir</a><a href="https://borsa.cyftech.com.tr/tanitim" target="_blank" rel="noopener">borsa.cyftech.com.tr</a></div>
 </div></div></section>
 <section class="durak" data-durak="fatih" id="hakkimda"><div class="ic"><div class="soz">
 <div class="kimlik"><img src="img/fatih-dekupe.webp" width="1063" height="1247" alt="Fatih Kayacı"><h2>Burası da benim evim</h2></div>
@@ -123,6 +123,6 @@
 <p class="tk-tel-kanit" aria-live="polite"></p>
 </div>
 <script type="module" src="sahne/posta.js?v=3"></script>
-<script type="module" src="teknik/giris.js?v=4"></script>
+<script type="module" src="teknik/giris.js?v=5"></script>
 </body>
 </html>

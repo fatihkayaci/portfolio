@@ -22,40 +22,58 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
-<link href="../site.css?v=28" rel="stylesheet">
-<link href="ic.css?v=12" rel="stylesheet">
+<link href="../site.css?v=31" rel="stylesheet">
+<link href="ic.css?v=17" rel="stylesheet">
 </head>
 <body class="ayrinti icerde" style="--gece:#101a33;--pano:#101a33">
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><p class="olay" aria-hidden="true"></p></div>
 <nav class="menu" aria-label="Ana menü"><a href="../#borsa">Mahalleye dön</a><a href="../#iletisim">Bana yaz</a></nav>
 <main data-is="borsa">
-<section class="bolum" data-durak="borsa"><div class="soz">
+<section class="bolum" data-kat="Giriş" data-durak="borsa"><div class="soz">
 <h1>Borsa Panel</h1>
 <p class="ozet">Borsa İstanbul hisselerinde lotların hangi kurumdan çıkıp hangisine girdiğini gün gün gösteren panel. CyfTech ile geliştiriyoruz.</p>
 </div></section>
-<section class="bolum" data-durak="borsa-2"><div class="soz">
+<section class="bolum" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
+<h2>Lotlar nereye gidiyor?</h2>
+<p>Lotlar her gün kurumdan kuruma el değiştiriyor, elle takip edilmiyor. Panelin ne işe yaradığı 42 saniyelik küçük bir filmde.</p>
+<div class="dugme"><a class="btn" href="../film/borsa.html?izle" data-film="hikaye">Filmi izle</a><span>Sesi istersen filmin içinden açarsın.</span></div>
+</div></section>
+<section class="bolum" data-kat="Gişeler" data-yer="zemin" data-durak="borsa-2"><div class="soz">
 <h2>Neye bakıyor?</h2>
 <p>Bir hisseyi hangi kurumun topladığı, hangisinin boşalttığı takas verisinde yazar. Ama o veri her gün binlerce satırdır ve elle takip edilmez.</p>
 <p>Panel 2020'den bugüne veriyi tutuyor, iki gün arasındaki farkı hesaplıyor ve payını belirgin değiştiren kurumları öne çıkarıyor.</p>
-<figure><a class="buyut" href="../img/borsa-akis.webp"><img src="../img/borsa-akis.webp" width="1500" height="900" loading="lazy" alt="Lotların hangi kurumdan çıkıp hangisine girdiğini gösteren ekran"><span aria-hidden="true">Büyüt</span></a><figcaption>Hisse ve kurum adları ile değerler örnektir.</figcaption></figure>
+<figure><a class="buyut" href="../img/borsa-akis.webp?v=2"><img src="../img/borsa-akis.webp?v=2" width="1500" height="900" loading="lazy" alt="Lotların hangi kurumdan çıkıp hangisine girdiğini gösteren ekran"><span aria-hidden="true">Büyüt</span></a><figcaption>Hisse ve kurum adları ile değerler örnektir.</figcaption></figure>
 </div></section>
-<section class="bolum" data-durak="borsa-3"><div class="soz">
-<h2>38 saniyeyi nasıl 1,4’e indirdim?</h2>
-<p>Veri büyüyünce ilk kez açılan bir hisse sayfası 20 ile 38 saniye arasında sürmeye başladı. Veri tarihe göre diziliydi, tek bir hissenin satırları ise diskin her yanına dağılmıştı.</p>
-<p>Kayıtları hisseye göre düzenledim, günlük farkları da önceden hesaplattım. Aynı sayfa artık en geç 1,4 saniyede açılıyor.</p>
-
-</div></section>
-<section class="bolum" data-durak="borsa"><div class="soz">
+<section class="bolum" id="kapi" data-kat="Kapı" data-durak="borsa"><div class="soz">
 <h2>Şimdi nereye gidiyor?</h2>
 <p>Tek bir müşteri için başladı. Şimdi CyfTech ile onu herkesin abone olabileceği bir ürüne dönüştürüyoruz. Yatırım tavsiyesi vermiyor, yalnızca veriyi okunur hale getiriyor.</p>
-<dl class="kunye"><dt>Ekip</dt><dd>CyfTech</dd><dt>Durum</dt><dd>Kullanımda, geliştirme sürüyor</dd><dt>Neyle yazdık</dt><dd>.NET, Next.js, PostgreSQL, Docker</dd></dl><div class="dugme"><a class="btn" href="../film/borsa.html#oynat">Filmini izle</a><a href="https://borsa.cyftech.com.tr/tanitim" target="_blank" rel="noopener">borsa.cyftech.com.tr</a></div>
+<dl class="kunye"><dt>Ekip</dt><dd>CyfTech</dd><dt>Durum</dt><dd>Kullanımda, geliştirme sürüyor</dd><dt>Neyle yazdık</dt><dd>.NET, Next.js, PostgreSQL, Docker</dd></dl>
+<div class="dugme"><a class="btn" href="../#iletisim">Bana yaz</a><a href="https://borsa.cyftech.com.tr/tanitim" target="_blank" rel="noopener">borsa.cyftech.com.tr</a></div>
+<div class="sirada"><p>Sıradaki bina Leyla Pektaş.</p><a class="btn iki" href="leyla-pektas.html">Leyla Pektaş'a geç</a></div>
 </div></section>
-<section class="bolum" data-durak="leyla"><div class="soz">
-<h2>Sıradaki bina: Leyla Pektaş</h2>
-<div class="dugme"><a class="btn iki" href="leyla-pektas.html">Leyla Pektaş nasıl yapıldı?</a><a href="../">Mahalleye dön</a></div>
-<div class="davet"><p>Senin de böyle bir işin mi var? Anlat, nasıl yapılacağını konuşalım.</p><a class="btn" href="../#iletisim">Bana yaz</a></div>
+<section class="bolum" data-kat="Arşiv" data-yer="alt kat" data-durak="borsa-3"><div class="soz">
+<h2>38 saniyeyi nasıl 1,4’e indirdim?</h2>
+<p>Veri büyüyünce ilk kez açılan bir hisse sayfası 20 ile 38 saniye arasında sürmeye başladı. Veri tarihe göre diziliydi, tek bir hissenin satırları ise farklı yerlere dağılmıştı.</p>
+<p>Kayıtları hisseye göre düzenledim, günlük farkları da önceden hesaplattım. Aynı sayfa artık en geç 1,4 saniyede açılıyor.</p>
+</div></section>
+<section class="bolum" id="bodrum" data-kat="Bodrum" data-yer="en alt"><div class="soz">
+<h2>Teknik taraf</h2>
+<!-- bodrum -->
+<p>Lotların hangi kurumdan çıkıp hangisine girdiğini gün gün gösteren panel. CyfTech ile geliştiriyoruz; veri toplayıcı, veritabanı ve yayın tarafı benim.</p>
+<dl class="olcu"><div><dt>commit</dt><dd>29</dd></div></dl>
+<div class="dugme"><a class="btn tumu" href="#detay">Tüm teknik detaylar</a><a class="tekfilm" href="../film/neyle.html?bolum=borsa" data-film="teknik">Teknik filmi izle</a></div>
+<div class="tum" id="detay">
+<dl class="kunye"><dt>Sunucu</dt><dd>.NET 10 Minimal API, ayrı veri toplayıcı</dd><dt>Arayüz</dt><dd>Next.js 16, Chart.js</dd><dt>Veri</dt><dd>PostgreSQL 17, düz SQL</dd><dt>Yayın</dt><dd>Docker Compose, Caddy</dd></dl>
+<h3>Koddan</h3>
+<div class="koddan">
+<details><summary><b>PostgreSQL</b><small>iş kuyruğu bir tablo</small></summary><div class="metin"><p>Veri toplayıcının iş kuyruğu ayrı bir araç değil, bir PostgreSQL tablosu. İşçiler aynı satırı kapmadan, birbirini beklemeden iş alıyor.</p><figure class="pj-kk"><pre><code><span class="sat" style="--g:4ch"><span class="an">var</span> sql = $<span class="dz">""</span>"</span><span class="sat" style="--g:8ch">    <span class="an">update</span> collector.job <span class="an">set</span> status = <span class="dz">'running'</span>, attempts = attempts + 1, updated_at = now()</span><span class="sat" style="--g:8ch">    <span class="an">where</span> id = (</span><span class="sat" style="--g:12ch">        <span class="an">select</span> id <span class="an">from</span> collector.job</span><span class="sat" style="--g:12ch">        {pick}</span><span class="sat" style="--g:12ch">        <span class="an">limit</span> 1 <span class="an">for</span> <span class="an">update</span> <span class="an">skip</span> <span class="an">locked</span>)</span><span class="sat" style="--g:8ch">    <span class="an">returning</span> id, kind, key, payload::text, attempts, priority, sort_key</span><span class="sat" style="--g:8ch">    <span class="dz">""</span>";</span></code></pre><figcaption>backend/Borsa.Collector/JobQueue.cs</figcaption></figure></div></details>
+<details><summary><b>Düz SQL, sorgu iyileştirme</b><small>kapsayan indeks</small></summary><div class="metin"><p>Tablo tarihe göre dizili; bir hissenin satırları binlerce sayfaya dağılıyordu. Kapsayan indeksle hisse sayfası tabloya hiç gitmeden indeksten okunuyor.</p><figure class="pj-kk"><pre><code><span class="sat" style="--g:3ch"><span class="yr">-- Hisse bazlı okumalar (hisse sayfası, kimden kime) tabloya gitmeden indeksten sıralı okunur. Tablo tarihe göre dizili</span></span><span class="sat" style="--g:3ch"><span class="yr">-- olduğundan bir hissenin satırları binlerce sayfaya dağılır; düz (symbol_id, d) indeksiyle soğuk hisse 25–40 sn sürüyordu.</span></span><span class="sat" style="--g:4ch"><span class="atla">…</span></span><span class="sat" style="--g:4ch"><span class="an">create</span> <span class="an">index</span> <span class="an">if</span> <span class="an">not</span> <span class="an">exists</span> takas_position_symbol_cover <span class="an">on</span> mkt.takas_position (symbol_id, d, member_id) <span class="an">include</span> (quantity);</span><span class="sat" style="--g:4ch"><span class="an">drop</span> <span class="an">index</span> <span class="an">if</span> <span class="an">exists</span> mkt.takas_position_symbol_d;</span><span class="sat" style="--g:4ch"><span class="atla">…</span></span><span class="sat" style="--g:3ch"><span class="yr">-- Aynı neden: hissenin AKD günleri ve aralık toplamları index-only scan ile okunur.</span></span><span class="sat" style="--g:4ch"><span class="an">create</span> <span class="an">index</span> <span class="an">if</span> <span class="an">not</span> <span class="an">exists</span> akd_daily_symbol_cover <span class="an">on</span> mkt.akd_daily (symbol_id, d, member_id)</span><span class="sat" style="--g:8ch">    <span class="an">include</span> (buy_qty, sell_qty, net_qty, buy_volume, sell_volume);</span><span class="sat" style="--g:4ch"><span class="an">drop</span> <span class="an">index</span> <span class="an">if</span> <span class="an">exists</span> mkt.akd_daily_symbol_d;</span></code></pre><figcaption>backend/Borsa.Collector/schema.sql</figcaption></figure></div></details>
+</div>
+<div class="dugme"><a class="btn iki" href="../film/neyle.html?bolum=borsa" data-film="teknik">Teknik filmi izle (7 saniye)</a><a href="../?teknik">Bütün projelerin teknik tarafı</a></div>
+</div>
+<!-- /bodrum -->
 </div></section>
 </main>
-<script type="module" src="../sahne/ic-borsa.js?v=4"></script>
+<script type="module" src="../sahne/ic-borsa.js?v=6"></script>
 </body>
 </html>

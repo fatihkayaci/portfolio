@@ -9,7 +9,7 @@ import { projeHTML, projeBagla } from './proje.js';
 // i: karanlık zeminde parlayan ışık rengi (cephe rengi koyu kalan binalarda daha açık tonu)
 // durumSinif: canli (yeşil nokta), yapim (sarı nokta); kapali: soluk görünür; navAlt: kısa durum (şu an kullanılmıyor)
 // binası biten projelerin sayfası; kartları ve bağlantıları o binanın bodrumuna gider (index.html'deki ?teknik= yönlendirmesiyle birlikte güncellenir)
-const BINA = { sophram: 'is/sophram.html' };
+const BINA = { sophram: 'is/sophram.html', borsa: 'is/borsa.html' };
 const projeYol = id => BINA[id] ? BINA[id] + '#bodrum' : '#proje-' + id;
 export const PROJE = [
   { id: 'sophram', ad: 'Sophram<i>.</i>', duz: 'Sophram', bina: 'sophram', c: '#3f8f68', i: '#6fc39a', durum: 'canlıda', durumSinif: 'canli',

@@ -314,7 +314,7 @@ let vinc2, yuk2, kepce, usta;
   const k1 = kup(kepce, .13, .13, 1, sari, .2, .68, .62); k1.rotation.x = -.6; const k2 = kup(kepce, .1, .75, .1, sari, .2, .66, 1.12); k2.rotation.x = -.25; blok(kepce, .36, .24, .28, '#2b3148', .2, .16, 1.2, .05);
   // tabela, dubalar, usta
   [-.75, .75].forEach(x => sil(g, .035, .035, 1.15, '#7d5638', 1.9 + x, 0, 2.6, 6)); blok(g, 2, .72, .08, sari, 1.9, .62, 2.6, .03);
-  pano(g, 1.9, .64, (x, w, h) => { x.fillStyle = sari; x.fillRect(0, 0, w, h); yz(x, 'Yapım', w / 2, h * .44, `900 ${h * .36}px Archivo`, lacivert); yz(x, 'aşamasında', w / 2, h * .83, `900 ${h * .36}px Archivo`, lacivert); }, 1.9, .98, 2.65, 0, .75);
+  pano(g, 1.9, .64, (x, w, h) => { x.fillStyle = sari; x.fillRect(0, 0, w, h); yz(x, 'Yeni sürüm', w / 2, h * .44, `900 ${h * .29}px Archivo`, lacivert); yz(x, 'hazırlanıyor', w / 2, h * .8, `900 ${h * .29}px Archivo`, lacivert); }, 1.9, .98, 2.65, 0, .75);
   [[.5, 2.9], [3.1, 2.1], [-.9, 2.95]].forEach(([x, z]) => { blok(g, .26, .04, .26, '#e2604a', x, 0, z, .03); ekle(new T.ConeGeometry(.1, .36, 12), std('#e2604a'), g, x, .2, z); sil(g, .062, .076, .08, kr, x, .18, z, 12); });
   usta = grup(g, 2.4, 1.41, .92); sil(usta, .12, .16, .46, '#e2604a', 0, .14, 0, 12); kure(usta, .13, '#e7b48e', 0, .74, 0); ekle(new T.SphereGeometry(.16, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), std(sari), usta, 0, .77, 0); sil(usta, .19, .19, .03, sari, 0, .76, .02, 16); [-.07, .07].forEach(x => sil(usta, .045, .045, .18, '#2b3148', x, 0, 0, 6));
 }
@@ -557,7 +557,7 @@ const adKoy = () => { const v = ust && genel && ADI[ust] && !IS && TK.p === 0; a
 // binanın kapısına dalar (tkKameraBina), cephe rengi görüntüyü kaplar ve o renk proje sayfasının başına oturur (zarCiz); çıkış aynı binanın önüne iner.
 // "Binaya gir": kamera binanın önüne, iş sayfasının açılacağı açıya yaklaşır, görüntü kararır, sayfa aynı açıdan açılır (ic-ortak.js 'giris').
 // x, y, z, yaw, el: iş sayfasının ilk karesindeki bakış; u: oradaki açılış uzaklığının mahalledeki karşılığı
-const YAKLAS = { sophram: { x: 3.42, y: 2.35, z: 2.4, yaw: .618, el: .27, u: 20 } }; let giren = null;
+const YAKLAS = { sophram: { x: 3.42, y: 2.35, z: 2.4, yaw: .618, el: .27, u: 20 }, borsa: { x: 16.35, y: 2.3, z: -4.6, yaw: .56, el: .2, u: 18 } }; let giren = null;
 const kararma = Object.assign(document.createElement('div'), { className: 'kararma' }); document.body.append(kararma);
 document.querySelectorAll('[data-durak] a.btn[href^="is/"]').forEach(a => { const ad = a.closest('[data-durak]').dataset.durak; if (!YAKLAS[ad]) return;
   a.addEventListener('pointerenter', () => { if (a.onden) return; a.onden = 1; document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: a.href })); });
