@@ -1,5 +1,5 @@
 // "Bana yaz" formu. Gönder'e basılınca sahneye haber verir, posta arabası yola çıkar.
-const ADRES = '';   // formu alan backend'in adresi; boşken araba yine gider, sonunda mesaj e-postayla yollanır
+const ADRES = 'https://form.fatihkayaci.com/mesaj';   // formu alan servis (portfolio-form); boşken araba yine gider, sonunda mesaj e-postayla yollanır
 const f = document.querySelector('form.mektup'), yolda = document.querySelector('.yolda'), durum = yolda.querySelector('.durum'), yeni = yolda.querySelector('.yeniden'), uyari = f.querySelector('.uyari'), dugme = f.querySelector('.btn');
 const mail = yolda.querySelector('.maille'), soyle = s => { uyari.textContent = s; uyari.hidden = !s; };
 const yolla = async v => {
