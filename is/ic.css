@@ -48,8 +48,6 @@
 .asansor button[aria-current]{color:var(--k);font-weight:750}
 .asansor button[aria-current]::after{background:#F2A900;box-shadow:0 0 12px #F2A900b0}
 /* bodrumdaki kâğıtların klavye düğmeleri: odaklanınca kâğıdın çevresi çizilir */
-.fisler button{position:fixed;left:70%;top:40%;width:1px;height:1px;padding:0;border:0;background:none;color:transparent;font-size:1px;overflow:hidden;pointer-events:none!important}
-.fisler button:focus-visible{outline:4px solid #F2A900;outline-offset:3px;border-radius:4px}
 /* kapı katı: sıradaki bina */
 .sirada{margin-top:44px;font-weight:650}
 .sirada p{margin:0 0 14px}
@@ -112,11 +110,47 @@ details .metin{padding:14px 0 22px}
 .oku .tum :is(.kararlar,.koddan){max-width:none}
 .oku .tum .olcu{margin-top:0}
 .oku .btn.iki{background:#1b2238;color:#fff6e4}
+/* tıklanabilen yerin işareti: sarı yuvarlak düğme (ic-ortak.js SIMGE). Dokunma alanı 44 piksel, görünen yuvarlak daha küçük */
+.isaretler{position:fixed;z-index:3;left:0;top:0}
+.isaret{position:absolute;left:-22px;top:-22px;width:44px;height:44px;padding:0;border:0;background:none;color:#1b2238;font:inherit;display:grid;place-items:center;cursor:pointer;visibility:hidden;opacity:0;text-decoration:none}
+.isaret.gor{visibility:visible;opacity:1;transition:opacity .3s}
+.isaret i{width:34px;height:34px;border-radius:50%;background:#F2A900;display:grid;place-items:center;box-shadow:0 2px 8px #0b132866,0 0 0 2px #fff6e4;transition:scale .18s}
+.isaret svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.isaret.buyuk{left:-34px;top:-34px;width:68px;height:68px}
+.isaret.buyuk i{width:62px;height:62px;box-shadow:0 4px 18px #0b132899,0 0 0 3px #fff6e4}
+.isaret:is(:hover,:focus-visible,.ust){z-index:2}
+.isaret:is(:hover,:focus-visible,.ust) i{scale:1.18}
+.isaret:focus-visible{outline:none}
+.isaret:focus-visible i{outline:3px solid #fff6e4;outline-offset:4px}
+.isaret span{position:absolute;left:calc(100% + 2px);top:50%;translate:0 -50%;padding:7px 14px;border-radius:99px;background:#1b2238;color:#fff6e4;font-weight:700;font-size:1rem;line-height:1.2;white-space:nowrap;box-shadow:0 0 0 2px #F2A900;opacity:0;pointer-events:none;transition:opacity .15s}
+.isaret.solda span{left:auto;right:calc(100% + 2px)}
+.isaret:is(:hover,:focus-visible,.ust) span{opacity:1}
+.isaret .kisa{display:none}
+.isaret .etiket{opacity:1;padding:5px 12px;font-size:.95rem;font-weight:650;box-shadow:none}
+.isaret.etiketli .kisa{display:none!important}
+.isaret.etiketli:is(:hover,:focus-visible,.ust) .etiket{opacity:0}
+@media (prefers-reduced-motion:no-preference){.isaret.gor i{animation:isil 1.5s .15s ease-out 1}}
+@keyframes isil{0%{box-shadow:0 0 0 2px #fff6e4,0 0 0 0 #F2A900cc}45%{box-shadow:0 0 0 2px #fff6e4,0 0 26px 14px #F2A90099}100%{box-shadow:0 0 0 2px #fff6e4,0 0 0 22px #F2A90000}}
+/* dokunmatikte üstüne gelme yok: kısa yazı hep görünür */
+@media (max-aspect-ratio:115/100),(hover:none){
+ .isaret .uzun{display:none}
+ .isaret .kisa{display:block;opacity:1;padding:4px 9px;font-size:.82rem;left:calc(50% + 17px);box-shadow:none}
+ .isaret.solda .kisa{right:calc(50% + 17px)}
+ .isaret:not(.buyuk) .kisa{padding:3px 8px;font-size:.78rem}
+ .isaret i{width:26px;height:26px}
+ .isaret .etiket,.isaret.etiketli:is(:hover,:focus-visible,.ust) .etiket{opacity:1;left:calc(50% + 17px);right:auto;padding:3px 9px;font-size:.78rem}
+ .isaret.buyuk{left:-24px;top:-24px;width:48px;height:48px}
+ .isaret.buyuk i{width:42px;height:42px}
+ .isaret.buyuk .kisa{left:calc(50% + 25px)}
+ .isaret.buyuk.solda .kisa{left:auto;right:calc(50% + 25px)}
+}
+@keyframes kat-adi{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
+.buyut span::before{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='11' fill='%23F2A900'/%3E%3Cpath d='M11 5.500v11M5.500 11h11' stroke='%231b2238' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E");display:inline-block;height:22px;vertical-align:-.36em;margin:0 7px 0 -7px}
 /* sinema: ışıklar söner, yazılar çekilir, film perdenin üstünde açılır */
-main,.menu,.asansor,.olay{transition:opacity .3s}
-.film-geliyor :is(main,.menu,.asansor,.olay){opacity:0;pointer-events:none}
+main,.menu,.asansor,.olay,.isaretler{transition:opacity .3s}
+.film-geliyor :is(main,.menu,.asansor,.olay,.isaretler){opacity:0;pointer-events:none}
 .icerde .sahne-kap::after{transition:opacity .6s}
-.film-geliyor .sahne-kap::after{opacity:0}
+:is(.film-geliyor .sahne-kap,.sahne-kap.ortada)::after{opacity:0}
 body::after{content:"";position:fixed;z-index:5;inset:0;background:#060a15;opacity:0;pointer-events:none;transition:opacity .4s}
 .film-acik::after{opacity:.9}
 .film-kap{position:fixed;z-index:6;top:calc(50dvh + 14px);left:50%;width:min(94vw,(100dvh - 104px)*16/9);aspect-ratio:16/9;margin:0;translate:-50% -50%;transform-origin:0 0;background:#0b0f14;border-radius:14px;box-shadow:0 0 90px #dfe8ff26}
@@ -133,11 +167,11 @@ body::after{content:"";position:fixed;z-index:5;inset:0;background:#060a15;opaci
  .asansor{right:6px;top:calc(var(--ust)/2 + 20px);padding:5px 3px;border-radius:18px}
  .asansor button{position:relative;width:30px;height:clamp(24px,3.7svh,31px);padding:0;justify-content:center}
  .asansor span,.asansor:is(:hover,:focus-within) span{position:absolute;right:36px;max-width:none;margin:0;opacity:1;padding:3px 12px;border-radius:99px;background:#0b1328f0;font-size:.92rem;white-space:nowrap;visibility:hidden}
- .asansor button[aria-current] span{visibility:visible}
+ .asansor button[aria-current] span{visibility:visible;animation:kat-adi 3.2s forwards}
  .asansor button::after{width:13px;height:13px}
  .asansor,.asansor:is(:hover,:focus-within){background:#0b1328c4}
  .asansor small{display:none}
- .tumu,.fisler{display:none}
+ .tumu{display:none}
  .tum .kunye{grid-template-columns:4.6em 1fr}
  .olcu{gap:12px 22px}
  .tum summary{padding:10px 34px 10px 0}

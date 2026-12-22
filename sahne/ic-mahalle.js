@@ -1,5 +1,6 @@
 // İş sayfalarının girişi: binanın çevresindeki akşam mahallesi. Komşular mahalle-kaynak.js'teki binaların aynısıdır.
 import { T, rastgele, std, isik, ekle, grup, sekil, blok, kup, sil, kure, torna, yz, pano, birlestir } from './ortak.js';
+import { taban, ozel, KES } from './ic-yeralti.js';
 const cam = (c, e, g) => new T.MeshStandardMaterial({ color: c, emissive: e, emissiveIntensity: g, roughness: .2 });
 const CAM = cam('#5f8fa3', '#ffcf87', 1.35), CAM2 = cam('#5f8fa3', '#ffb96a', .95), CAM0 = cam('#4d7488', '#7fa0ff', .12);
 const pencere = (p, w, h, x, y, z, yan, cerc, m) => { const g = grup(p, x, y, z); g.rotation.y = yan ? Math.PI / 2 : 0; kup(g, w + .16, h + .16, .1, cerc); kup(g, w, h, .13, m).castShadow = false; kup(g, .05, h, .16, cerc); blok(g, w + .3, .08, .22, cerc, 0, -h / 2 - .14, .06, .03); };
@@ -22,19 +23,20 @@ export const sayda = (p, x, z, k, R) => {
   [[0, .1, 1], [-.42, .065, .925], [.42, .065, .925]].forEach(([x, q, k]) => { const o = ekle(new T.TorusGeometry(1.14 * k, q, 10, 40, Math.PI), sr, b, x, 0, 0); o.rotation.y = Math.PI / 2; o.scale.set(1.16, .98, 1); }); sil(b, 1.3, 1.34, .1, sr, 0, -.08, 0, 48).scale.z = 1.16; sil(b, 1.02, 1.1, .09, sr, 0, -.09, .86, 40).scale.z = .98; return g;
 };
 
-// Sophram'ın çevresi: arkada Leyla Pektaş ve Sayda, solda park, önde yol
+// Sophram'ın çevresi: arkada Leyla Pektaş ve Sayda, solda park, önde yol. on: kesit açılırken kaybolan ön şerit (yol, karşı kaldırım), arkası yerinde durur
 export const sophramCevresi = sc => {
-  const g = grup(sc), R = rastgele(23), Y = '#4f9a63', P = '#e79ab0';
-  { const s = ekle(new T.ShapeGeometry(sekil(78, 66, 16)).rotateX(-Math.PI / 2), std('#23546f'), g, -7, -1.04, -8); s.castShadow = false; }
-  blok(g, 64, .5, 52, '#c9a877', -7, -1.12, -8, 9); blok(g, 62.6, .6, 50.6, '#eadfc9', -7, -.64, -8, 8.4);
-  // yol: önde ve sağda, köşede birleşir
-  const yol = '#565d70'; blok(g, 58, .03, 4.4, yol, -8.5, -.03, 14.2, .5); blok(g, 4.4, .03, 44, yol, 18.3, -.028, -5.6, .5); for (let i = 0; i < 18; i++) kup(g, 1.5, .02, .14, '#f4ead6', -34 + i * 3, .02, 14.2); for (let i = 0; i < 12; i++) kup(g, .14, .02, 1.5, '#f4ead6', 18.3, .022, 10 - i * 3);
+  let taksi; const g = grup(sc), on = grup(sc), R = rastgele(23), Y = '#4f9a63', P = '#e79ab0', yol = '#565d70', ser = '#f4ead6', X = [-46, 46], YX = 19.8;
+  taban(g, ...X, -36, KES, -.64, -.04, '#eadfc9', true); taban(on, ...X, KES, 17.3, -.64, -.04, '#eadfc9'); taban(on, X[0] - .4, X[1] + .4, KES, 17.9, -1.12, -.62, '#c9a877');
+  blok(on, 92, .03, 4.4, yol, 0, -.03, 14.2, .5); for (let i = 0; i < 30; i++) kup(on, 1.5, .02, .14, ser, -44 + i * 3, .02, 14.2);
+  kup(g, 4.4, .03, 41, yol, YX, -.02, KES - 20.5); kup(on, 4.4, .03, 7, yol, YX, -.02, KES + 3.5); for (let i = 0; i < 13; i++) kup(g, .14, .02, 1.5, ser, YX, .012, 4.4 - i * 3);
   leyla(g, 3.2, -15, 1.75, R); sayda(g, -10.5, -14.5, 1.45, R); blok(g, 14, .08, 13, '#eec9b6', 3.2, -.04, -15, 1.2); blok(g, 13, .08, 13, '#c9c0ae', -11.4, -.04, -15, 1.2);
-  blok(g, 15, .08, 17, '#a9c983', -20, -.04, 1.6, 1.4);   // park
-  { const h = grup(g, -19.5, 0, 1); sil(h, 2.7, 2.9, .5, '#d9d2c0', 0, 0, 0, 32); sil(h, 2.3, 2.3, .06, '#6fb7c4', 0, .48, 0, 32); sil(h, .4, .55, 1.5, '#e8e2d2', 0, .4, 0, 18); sil(h, 1, .7, .2, '#e8e2d2', 0, 1.8, 0, 24); }
-  [[-25, -4, 1.5, Y], [-25.4, 6, 1.35, P], [-14.6, -4.4, 1.25, P], [-14.4, 7.6, 1.3, Y], [12.6, -8.5, 1.3, Y], [13.2, 9.6, 1.25, Y], [-10.8, 10.4, 1.15, Y], [-5, -9.6, 1.2, Y], [12.8, .6, 1.15, P], [-32, 1, 1.5, Y], [22.6, 5, 1.3, Y], [22.8, -12, 1.4, Y]].forEach(([x, z, k, c]) => agac(g, x, z, k, c, R));
-  const lamba = isik('#ffe2a8', 2.6); [[-9.6, 11.4], [10.4, 11.4], [15.3, -6], [-12, -6.4]].forEach(([x, z]) => { sil(g, .08, .12, 4, '#2b3148', x, 0, z, 8); kure(g, .36, lamba, x, 4.2, z); });
+  kup(g, 15, .08, 12.8, '#a9c983', -21, 0, KES - 6.4); kup(on, 15, .08, 4, '#a9c983', -21, 0, KES + 2);   // park
+  { const h = grup(g, -20.5, 0, 0); sil(h, 2.7, 2.9, .5, '#d9d2c0', 0, 0, 0, 32); sil(h, 2.3, 2.3, .06, '#6fb7c4', 0, .48, 0, 32); sil(h, .4, .55, 1.5, '#e8e2d2', 0, .4, 0, 18); sil(h, 1, .7, .2, '#e8e2d2', 0, 1.8, 0, 24); }
+  const A = [[-26, -4, 1.5, Y], [-26.4, 6.8, 1.35, P], [-15.6, -4.4, 1.25, P], [-15.4, 8.4, 1.3, Y], [12.9, -8.5, 1.3, Y], [24.4, 9.5, 1.25, Y], [-10.8, 10.4, 1.15, Y], [-5, -9.6, 1.2, Y], [14.4, -.6, 1.1, P], [-33, 1, 1.5, Y], [24.4, 3, 1.3, Y], [24.6, -10, 1.4, P], [-14.2, 2.6, 1.05, Y], [32, -3, 1.4, Y]]; A.forEach(([x, z, k, c]) => agac(z > KES ? on : g, x, z, k, c, R));
+  const lamba = isik('#ffe2a8', 2.6); [[-9.6, 11.4], [13.6, 11.5], [16.6, -6], [-12, -6.4], [-11.4, 3.6], [23, -2]].forEach(([x, z]) => { const p = z > KES ? on : g; sil(p, .08, .12, 4, '#2b3148', x, 0, z, 8); kure(p, .36, lamba, x, 4.2, z); });
+  // sokağın arkasındaki evler: koyu, birkaç penceresi yanık
+  { const r2 = rastgele(8), D = ['#3a3766', '#443c6b', '#332f5c', '#4c4070']; for (let i = 0; i < 13; i++) { const x = -45 + i * 7.4 + r2() * 1.5, h = 4.5 + r2() * 6, w = 4.6 + r2() * 1.8, z = -31 - r2() * 3; blok(g, w, h, 4.5, D[i % 4], x, -.04, z, .15); blok(g, w + .3, .25, 4.8, '#544a7d', x, h - .04, z, .15); for (let a = 0; a < 3; a++) for (let b = 0; b < Math.floor(h / 1.7); b++) kup(g, .7, .8, .08, r2() < .45 ? CAM2 : CAM0, x + (a - 1) * w * .3, 1.1 + b * 1.6, z + 2.27); } }
   // taksi
-  { const t = grup(g, 9, 0, 13.4), s = '#f2b01e'; blok(t, 3.6, .75, 1.6, s, 0, .3, 0, .3); blok(t, 1.9, .62, 1.4, '#26304a', -.1, 1.02, 0, .25); blok(t, 1.7, .1, 1.3, s, -.1, 1.62, 0, .2); blok(t, .5, .22, .3, isik('#fff3cf', 1.6), -.1, 1.72, 0, .06); [-1.1, 1.1].forEach(x => [-.78, .78].forEach(z => { const w = ekle(new T.CylinderGeometry(.36, .36, .18, 18), std('#1c2030'), t, x, .36, z); w.rotation.x = Math.PI / 2; })); [-.5, .5].forEach(z => kure(t, .12, isik('#fff0c0', 3), -1.8, .7, z)); }
-  birlestir(g); return g;
+  { const t = taksi = grup(sc, 4.6, 0, 15.1), s = '#f2b01e'; blok(t, 3.6, .75, 1.6, s, 0, .3, 0, .3); blok(t, 1.9, .62, 1.4, '#26304a', -.1, 1.02, 0, .25); blok(t, 1.7, .1, 1.3, s, -.1, 1.62, 0, .2); blok(t, .5, .22, .3, isik('#fff3cf', 1.6), -.1, 1.72, 0, .06); [-1.1, 1.1].forEach(x => [-.78, .78].forEach(z => { const w = ekle(new T.CylinderGeometry(.36, .36, .18, 18), std('#1c2030'), t, x, .36, z); w.rotation.x = Math.PI / 2; })); [-.5, .5].forEach(z => kure(t, .12, isik('#fff0c0', 3), -1.8, .7, z)); }
+  birlestir(taksi); birlestir(g); birlestir(on); ozel(g); ozel(taksi); g.userData.taksi = taksi; g.userData.on = on; return g;
 };

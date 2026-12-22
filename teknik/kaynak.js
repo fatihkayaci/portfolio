@@ -181,6 +181,11 @@ const masalar = []; let fis;
   const am = camM('#ffcf87', 4, '#ffe9bd'); ip.getPoints(11).slice(1, -1).forEach(v => ekle(new T.SphereGeometry(.07, 10, 8), am, g, v.x, v.y - .07, v.z));
   fis = grup(g); const ft = doku(300, 360, (x, w, h) => { x.fillStyle = '#fffdf8'; x.fillRect(0, 0, w, h); yz(x, 'Masa 5', 28, 84, '700 62px Fr', '#24392f', 'left'); ['2 Pide', '1 Mercimek', '1 Künefe'].forEach((s, i) => yz(x, s, 28, 160 + i * 60, '600 40px Dm', '#4a3f36', 'left')); });
   ekle(new T.PlaneGeometry(.95, 1.14), new T.MeshStandardMaterial({ map: ft, side: T.DoubleSide, emissive: '#fff', emissiveMap: ft, emissiveIntensity: .25 }), fis).rotation.y = .75;
+  // çatıda açık hava sineması (binanın içindekiyle aynı)
+  const s = grup(g, -.55, 2.7, -1.55), pt = new T.TextureLoader().load('img/sophram-afis.webp?v=1'); pt.colorSpace = T.SRGBColorSpace; kup(s, 2.62, 1.52, .08, '#0b0f14', 0, 1.42, -1.02); [-1.24, 1.24].forEach(x => kup(s, .09, 2.2, .09, '#151b2c', x, 1.1, -1.08));
+  const ek = ekle(new T.PlaneGeometry(2.46, 1.384), new T.MeshStandardMaterial({ map: pt, roughness: .6, emissive: '#fff', emissiveMap: pt, emissiveIntensity: .75 }), s, 0, 1.42, -.97); ek.castShadow = false;
+  for (let j = 0; j < 2; j++) for (let i = 0; i < 4; i++) { const x = -.9 + i * .6, z = -.25 + j * .52; blok(s, .42, .2, .32, '#c4582c', x, .02, z, .06); blok(s, .42, .42, .1, '#d9703a', x, .1, z + .18, .04); }
+  [[-1.24, 2.1, -1.0, -1.95, 1.5, .85], [1.24, 2.1, -1.0, 3, 1.5, .85]].forEach(a => { const A = new T.Vector3(a[0], a[1], a[2]), B = new T.Vector3(a[3], a[4], a[5]), e = new T.QuadraticBezierCurve3(A, A.clone().lerp(B, .5).setY(1.35), B); sil(s, .03, .03, B.y, '#6b5a4a', B.x, 0, B.z, 6); ekle(new T.TubeGeometry(e, 12, .01, 4), std('#4a3f36'), s); e.getPoints(6).slice(1).forEach(v => ekle(new T.SphereGeometry(.05, 8, 6), am, s, v.x, v.y - .05, v.z)); });
 }
 
 // ---- Leyla Pektaş: mağaza
@@ -539,12 +544,26 @@ addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { fare.x =
 const isin = new T.Raycaster(), p2 = new T.Vector2();
 const vur = e => { const b = tuval.getBoundingClientRect(); p2.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); isin.setFromCamera(p2, cam); const h = isin.intersectObjects(Object.values(bina), true)[0]; return h && h.object.userData.bina || null; };
 tuval.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || TK.p > 0) return; ust = vur(e); tuval.style.cursor = ust && ust !== IS ? 'pointer' : ''; });
-tuval.addEventListener('pointerleave', () => ust = null); tuval.addEventListener('click', e => { if (TK.p > 0) return; const a = vur(e); if (a) git(a); });
+tuval.addEventListener('pointerleave', () => ust = null);
+// farenin geldiği binanın adı, çatısının üstünde
+const adE = Object.assign(document.createElement('p'), { className: 'bina-ad' }), adY = {}, adV = new T.Vector3(); adE.setAttribute('aria-hidden', 'true'); kutu.append(adE);
+const ADI = Object.fromEntries([...document.querySelectorAll('.git a')].map(a => [Object.keys(ADRES).find(k => '#' + ADRES[k] === a.hash), a.textContent])); ADI.iletisim = 'Postane';
+const adKoy = () => { const v = ust && genel && ADI[ust] && !IS && TK.p === 0; adE.classList.toggle('gor', !!v); if (!v) return; const b = bina[ust]; if (adE.textContent !== ADI[ust]) adE.textContent = ADI[ust];
+  const m = adY[ust] ??= new T.Box3().setFromObject(b).getCenter(new T.Vector3()).setY(new T.Box3().setFromObject(b).max.y).sub(b.position); adV.copy(m).add(b.position).project(cam); adE.style.transform = `translate(-50%,-100%) translate(${(adV.x + 1) / 2 * W}px,${Math.max(110, (1 - adV.y) / 2 * H - 10)}px)`; }; tuval.addEventListener('click', e => { if (TK.p > 0) return; const a = vur(e); if (a) git(a); });
 
 // ---- teknik taraf: pencereden giriş ve çıkış
 // TK.p: 0 mahalle, 1 arayüz. 0–.84 arası kamera ekrana uçar ve ekran büyüyüp görüntüyü kaplar, .84–1 arası arayüz belirir.
 // TK.b: projenin bölümündeki bağlantıdan girildiyse o binanın adı (sophram, leyla, sayda, borsa). O zaman kamera eve gitmez:
 // binanın kapısına dalar (tkKameraBina), cephe rengi görüntüyü kaplar ve o renk proje sayfasının başına oturur (zarCiz); çıkış aynı binanın önüne iner.
+// "Binaya gir": kamera binanın önüne, iş sayfasının açılacağı açıya yaklaşır, görüntü kararır, sayfa aynı açıdan açılır (ic-ortak.js 'giris').
+// x, y, z, yaw, el: iş sayfasının ilk karesindeki bakış; u: oradaki açılış uzaklığının mahalledeki karşılığı
+const YAKLAS = { sophram: { x: 3.42, y: 2.35, z: 2.4, yaw: .618, el: .27, u: 20 } }; let giren = null;
+const kararma = Object.assign(document.createElement('div'), { className: 'kararma' }); document.body.append(kararma);
+document.querySelectorAll('[data-durak] a.btn[href^="is/"]').forEach(a => { const ad = a.closest('[data-durak]').dataset.durak; if (!YAKLAS[ad]) return;
+  a.addEventListener('pointerenter', () => { if (a.onden) return; a.onden = 1; document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: a.href })); });
+  a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || azHareket || !yer.length) return; e.preventDefault(); if (giren) return; const o = durak(ad); giren = { b: anlik(), h: { ...YAKLAS[ad], ox: o.ox, oy: o.oy, u: YAKLAS[ad].u * (dar ? o.u / 25 : Math.max(1, .92 / (.53 * W / H))) }, t: performance.now() }; kok.classList.add('giriyor'); try { sessionStorage.setItem('giris', ad); } catch {} setTimeout(() => location.href = a.href, 1080); }); });
+addEventListener('pageshow', e => { if (e.persisted) { giren = null; kok.classList.remove('giriyor'); } });
+
 const TK = { p: 0, hedef: 0, p0: 0, t0: 0, sure: 2000, S: null, F: null, w: 0, sabit: null, itti: false, b: null };
 const katman = document.querySelector('.tk'), kok = document.documentElement, EP = new T.Vector3(), TN = Math.tan(T.MathUtils.degToRad(9));
 const ss = k => k * k * k * (k * (k * 6 - 15) + 10);
@@ -734,11 +753,12 @@ function kare(ms) {
   if (ucus) { const h = kis((performance.now() - ucus.t) / ucus.s), k = h * h * h * (h * (h * 6 - 15) + 10); for (const n in hd) gz[n] = mix(ucus.b[n], hd[n], k); gz.u += Math.sin(k * Math.PI) * ucus.m * .6; if (h === 1) ucus = null; } else for (const k in hd) gz[k] += (hh[k] - gz[k]) * e(5); gece = gz.g < .002 ? 0 : gz.g; if (Math.abs(gun - gece) > .001) { gun = gece; ortam(); perde.style.setProperty('--r', `rgb(${[[16, 12], [26, 82], [51, 92]].map(([n, d]) => Math.round(mix(d, n, gece)))})`); } perde.style.opacity = gz.p; fare.sx += (fare.x - fare.sx) * e(3); fare.sy += (fare.y - fare.sy) * e(3);
   const g = azHareket ? 1 : yum(ara(t, 0, 2.4)); tkIlerle();
   let c = { x: gz.x, y: gz.y, z: gz.z, yaw: gz.yaw - (1 - g) * .7, el: gz.el, u: gz.u * (1 + (1 - g) * .35), ox: gz.ox, oy: gz.oy }, fk = 1;
+  if (giren) { const v = kis((performance.now() - giren.t) / 1150); c = kam(giren.b, giren.h, ss(v)); fk = 1 - ss(v); }
   if (TK.p > 0) { const q = TK.b ? tkKameraBina() : tkKamera(); c = q.c; fk = 1 - q.kA; perde.style.opacity = gz.p * fk; }
   const yaw = c.yaw + fare.sx * .1 * fk, el = c.el + fare.sy * .035 * fk, u = c.u;
   cam.near = Math.min(5, u * .3); cam.position.set(c.x + Math.sin(yaw) * Math.cos(el) * u, c.y + Math.sin(el) * u, c.z + Math.cos(yaw) * Math.cos(el) * u); cam.lookAt(c.x, c.y, c.z); cam.aspect = W / H; cam.setViewOffset(W, H, c.ox * W, c.oy * H, W, H);
   if (TK.b) zarCiz();   // camın ekrandaki yeri bu karenin kamerasıyla
-  Object.values(bina).forEach((b, i) => { const d = b.userData, k = azHareket ? 1 : geri(ara(t, .35 + i * .16, 1.15 + i * .16)), h = ust === d.ad && genel ? 1 : 0; d.h = (d.h || 0) + (h - (d.h || 0)) * e(10); b.scale.set(1 + d.h * .03, Math.max(.001, k) * (1 + d.h * .05), 1 + d.h * .03); });
+  Object.values(bina).forEach((b, i) => { const d = b.userData, k = azHareket ? 1 : geri(ara(t, .35 + i * .16, 1.15 + i * .16)), h = ust === d.ad && genel ? 1 : 0; d.h = (d.h || 0) + (h - (d.h || 0)) * e(10); b.scale.set(1 + d.h * .03, Math.max(.001, k) * (1 + d.h * .03), 1 + d.h * .03); d.y0 ??= b.position.y; b.position.y = d.y0 + d.h * .45; }); adKoy();
   // sipariş döngüsü: masa 5 sipariş verir, fiş mutfağa uçar, masa hazır olur
   const d = t % 9, m = masalar[4];
   masalar.forEach((o, i) => { const v = i === 4 ? (d < 1.2 || d > 8.4 ? 'bos' : d < 5.4 ? 'yeni' : 'hazir') : (i === 0 || i === 2 || i === 5) ? 'dolu' : 'bos'; o.m.color.lerp(RENK[v], e(7)); o.m.emissive.copy(o.m.color); o.m.emissiveIntensity = .12 + gece * .35; });
@@ -757,7 +777,7 @@ function kare(ms) {
   r.render(sc, cam);
 }
 Promise.all([['900 100px Archivo', 'DOST'], ['700 60px Fr', 'Sophram'], ['italic 600 60px Fr', 'Leyla Pektaş'], ['600 40px Dm', 'Künefe']].map(a => document.fonts.load(...a))).catch(() => {}).then(() => {
-  yenile.forEach(f => f()); yerles(); Object.assign(gz, hd); kutu.classList.add('hazir');
+  yenile.forEach(f => f()); yerles(); if (!IS && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') { const o = yer.find(a => a.e.id && '#' + a.e.id === location.hash); if (o) { scrollTo({ top: Math.ceil(o.a) + 1, behavior: 'instant' }); kaydi(); } } Object.assign(gz, hd); kutu.classList.add('hazir');
   const Q = new URLSearchParams(location.search);
   if (Q.has('teknik')) {   // ?teknik: doğrudan içeride (Genel) · ?teknik=sophram: o projenin sayfası, çıkış o binanın önüne · &gecis=0.5: geçişin o anında donmuş kare · &kaynak=giris / fatih: girişten / evden uçuş (binadan değil)
     const gc = parseFloat(Q.get('gecis')), kq = Q.get('kaynak'), kay = kq === 'giris' ? 'giris' : 'fatih', pid = ic.projeMi(Q.get('teknik')) ? Q.get('teknik') : null, b = kq ? null : binasi(pid);

@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
-<link href="../site.css?v=30" rel="stylesheet">
-<link href="ic.css?v=14" rel="stylesheet">
+<link href="../site.css?v=31" rel="stylesheet">
+<link href="ic.css?v=17" rel="stylesheet">
 </head>
 <body class="ayrinti icerde" style="--gece:#101a33;--pano:#101a33">
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><p class="olay" aria-hidden="true"></p></div>
@@ -32,6 +32,11 @@
 <section class="bolum" data-kat="Giriş" data-durak="sophram"><div class="soz">
 <h1>Sophram</h1>
 <p class="ozet">Kendi ürünüm. Restoranda sipariş bir kez girilsin, mutfak da kurye de kasa da aynı anda görsün diye yazıyorum.</p>
+</div></section>
+<section class="bolum" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
+<h2>Sophram'da bir akşam</h2>
+<p>Bir restoranın akşam servisi: sipariş masadan mutfağa, mutfaktan kasaya nasıl gidiyor, 47 saniyelik küçük bir filmde.</p>
+<div class="dugme"><a class="btn" href="../film/sophram.html?izle" data-film="hikaye">Filmi izle</a><span>Sesi istersen filmin içinden açarsın.</span></div>
 </div></section>
 <section class="bolum" data-kat="Salon" data-durak="sophram-2"><div class="soz">
 <h2>Neden uğraşıyorum?</h2>
@@ -50,11 +55,6 @@
 <p>Bir işletme sahibi birden fazla şubeyi tek hesaptan yönetebiliyor. Her şubenin menüsü, masaları, çalışanları ve kasası ayrı. Garson, kasiyer ve mutfak yalnızca kendi ekranını görüyor.</p>
 <dl class="kunye"><dt>Benim payım</dt><dd>Ürünün sahibi ve geliştiricisiyim</dd><dt>Durum</dt><dd>Pilot tamamlandı, geliştirme sürüyor</dd><dt>Neyle yazdım</dt><dd>.NET, React, PostgreSQL, SignalR, Docker</dd></dl>
 </div></section>
-<section class="bolum" id="sinema" data-kat="Sinema" data-yer="çatı"><div class="soz">
-<h2>Sophram'da bir akşam</h2>
-<p>Bir restoranın akşam servisi: sipariş masadan mutfağa, mutfaktan kasaya nasıl gidiyor, 47 saniyelik küçük bir filmde.</p>
-<div class="dugme"><a class="btn" href="../film/sophram.html?izle" data-film="hikaye">Filmi izle</a><span>Sesi istersen filmin içinden açarsın.</span></div>
-</div></section>
 <section class="bolum" id="kapi" data-kat="Kapı" data-yer="zemin"><div class="soz">
 <h2>Buradan nereye?</h2>
 <p>Sophram'ın kendi sitesi açık, istersen oradan devam et. Senin de böyle bir işin varsa anlat, nasıl yapılacağını konuşalım.</p>
@@ -66,7 +66,7 @@
 <!-- bodrum -->
 <p>Kendi ürünüm: restoranda sipariş, mutfak, kasa ve paket servisi tek sistemde, birden çok şube tek hesaptan.</p>
 <dl class="olcu"><div><dt>commit</dt><dd>819</dd></div><div><dt>uç nokta</dt><dd>334</dd></div><div><dt>test tanımı</dt><dd>1.495</dd></div></dl>
-<div class="dugme"><a class="btn tumu" href="#detay">Tüm teknik detaylar</a></div>
+<div class="dugme"><a class="btn tumu" href="#detay">Tüm teknik detaylar</a><a class="tekfilm" href="../film/neyle.html?bolum=sophram" data-film="teknik">Teknik filmi izle</a></div>
 <div class="tum" id="detay">
 <dl class="olcu"><div><dt>migration</dt><dd>78</dd></div><div><dt>tablo</dt><dd>53</dd></div><div><dt>SignalR hub</dt><dd>6</dd></div></dl>
 <dl class="kunye"><dt>Sunucu</dt><dd>.NET 9, ASP.NET Core, MediatR, SignalR</dd><dt>Arayüz</dt><dd>React 19, TypeScript, Vite, Tailwind</dd><dt>Veri</dt><dd>PostgreSQL 16, EF Core</dd><dt>Yayın</dt><dd>Docker Compose, GitHub Actions, nginx</dd></dl>
@@ -91,6 +91,6 @@
 <!-- /bodrum -->
 </div></section>
 </main>
-<script type="module" src="../sahne/ic-sophram.js?v=17"></script>
+<script type="module" src="../sahne/ic-sophram.js?v=21"></script>
 </body>
 </html>
