@@ -38,7 +38,7 @@ export const pano = (p, w, h, f, x = 0, y = 0, z = 0, ry = 0, g = .9, px = 200) 
   o.rotation.y = ry; o.castShadow = false; o.ciz = t.ciz; return o;
 };
 const yuvar = (x, a, b, w, h, q) => { x.beginPath(); x.roundRect(a, b, w, h, q); x.fill(); };
-export { yuvar };
+export { yuvar, yenile };
 // konuşma balonu: hep kameraya bakar
 export const balon = (p, yazi, x, y, z, renk = '#fffdf8', yc = '#1b2238', en = 2.5) => {
   const t = doku(640, 220, (c, w, h) => { c.fillStyle = renk; yuvar(c, 6, 6, w - 12, 158, 60); c.beginPath(); c.moveTo(w / 2 - 34, 160); c.lineTo(w / 2, 212); c.lineTo(w / 2 + 34, 160); c.fill(); c.font = '700 68px Dm'; yz(c, yazi, w / 2, 108, `700 ${Math.min(68, 68 * 530 / c.measureText(yazi).width)}px Dm`, yc, 'center'); });

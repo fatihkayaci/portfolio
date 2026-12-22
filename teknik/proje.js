@@ -398,3 +398,15 @@ export function projeBagla(kok, { ac } = {}) {
   ac_(ac || null, !!ac);
   return ac_;
 }
+
+// Binanın bodrumu (is/*.html): aynı içerik, sayfada düz yazı olarak. bodrum.mjs basar. Uzun metinler <details>; betik varken pencerede açılır.
+// Masaüstünde özet, üç sayı ve "Tüm teknik detaylar" görünür; .tum pencerede açılır. Telefonda ve betik yokken .tum sayfada durur. sn: teknik filmin süresi
+export function bodrumHTML(p, sn) {
+  const s = SAYFA[p.id], say = s.say || p.sayB || p.say || [], ilk = (p.say || say).slice(0, 3), kalan = say.filter(([, a]) => !ilk.some(([, b]) => a === b)), uzun = (b, alt, ic) => `<details><summary><b>${b}</b>${alt ? `<small>${alt}</small>` : ''}</summary><div class="metin">${ic}</div></details>`, olcu = l => l.length ? `<dl class="olcu">${l.map(([n, a]) => `<div><dt>${a}</dt><dd>${n}</dd></div>`).join('')}</dl>\n` : '';
+  return `<p>${s.ozet || p.ne}</p>
+${olcu(ilk)}<div class="dugme"><a class="btn tumu" href="#detay">Tüm teknik detaylar</a></div>
+<div class="tum" id="detay">
+${olcu(kalan)}<dl class="kunye">${s.kunye.map(([a, d]) => `<dt>${a}</dt><dd>${d}</dd>`).join('')}</dl>
+${s.karar ? `<h3>Kararlar</h3>\n<div class="kararlar">\n${s.karar.map(k => uzun(k.soru, k.kod ? 'kodu da var' : '', kararAc(k))).join('\n')}\n</div>\n` : ''}${s.koddan.length ? `<h3>Koddan</h3>\n<div class="koddan">\n${s.koddan.map(id => uzun(K[id].ad, K[id].alt, `<p>${K[id].ne}</p>${kesitler([id])}`)).join('\n')}\n</div>\n` : ''}<div class="dugme"><a class="btn iki" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle (${sn} saniye)</a><a href="../?teknik">Bütün projelerin teknik tarafı</a></div>
+</div>`;
+}

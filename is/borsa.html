@@ -22,10 +22,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
-<link href="../site.css?v=27" rel="stylesheet">
+<link href="../site.css?v=28" rel="stylesheet">
+<link href="ic.css?v=12" rel="stylesheet">
 </head>
-<body class="ayrinti" style="--gece:#0f2239;--pano:#0f2239">
-<div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><div class="perde"></div></div>
+<body class="ayrinti icerde" style="--gece:#101a33;--pano:#101a33">
+<div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><p class="olay" aria-hidden="true"></p></div>
 <nav class="menu" aria-label="Ana menü"><a href="../#borsa">Mahalleye dön</a><a href="../#iletisim">Bana yaz</a></nav>
 <main data-is="borsa">
 <section class="bolum" data-durak="borsa"><div class="soz">
@@ -36,12 +37,12 @@
 <h2>Neye bakıyor?</h2>
 <p>Bir hisseyi hangi kurumun topladığı, hangisinin boşalttığı takas verisinde yazar. Ama o veri her gün binlerce satırdır ve elle takip edilmez.</p>
 <p>Panel 2020'den bugüne veriyi tutuyor, iki gün arasındaki farkı hesaplıyor ve payını belirgin değiştiren kurumları öne çıkarıyor.</p>
-<figure><img src="../img/borsa-akis.webp" width="1500" height="900" loading="lazy" alt="Lotların hangi kurumdan çıkıp hangisine girdiğini gösteren ekran"><figcaption>Hisse ve kurum adları ile değerler örnektir.</figcaption></figure>
+<figure><a class="buyut" href="../img/borsa-akis.webp"><img src="../img/borsa-akis.webp" width="1500" height="900" loading="lazy" alt="Lotların hangi kurumdan çıkıp hangisine girdiğini gösteren ekran"><span aria-hidden="true">Büyüt</span></a><figcaption>Hisse ve kurum adları ile değerler örnektir.</figcaption></figure>
 </div></section>
 <section class="bolum" data-durak="borsa-3"><div class="soz">
 <h2>38 saniyeyi nasıl 1,4’e indirdim?</h2>
 <p>Veri büyüyünce ilk kez açılan bir hisse sayfası 20 ile 38 saniye arasında sürmeye başladı. Veri tarihe göre diziliydi, tek bir hissenin satırları ise diskin her yanına dağılmıştı.</p>
-<p>Sorgunun ihtiyaç duyduğu her şeyi içeren indeksler kurdum, günlük farkları önceden hesaplayan 31 milyon satırlık ayrı bir tablo ekledim. Aynı sayfa artık 0,2 ile 1,4 saniye arasında açılıyor.</p>
+<p>Kayıtları hisseye göre düzenledim, günlük farkları da önceden hesaplattım. Aynı sayfa artık en geç 1,4 saniyede açılıyor.</p>
 
 </div></section>
 <section class="bolum" data-durak="borsa"><div class="soz">
@@ -51,10 +52,10 @@
 </div></section>
 <section class="bolum" data-durak="leyla"><div class="soz">
 <h2>Sıradaki bina: Leyla Pektaş</h2>
-<div class="dugme"><a class="btn" href="leyla-pektas.html">Leyla Pektaş nasıl yapıldı?</a><a href="../">Mahalleye dön</a></div>
-<p class="not">Bir şey sormak istersen: <a href="mailto:info@fatihkayaci.com">info@fatihkayaci.com</a></p>
+<div class="dugme"><a class="btn iki" href="leyla-pektas.html">Leyla Pektaş nasıl yapıldı?</a><a href="../">Mahalleye dön</a></div>
+<div class="davet"><p>Senin de böyle bir işin mi var? Anlat, nasıl yapılacağını konuşalım.</p><a class="btn" href="../#iletisim">Bana yaz</a></div>
 </div></section>
 </main>
-<script type="module" src="../sahne/mahalle.js?v=76"></script>
+<script type="module" src="../sahne/ic-borsa.js?v=4"></script>
 </body>
 </html>

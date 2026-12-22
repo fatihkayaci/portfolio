@@ -8,6 +8,9 @@ import { projeHTML, projeBagla } from './proje.js';
 
 // i: karanlık zeminde parlayan ışık rengi (cephe rengi koyu kalan binalarda daha açık tonu)
 // durumSinif: canli (yeşil nokta), yapim (sarı nokta); kapali: soluk görünür; navAlt: kısa durum (şu an kullanılmıyor)
+// binası biten projelerin sayfası; kartları ve bağlantıları o binanın bodrumuna gider (index.html'deki ?teknik= yönlendirmesiyle birlikte güncellenir)
+const BINA = { sophram: 'is/sophram.html' };
+const projeYol = id => BINA[id] ? BINA[id] + '#bodrum' : '#proje-' + id;
 export const PROJE = [
   { id: 'sophram', ad: 'Sophram<i>.</i>', duz: 'Sophram', bina: 'sophram', c: '#3f8f68', i: '#6fc39a', durum: 'canlıda', durumSinif: 'canli',
     ne: 'Restoranın masası, mutfağı, kuryesi ve kasası tek sistemde.',
@@ -128,7 +131,7 @@ const filmlerHTML = () => `<div class="gorunum filmler kay" hidden>
  <header class="fl-ust"><div><h1 class="ark">Neyle yapıldı?</h1><p>Binalar katlarını açıyor: önde arayüz, içeride sunucu, altta veritabanı.</p></div><a class="fl-d buyuk" href="${filmYol()}" data-film>${OK}Hepsini tek filmde izle<small>42 sn</small></a></header>
  <ul class="fl-l">${FILM.map(([id, sn, on, ic, alt]) => { const p = pr(id), kat = (ad, l) => `<div><dt>${ad}</dt><dd>${l.join(', ') || 'Veritabanı yok'}</dd></div>`;
    return `<li style="--i:${p.i}"><a class="fl-k" href="${filmYol(id)}" data-film aria-label="${p.duz}: teknik filmi izle, ${sn} saniye"><img src="teknik/kare-${id}.webp" width="640" height="852" alt=""><span class="fl-b"><span class="fl-ad">${p.duz}</span><span class="fl-o">${OK}${sn} sn</span></span></a>
-  <dl>${kat('Önde', on)}${kat('İçeride', ic)}${kat('Altta', alt)}</dl><a class="fl-p" href="#proje-${id}">Proje sayfası</a></li>`; }).join('')}</ul>
+  <dl>${kat('Önde', on)}${kat('İçeride', ic)}${kat('Altta', alt)}</dl><a class="fl-p" href="${projeYol(id)}">${BINA[id] ? 'Binaya gir' : 'Proje sayfası'}</a></li>`; }).join('')}</ul>
 </div>`;
 
 const navHTML = (surum, film) => `<a class="sec" href="#genel" data-g="genel"><span class="n g"></span><span class="ad">Genel</span></a>` +
@@ -138,12 +141,12 @@ const navHTML = (surum, film) => `<a class="sec" href="#genel" data-g="genel"><s
 // proje sayfasının üstünde: Genel'e dönüş ve altı projenin küçük binası (karolardaki görsellerle aynı); açık olan kendi renginde
 const kucukBina = p => p.bina ? `<img class="ps-bina" src="img/bina-${p.bina}.webp" alt="">` : '<span class="ps-arsa" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 const seritHTML = pid => `<nav class="ps" aria-label="Projeler"><a class="ps-don" href="#genel"><span aria-hidden="true">←</span> Genel</a>
-<ul class="ps-l">${PROJE.map(p => `<li><a class="ps-b ps-${p.id}${p.kapali || p.ogren ? ' soluk' : ''}" href="#proje-${p.id}" style="--i:${p.i}"${p.id === pid ? ' aria-current="page"' : ''}>${kucukBina(p)}<span>${p.duz}</span></a></li>`).join('')}</ul></nav>`;
+<ul class="ps-l">${PROJE.map(p => `<li><a class="ps-b ps-${p.id}${p.kapali || p.ogren ? ' soluk' : ''}" href="${projeYol(p.id)}" style="--i:${p.i}"${p.id === pid ? ' aria-current="page"' : ''}>${kucukBina(p)}<span>${p.duz}</span></a></li>`).join('')}</ul></nav>`;
 
 const KUCUK = ['sayda', 'trend', 'learn'];
 const karo = (p, b) => { const say = (b && p.sayB) || p.say;
   const durum = `<span class="k-durum${p.durumSinif ? ' ' + p.durumSinif : ''}">${p.durum}${p.durumEk ? ' · ' + p.durumEk : ''}</span>`;
-  return `<a class="karo k-${p.id}${KUCUK.includes(p.id) ? ' kucuk' : ''}" href="#proje-${p.id}" data-p="${p.id}" aria-label="${p.duz}: proje sayfası">
+  return `<a class="karo k-${p.id}${KUCUK.includes(p.id) ? ' kucuk' : ''}" href="${projeYol(p.id)}" data-p="${p.id}" aria-label="${p.duz}: proje sayfası">
 ${KUCUK.includes(p.id) ? '' : `<img class="k-bina" src="img/bina-${p.bina}.webp" alt="">`}
 <span class="k-metin">
  <span class="k-bas">${KUCUK.includes(p.id) ? (p.bina ? `<img class="k-bina" src="img/bina-${p.bina}.webp" alt="">` : '<span class="k-arsa" aria-hidden="true"><i></i><i></i><i></i><i></i></span>') : ''}<span class="k-ad ark">${p.ad}</span>
@@ -177,7 +180,7 @@ const pjIkon = p => p.bina ? `<img src="img/bina-${p.bina}.webp" alt="">` : '<sp
 const ipucu = `<p class="yk-l">Okumak için</p><p class="yk-ipucu">Bir yetkinliğe gel: kanıtı burada çıkar, kullandığım projeler aşağıda belirginleşir. Bir projeye gel: orada kullandıklarım yanar; basınca proje sayfası açılır.</p>`;
 const sagHTML = () => `<div class="yk-kart">${ipucu}</div>
 <p class="yk-l yk-l2"><span>Projelere göre</span><small>yetkinlik</small></p>
-<ul class="yk-pj yk-pjs">${PROJE.map(p => `<li data-p="${p.id}"><a href="#proje-${p.id}" style="--i:${p.i}"${p.kapali || p.ogren ? ' class="soluk"' : ''}>${pjIkon(p)}<span>${p.duz}</span><b>${projeSayisi(p.id)}</b></a></li>`).join('')}</ul>
+<ul class="yk-pj yk-pjs">${PROJE.map(p => `<li data-p="${p.id}"><a href="${projeYol(p.id)}" style="--i:${p.i}"${p.kapali || p.ogren ? ' class="soluk"' : ''}>${pjIkon(p)}<span>${p.duz}</span><b>${projeSayisi(p.id)}</b></a></li>`).join('')}</ul>
 <p class="yk-l yk-l2"><span>Katmanlara göre</span><small>yetkinlik</small></p>
 <ul class="yk-say">${KAT.map(([ad, , l]) => `<li><span>${ad}</span><b>${l.length}</b></li>`).join('')}</ul>`;
 const yetKart = y => `<p class="yk-l">${y[3] === 'a' ? 'En çok kullandıklarımdan' : y[3] === 'b' ? 'Eskiden kullandım' : 'Yetkinlik'}</p>

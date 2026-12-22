@@ -29,3 +29,10 @@ body{overflow:hidden}
 #cubuk::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--s) var(--d,0%),#fff6e455 0)}
 #cubuk::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--s)}
 @media (max-width:700px){.kumanda{gap:12px}#ses{padding:0 14px 0 10px;font-size:.95rem}.alt,.kapak{bottom:92px}.kumanda{bottom:24px}}
+/* binanın sinemasında: kendi menüsü ve kapağı yok, tam ekran düğmesi var */
+.perdede .menu,.perdede .kapak,.perdede .son a{display:none!important}
+.perdede .alt{bottom:86px}
+.perdede .kumanda{bottom:22px}
+#tam{flex:none;width:46px;height:46px;border:0;border-radius:50%;padding:11px;background:#2b3a5c;color:var(--k);cursor:pointer}
+#tam svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-height:520px){.perdede .altyazi{font-size:1.35rem}.perdede .alt{bottom:74px}.perdede .kumanda{bottom:14px}}
