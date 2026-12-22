@@ -252,6 +252,7 @@ kbd{margin-left:auto;font:600 .86rem/1 Dm,sans-serif;padding:5px 8px;border-radi
 [data-surum=b] .kucuk .k-ad{font-size:1.45rem}
 [data-surum=b] .kucuk .k-bina,[data-surum=b] .kucuk .k-arsa{height:104px;margin:-6px -4px 6px 12px}
 [data-surum=b] .k-sayda .k-bina{height:124px}
+[data-surum=b] .k-trend .k-bina{height:78px}
 [data-surum=b] .k-trend .k-ad,[data-surum=b] .k-learn .k-ad{font-size:1.45rem}
 [data-surum=b] .k-arsa{grid-template-columns:repeat(2,28px);grid-auto-rows:22px;gap:7px;padding:10px}
 

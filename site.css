@@ -46,7 +46,7 @@ main :is(a,button,form,label,input,textarea){pointer-events:auto}
 h1{font-size:clamp(2.6rem,6.3vw,7.4rem);letter-spacing:-.04em;line-height:.9}
 h2{font-size:clamp(2.3rem,4.9vw,5.4rem);letter-spacing:-.045em;line-height:.94}
 .soz p{margin-top:20px;font-size:clamp(1.05rem,1.3vw,1.35rem);line-height:1.47;max-width:27em;text-wrap:pretty}
-.git{list-style:none;padding:0;margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;max-width:29em}
+.git{list-style:none;padding:0;margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;max-width:22em}
 .git a{display:flex;align-items:center;gap:10px;background:#2b3759;border-radius:99px;padding:10px 18px 10px 12px;font-weight:650;text-decoration:none;transition:background .15s,color .15s}
 .git i{width:16px;height:16px;border-radius:50%;background:var(--c)}
 .dugme{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px;font-weight:650}
@@ -107,7 +107,7 @@ td:nth-child(n+2){font:900 clamp(1.4rem,2.2vw,2.2rem)/1 Archivo,sans-serif;font-
  h1{font-size:min(12.5vw,5rem)}
  h2{font-size:clamp(1.8rem,7.6vw,3.2rem)}
  .soz p{margin-top:10px;font-size:1rem;line-height:1.42;max-width:none}
- .git{margin-top:16px;gap:8px}
+ .git{margin-top:16px;gap:8px;max-width:29em}
  .git a{padding:8px 14px 8px 10px;font-size:1rem}
  .sayi{margin-top:16px;gap:8px 26px;flex-wrap:nowrap}
  .sayi dd{font-size:1.9rem}

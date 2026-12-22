@@ -2,6 +2,7 @@
 // ekran büyüyüp görüntüyü kaplar, arayüz (ic.js: Genel panosu B) o ekranın içinde açılır. giris-kaynak.js'in kopyası, yalnız bu satırlar ve içe alınan modül farklı. Derleme: derle.sh
 import * as T from 'three';
 import { RoomEnvironment } from 'ortam';
+import { fatihKoy } from '../sahne/fatih-ev.js';
 import * as ic from './ic.js';
 
 const kutu = document.querySelector('.sahne-kap'), tuval = document.querySelector('#sahne');
@@ -258,7 +259,7 @@ ekranCiz();
   sil(g, .05, .05, .75, '#7d5638', 2.15, 0, 1.35, 8); blok(g, .36, .32, .56, sari, 2.15, .72, 1.35, .12); bayrak = grup(g, 2.36, .9, 1.2); kup(bayrak, .04, .34, .05, kir, 0, .17, 0); kup(bayrak, .04, .12, .16, kir, 0, .3, .07);
   blok(g, 1.1, .08, .4, '#b98552', -1.5, .34, 1.75, .04); [-1.9, -1.1].forEach(x => blok(g, .08, .34, .34, '#2b3148', x, 0, 1.75, .02));
   const sn = grup(sc, X + .3, -.62, Z + 3.75); sn.rotation.y = 1.2; ekle(new T.SphereGeometry(.62, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), std('#e2604a', { side: T.DoubleSide }), sn, 0, .3, 0).scale.set(.75, .8, 1.7); [-.35, .25].forEach(z => kup(sn, .84, .05, .18, '#f6e9d0', 0, .2, z));
-  // Fatih: kıvırcık kahverengi saç, sakal, gri tişört
+  // Fatih: asıl model fatih-ev.js'ten gelir; buradaki sade hâli yalnız model inemezse görünür
   ben = grup(g, 1.45, .02, 1.75); ben.rotation.y = .75; ben.scale.setScalar(1.2);
   [-.07, .07].forEach(x => { sil(ben, .05, .045, .5, '#2b3148', x, .04, 0, 10); blok(ben, .1, .06, .17, '#f3efe6', x, 0, .03, .03); });
   sil(ben, .15, .125, .5, '#54585f', 0, .52, 0, 18).scale.z = .72; kure(ben, .15, '#54585f', 0, 1.01, 0).scale.set(1, .35, .72); sil(ben, .045, .05, .12, '#e9b795', 0, 1.02, 0, 10);
@@ -412,6 +413,7 @@ const arabaKoy = (c, k) => { c.getPointAt(k, pv); c.getTangentAt(k, pw); pAraba.
 const postaSifir = () => { posta.t0 = 0; arabaKoy(GIDIS, 0); mektup.visible = postaci.visible = false; mektup.scale.setScalar(1); }; postaSifir();
 addEventListener('mektup', e => { if (azHareket || !yer.length) return; postaSifir(); e.detail.alindi = true; posta.t0 = performance.now(); posta.bitti = e.detail.bitti; });
 addEventListener('mektup-bastan', postaSifir);
+let fatih = null;   // yeni model, inince dolar
 const el = (kol, g) => { g.updateWorldMatrix(true, true); return kol.localToWorld(pe.set(0, -.5, .09)); };
 const postaciKare = v => {
   const u = postaci.userData, git = ara(v, PS.in, PS.in + PS.yuru), gel = ara(v, PS.don, PS.don + PS.yuru), k = yumus(git) * .5 + git * .5, q = yumus(gel) * .5 + gel * .5, donuyor = gel > 0, yuruyor = (git > 0 && git < 1) || (gel > 0 && gel < 1);
@@ -432,7 +434,7 @@ const postaKare = () => {
   if (s < PS.yukle) {   // mektup duvardaki ağızdan arabaya uçar
     const k = ara(s, .1, PS.yukle - .1), q = yumus(k); mektup.visible = k > 0 && k < 1; mektup.position.lerpVectors(AGIZ, pw.copy(pAraba.position).setY(1), q); mektup.position.y += Math.sin(q * Math.PI) * .9; mektup.rotation.set(0, .7 + q * 6.28, Math.sin(q * 9) * .2); mektup.scale.setScalar(Math.max(.001, Math.min(1, k * 6, (1 - k) * 5)));
   } else if (v > .3) {   // sonra postacının elinde, en son Fatih'in elinde
-    mektup.visible = true; mektup.scale.setScalar(.46); if (al < 1) mektup.position.copy(el(postaci.userData.kol[0], postaci)); if (al > 0) mektup.position.lerp(el(kol2, ben), al); mektup.position.y += .07; mektup.rotation.set(-.15, al < .5 && v < verildi ? postaci.rotation.y : mix(.66, ben.rotation.y, al === 1 ? .5 : 0), 0);
+    mektup.visible = true; mektup.scale.setScalar(.46); if (al < 1) mektup.position.copy(el(postaci.userData.kol[0], postaci)); if (al > 0) mektup.position.lerp(fatih ? fatih.el(pe) : el(kol2, ben), al); mektup.position.y += .07; mektup.rotation.set(-.15, al < .5 && v < verildi ? postaci.rotation.y : mix(.66, ben.rotation.y, al === 1 ? .5 : 0), 0);
   } else mektup.visible = false;
   if (v > verildi + PS.ver && posta.bitti) { posta.bitti(); posta.bitti = null; }
   const y = yumus(ara(v, .2, PS.in + PS.yuru * .9)), ax = v < PS.kalk ? pAraba.position.x : -7.48, az = v < PS.kalk ? pAraba.position.z : DURZ;
@@ -719,6 +721,8 @@ birlestir(sc, [...Object.values(bina), ...kisi, taksi, kurye, pAraba, mektup, po
 Object.values(bina).forEach(g => birlestir(g, oynar)); [...oynar, ...kisi, taksi, kurye, pAraba, mektup, postaci, vapur].forEach(g => birlestir(g, oynar));
 r.shadowMap.autoUpdate = false; let oran = 9, kareNo = 0, sure = 0, say = 0;   // telefon zorlanırsa çözünürlük bir kademe iner
 
+fatihKoy(ben).then(f => { fatih = f; if (azHareket && kutu.classList.contains('hazir')) kare(0); });
+
 // ---- döngü
 const RENK = { bos: Rk('#f5ead6'), yeni: Rk('#F2A900'), dolu: Rk('#b4532a'), hazir: Rk('#3f8f68') }; let sayac = 0, bas = 0, son = 0, gun = -1;
 function kare(ms) {
@@ -739,7 +743,8 @@ function kare(ms) {
   const d = t % 9, m = masalar[4];
   masalar.forEach((o, i) => { const v = i === 4 ? (d < 1.2 || d > 8.4 ? 'bos' : d < 5.4 ? 'yeni' : 'hazir') : (i === 0 || i === 2 || i === 5) ? 'dolu' : 'bos'; o.m.color.lerp(RENK[v], e(7)); o.m.emissive.copy(o.m.color); o.m.emissiveIntensity = .12 + gece * .35; });
   const uc = ara(d, 2.6, 4), q = uc * uc * (3 - 2 * uc); fis.visible = d > 1.2 && d < 4.1; fis.position.set(mix(m.x, .75, q), mix(1.75, 1.35, q) + Math.sin(q * Math.PI) * 1.9 + Math.sin(t * 3) * .05, mix(m.z, -.3, q)); fis.scale.setScalar(Math.max(.001, geri(ara(d, 1.2, 1.8)) * (1 - ara(d, 3.75, 4.1)) * (genel ? 1.5 : 1)));
-  ben.userData.kol.rotation.z = mix(-.55 + Math.sin(t * 5) * .28 * (Math.sin(t * .9) > -.3 ? 1 : 0), -2.95, ben.userData.don || 0);
+  if (fatih) { ben.position.y = .02; fatih.poz(t, ben.userData.don || 0); }
+  else ben.userData.kol.rotation.z = mix(-.55 + Math.sin(t * 5) * .28 * (Math.sin(t * .9) > -.3 ? 1 : 0), -2.95, ben.userData.don || 0);
   if ((sayac = (sayac + 1) % (dar ? 10 : 5)) === 0) grafik(t);
   vinc2.rotation.y = Math.sin(t * .27 + 2) * .8 - .7; yuk2.position.x = 2.7 + Math.sin(t * .37) * .8; kepce.rotation.y = Math.sin(t * .55) * .55; usta.position.x = 2.45 + Math.sin(t * .4) * .5; usta.rotation.y = Math.cos(t * .4) > 0 ? 1.2 : -1.2;
   sur('taksi', taksi, 1, azHareket ? 0 : dt); sur('kurye', kurye, -1, azHareket ? 0 : dt);
