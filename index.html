@@ -23,16 +23,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
-<link href="site.css?v=31" rel="stylesheet">
+<link href="site.css?v=32" rel="stylesheet">
 <link href="teknik/giris.css?v=1" rel="stylesheet">
 <link href="teknik/teknik.css?v=2" rel="stylesheet">
 </head>
 <body>
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><div class="perde"></div></div>
-<nav class="menu" aria-label="Ana menü"><a href="#isler">İşler</a><a href="#hakkimda">Hakkımda</a><a class="kus yok" href="#giris">Kuş bakışı</a><a href="#iletisim">Bana yaz</a></nav>
+<nav class="menu" aria-label="Ana menü"><a href="#isler">İşler</a><a class="nc" href="#nasil">Nasıl çalışırım?</a><a href="#hakkimda">Hakkımda</a><a class="kus yok" href="#giris">Kuş bakışı</a><a href="#iletisim">Bana yaz</a></nav>
 <main>
 <section class="durak" data-durak="giris" id="giris"><div class="ic"><div class="soz">
 <h1>Fatih Kayacı</h1>
+<ul class="hizmet" aria-label="Ne yapıyorum">
+  <li><a href="#sayda">Kurumsal web sitesi</a></li>
+  <li><a href="#leyla-pektas">Online mağaza</a></li>
+  <li><a href="#isler">Sipariş ve takip paneli</a></li>
+  <li><a href="#borsa">İşletmene özel yazılım</a></li>
+</ul>
 <p>Restoranların, mağazaların ve şirketlerin günlük işinde kullandığı yazılımları geliştiriyorum. Burası benim mahallem: ortada işlerim, yan adalarda çalıştığım iki şirket ve yapımı sürenler. Kaydır, gezelim.</p>
 <ul class="git">
   <li><a href="#dost" style="--c:#d8652c"><i></i>Dost</a></li>
@@ -91,6 +97,16 @@
 </dl>
 <div class="dugme"><button type="button" class="btn tk-ac">Teknik taraf</button><a href="https://github.com/fatihkayaci" target="_blank" rel="noopener">Açık kaynak kodlarım</a></div>
 </div></div></section>
+<section class="durak" data-durak="nasil" id="nasil"><div class="ic"><div class="soz">
+<h2>Nasıl çalışırım?</h2>
+<ol class="adim">
+  <li><h3>Konuşuruz</h3><p>İşini ve derdini dinlerim, ücretsizdir.</p></li>
+  <li><h3>Teklif veririm</h3><p>Ne yapılacağı, süresi ve fiyatı yazılı olur. Fiyatı sayfa sayısı, ödeme ve panel gibi ihtiyaçlar belirler.</p></li>
+  <li><h3>Yaparım</h3><p>İlerledikçe gösteririm, sonucu en sonda görmezsin.</p></li>
+  <li><h3>Yayına alırım, yanında olurum</h3><p>İlk 1 ay çıkan hataları ücretsiz düzeltirim. Sonrası için istersen aylık bakım konuşuruz.</p></li>
+</ol>
+<div class="dugme"><a class="btn" href="#iletisim">Bana yaz</a></div>
+</div></div></section>
 <section class="durak" data-durak="iletisim" id="iletisim"><div class="ic"><div class="soz">
 <h2>Bana mektup yaz</h2>
 <form class="mektup" novalidate>
@@ -123,6 +139,6 @@
 <p class="tk-tel-kanit" aria-live="polite"></p>
 </div>
 <script type="module" src="sahne/posta.js?v=3"></script>
-<script type="module" src="teknik/giris.js?v=6"></script>
+<script type="module" src="teknik/giris.js?v=8"></script>
 </body>
 </html>

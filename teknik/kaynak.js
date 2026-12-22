@@ -181,11 +181,6 @@ const masalar = []; let fis;
   const am = camM('#ffcf87', 4, '#ffe9bd'); ip.getPoints(11).slice(1, -1).forEach(v => ekle(new T.SphereGeometry(.07, 10, 8), am, g, v.x, v.y - .07, v.z));
   fis = grup(g); const ft = doku(300, 360, (x, w, h) => { x.fillStyle = '#fffdf8'; x.fillRect(0, 0, w, h); yz(x, 'Masa 5', 28, 84, '700 62px Fr', '#24392f', 'left'); ['2 Pide', '1 Mercimek', '1 Künefe'].forEach((s, i) => yz(x, s, 28, 160 + i * 60, '600 40px Dm', '#4a3f36', 'left')); });
   ekle(new T.PlaneGeometry(.95, 1.14), new T.MeshStandardMaterial({ map: ft, side: T.DoubleSide, emissive: '#fff', emissiveMap: ft, emissiveIntensity: .25 }), fis).rotation.y = .75;
-  // çatıda açık hava sineması (binanın içindekiyle aynı)
-  const s = grup(g, -.55, 2.7, -1.55), pt = new T.TextureLoader().load('img/sophram-afis.webp?v=1'); pt.colorSpace = T.SRGBColorSpace; kup(s, 2.62, 1.52, .08, '#0b0f14', 0, 1.42, -1.02); [-1.24, 1.24].forEach(x => kup(s, .09, 2.2, .09, '#151b2c', x, 1.1, -1.08));
-  const ek = ekle(new T.PlaneGeometry(2.46, 1.384), new T.MeshStandardMaterial({ map: pt, roughness: .6, emissive: '#fff', emissiveMap: pt, emissiveIntensity: .75 }), s, 0, 1.42, -.97); ek.castShadow = false;
-  for (let j = 0; j < 2; j++) for (let i = 0; i < 4; i++) { const x = -.9 + i * .6, z = -.25 + j * .52; blok(s, .42, .2, .32, '#c4582c', x, .02, z, .06); blok(s, .42, .42, .1, '#d9703a', x, .1, z + .18, .04); }
-  [[-1.24, 2.1, -1.0, -1.95, 1.5, .85], [1.24, 2.1, -1.0, 3, 1.5, .85]].forEach(a => { const A = new T.Vector3(a[0], a[1], a[2]), B = new T.Vector3(a[3], a[4], a[5]), e = new T.QuadraticBezierCurve3(A, A.clone().lerp(B, .5).setY(1.35), B); sil(s, .03, .03, B.y, '#6b5a4a', B.x, 0, B.z, 6); ekle(new T.TubeGeometry(e, 12, .01, 4), std('#4a3f36'), s); e.getPoints(6).slice(1).forEach(v => ekle(new T.SphereGeometry(.05, 8, 6), am, s, v.x, v.y - .05, v.z)); });
 }
 
 // ---- Leyla Pektaş: mağaza
@@ -491,6 +486,7 @@ const DURAK = {
   sayda: { x: -3, y: 5.4, z: -3.5, u: 43, yaw: .72, el: .3, g: .25, p: 1 },
   borsa: { x: 15.7, y: 2.3, z: -3.8, u: 28, yaw: .5, el: .36, g: IS ? .85 : .12, p: 1 },
   fatih: { x: -14.4, y: 1.5, z: 1.9, u: 23, yaw: .42, el: .32, g: 0, p: 1 },
+  nasil: { x: .5, y: 2.6, z: 0, u: 58, yaw: .7, el: .48, g: 0, p: 1 },
   iletisim: { x: -3.4, y: 1.7, z: 14.6, u: 25, yaw: .66, el: .4, g: 0, p: 1, oyDar: .29 },
 };
 // iş sayfalarında okudukça binanın başka yanına bakılır
