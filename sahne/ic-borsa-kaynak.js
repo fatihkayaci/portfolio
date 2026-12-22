@@ -79,7 +79,8 @@ const RK = { perde2: GK, koltuk: '#3d6fd6', koltuk2: '#f1f4fb', sirt: '#5a88e2',
 const eg = grup(sun, 2.7, BY + .82, 3.6), im = new Image(); blok(eg, .7, .05, .4, '#2b3148'); sil(eg, .06, .06, .2, '#2b3148'); const mon = grup(eg, 0, .67, 0); blok(mon, 2.2, 1.26, .1, '#151b2c', 0, -.63, 0, .05); const cer = K(mon, -1.19, 1.19, -.71, .71, -.07, -.02, new T.MeshBasicMaterial({ color: SA, toneMapped: false, fog: false })); cer.visible = false;
 const ekr = pano(mon, 2.08, 1.17, (x, w, h, d) => { x.fillStyle = '#101a2e'; x.fillRect(0, 0, w, h); if (d) x.drawImage(im, 0, 0, w, h); const q = x.createLinearGradient(0, h * .6, 0, h); q.addColorStop(0, '#0b132800'); q.addColorStop(1, '#0b1328f2'); x.fillStyle = q; x.fillRect(0, h * .6, w, h * .4); yz(x, 'Teknik film, 7 sn', w / 2, h * .92, `800 ${h * .115}px Dm`, '#fff6e4', 'center'); }, 0, 0, .06, 0, 1, 380); im.onload = () => ekr.ciz(1); im.src = '../img/borsa-teknik-afis.webp?v=1';
 const uzman = insan(sc, { ust: '#e8edf8', sac: '#2b2020', alt: '#2b3148' }); uzman.position.set(.7, BY + .05, 2.5); uzman.rotation.y = .7;
-const kodAd = [...document.querySelectorAll('#bodrum .koddan summary b')].map(e => e.textContent), kod = kodAd.map((s, i) => { const o = grup(sun, 0, 0, .5); [-.9, .9].forEach(x => kup(o, .04, 1.1, .04, '#8fa3d6', x, .55, 0)); blok(o, 2.6, 1.6, .12, '#0f1830', 0, -1.6, 0, .06); pano(o, 2.44, 1.44, (x, w, h) => { x.fillStyle = '#12204a'; x.fillRect(0, 0, w, h); yz(x, String(i + 1), 30, 84, '900 70px Archivo', '#7db7ff'); const l = s.split(' '); let b = '', m = 0; const f = '700 44px Dm', yaz = () => yz(x, b, 30, 150 + m++ * 52, f, '#f1f4fb'); x.font = f; l.forEach(q => { const d = b ? b + ' ' + q : q; if (x.measureText(d).width > w - 50) { yaz(); b = q; } else b = d; }); yaz(); }, 0, -.8, .08, 0, 1, 200); return o; });
+const KG = S.dar ? 1.9 : 2.3, KX = [0, 1, 2, 3, 4].map(i => (S.dar ? 1.75 : 2.2) + (i < 3 ? i - 1 : i - 3.5) * KG), KU = [0, 1, 2, 3, 4].map(i => BY + (i < 3 ? 4.16 : 2.94));
+const kodAd = [...document.querySelectorAll('#bodrum details summary b')].map(e => e.textContent), kod = kodAd.map((s, i) => { const o = grup(sun, 0, 0, .5); [-.7, .7].forEach(x => kup(o, .04, .3, .04, '#8fa3d6', x, .1, 0)); blok(o, KG - .16, 1.1, .12, '#0f1830', 0, -1.1, 0, .06); pano(o, KG - .28, .98, (x, w, h) => { x.fillStyle = '#12204a'; x.fillRect(0, 0, w, h); yz(x, String(i + 1), 20, 60, '900 52px Archivo', '#7db7ff'); const l = s.split(' '); let b = '', m = 0; const f = `700 ${S.dar ? 29 : 35}px Dm`, yaz = () => yz(x, b, 20, (S.dar ? 97 : 102) + m++ * (S.dar ? 32 : 38), f, '#f1f4fb'); x.font = f; l.forEach(q => { const d = b ? b + ' ' + q : q; if (x.measureText(d).width > w - 34) { yaz(); b = q; } else b = d; }); yaz(); }, 0, -.55, .08, 0, 1, 215); return o; });
 
 // ---- çatı, sinema, asansör
 const cati = grup(sc); blok(cati, 17, .32, 11.7, AC, 0, DUV, -.15, .1); blok(cati, 16.6, .13, 11.3, '#cdd6e8', 0, DUV + .31, -.15, .1);
@@ -111,7 +112,7 @@ const gok = new T.HemisphereLight('#7583d8', '#3a2f4a', .9), onI = new T.PointLi
 
 const dk = (b, w, h, d, x, y, z) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d)); o.visible = false; o.position.set(x, y, z); o.updateMatrixWorld(); sc.add(o); return { b, kutu: o, k: 0 }; };
 const dPerde = { ...dk([1], EKRAN.w, EKRAN.h, .3, ...E1.slice(0, 3)), tik: filmAc }, dTek = { ...dk([5], 2.3, 1.4, .3, ...E2.slice(0, 3)), tik: teknikAc }, LEY = 'leyla-pektas.html', dKapi = { ...dk([3], .8, 3.2, 3.2, -8.3, 1.6, 1.4), tik: () => location.href = LEY };
-const dGise = gise.map(g => dk([2], 2.5, 3.6, 2.6, g.x, 1.8, -3.4)), dDolap = AD.map((_, i) => dk([4], 2.4, 3.4, 1.2, DX(i), AY + 1.7, DZ)), dSayac = dk([4], 5.7, 1, .3, 0, AY + 4.02, DZ + .75), KX = S.dar ? [.35, 3.1] : [1.15, 4.15], dKod = kod.map((_, i) => ({ ...dk([5], 2.6, 1.6, .3, KX[i], BY + 2.75, .5), tik: () => oku.ac(i) }));
+const dGise = gise.map(g => dk([2], 2.5, 3.6, 2.6, g.x, 1.8, -3.4)), dDolap = AD.map((_, i) => dk([4], 2.4, 3.4, 1.2, DX(i), AY + 1.7, DZ)), dSayac = dk([4], 5.7, 1, .3, 0, AY + 4.02, DZ + .75), dKod = kod.map((_, i) => ({ ...dk([5], KG - .16, 1.1, .3, KX[i], KU[i] - .55, .5), tik: () => oku.ac(i) }));
 const m4 = new T.Matrix4(), po = new T.Vector3(), qu = new T.Quaternion(), eu = new T.Euler(), bir = new T.Vector3(1, 1, 1), kf = new T.Color(); let dosyaSon = '';
 const KY = [0, CT, 0, 0, AY, BY], FA = new T.Color('#101a33'), renk3 = (g, h, z) => ({ g: new T.Color(g), h: new T.Color(h), z: new T.Color(z) }), AK = renk3('#ff9d78', '#7583d8', '#3a2f4a'), IC = renk3('#ffe0c0', '#a9b8ee', '#4a4660'), SI = new T.Color('#ffc98a'), BE = new T.Color('#fff0dc'), MA = new T.Color('#5f9dff');
 // her durağın dört lambası [x, y, z, güç, renk]; kesitte her kata biri düşer
@@ -153,7 +154,7 @@ function olaylar({ t, b, s, cik, kal, i, hi, y, L }) {
   const g = YURU(S2 < 0 ? 0 : s); if (cik !== null && b === 4) g.x = mix(g.x, DX(4), yum(cik)); yurut(memur, g); memur.position.y = AY + .05 + dSayac.k * Math.abs(Math.sin(t * 7)) * .12; const top = S2 < 0 ? 0 : S2 < 3.1 ? Math.min(1, S2 / 2.9) * .45 : S2 < 5 ? .45 * (1 - gec(S2, 3.1, 3.5)) : bulK; kucak.visible = top * kal > .02; kucak.scale.set(1, Math.max(.01, top * kal * 1.3), 1); if (g.hiz < .5 || top > .05) memur.userData.kol.forEach((k, n) => k.rotation.x = -1.15 + (S2 > 0 && S2 < 3 ? Math.sin(t * 16 + n * 3) * .25 : 0));
   sayac.ciz(i === 5 || L === 4 && b === 5 ? 4000 : S2 < 0 || kal < .5 ? 0 : S2 < 3 ? 1000 + Math.round(380 * Math.pow(ara(S2, .1, 2.8), 1.25)) : S2 < 3.15 ? 1380 : S2 < 5 ? 2000 : S2 < 6.45 ? 3000 + Math.round(ara(S2, 5, 6.4) * 14) : 4000); sayacG.scale.setScalar(1 + geri(ara(S2, 6.4, 6.9)) * kal * .07 + dSayac.k * .04);
   // bodrum: kesitte ekranlar alçakta ve yanda, katın içinde masanın üstünde
-  kod.forEach((o, n) => { const ks = i < 2; o.position.set(ks ? [-1.6, 5.9][n] : KX[n], ks ? BY + 2.4 : BY + 3.55, .5 + dKod[n].k * .35); o.scale.setScalar(1 + dKod[n].k * .06); });
+  kod.forEach((o, n) => { const ks = i < 2; o.position.set(KX[n], KU[n] - (ks ? .45 : 0), .5 + dKod[n].k * .35); o.scale.setScalar(1 + dKod[n].k * .06); });
 }
 
 const KS = { p: S.dar ? [13, 2.4, 50] : [11, 1.7, 40], l: [1.6, -.3, 0] };
@@ -163,7 +164,7 @@ const isaretler = [
   { b: 1, tur: 'oynat', buyuk: true, yazi: 'Filmi izle, 42 saniye', kisa: 'Filmi izle, 42 sn', yer: E1.slice(0, 3), d: dPerde, tik: filmAc, bas: .4 },
   { b: 5, tur: 'oynat', buyuk: true, yazi: 'Teknik filmi izle, 7 saniye', kisa: '', yer: E2.slice(0, 3), d: dTek, tik: teknikAc, bas: .4 },
   { b: 3, tur: 'ok', don: 180, yazi: "Leyla Pektaş'a geç", yer: [-9.6, .5, 1.3], d: dKapi, href: LEY, bas: 1.2 },
-  ...kodAd.map((q, i) => ({ b: 5, tur: 'arti', yazi: 'Kodu oku', kisa: 'Oku', solM: true, ad: 'Kodu oku: ' + q, yer: [KX[i] + (S.dar ? .75 : 1.1), BY + 2.05, .65], d: dKod[i], tik: () => oku.ac(i), bas: .9 + i * .26 })),
+  ...kodAd.map((q, i) => ({ b: 5, tur: 'arti', yazi: 'Kararı oku', kisa: '', solM: true, ad: 'Kararı oku: ' + q, yer: [KX[i] + KG / 2 - .28, KU[i] - (S.dar ? .14 : 1), .7], d: dKod[i], tik: () => oku.ac(i), bas: .7 + i * .16 })),
 ];
 S.basla({
   katlar, isaretler, kare, kapiZ: 5.4,
@@ -173,7 +174,7 @@ S.basla({
     { p: S.dar ? [1.7, 2.7, 11.4] : [1.3, 2.5, 8.4], l: S.dar ? [.5, 1.7, -3.6] : [-.1, 1.6, -3.6], f: 55, sure: 1.05, son: 3.8 },
     { p: [2.4, 2.7, 6.2], l: [-7.6, 1.5, .6], f: 50, sure: .95, son: 4.8 },
     { p: [1.3, AY + 2.5, 6.3], l: [.25, AY + 2.3, -3], f: 49, ara: [[2.9, 1.6, 9.6], [2.9, -2.4, 9.8]], arabak: [[-3.4, .9, -1.6], [-1.2, -2.6, -2.6]], sure: 1.25, son: 7 },
-    { p: [3.4, BY + 2.7, 10.2], l: [2.6, BY + 1.95, 0], f: 37, sure: 1.1, son: 3 },
+    { p: [3.4, BY + 2.7, S.dar ? 12.4 : 10.2], l: [S.dar ? 1.9 : 2.6, BY + 2.05, 0], f: 37, sure: 1.1, son: 3 },
   ],
   yazi: [[], [],
     [[.1, 3, 'Lotlar kutu kutu gişe değiştiriyor.'], [3, 99, 'En çok toplayan ve boşaltan öne çıkıyor.']],

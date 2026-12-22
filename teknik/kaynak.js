@@ -557,7 +557,7 @@ const adKoy = () => { const v = ust && genel && ADI[ust] && !IS && TK.p === 0; a
 // binanın kapısına dalar (tkKameraBina), cephe rengi görüntüyü kaplar ve o renk proje sayfasının başına oturur (zarCiz); çıkış aynı binanın önüne iner.
 // "Binaya gir": kamera binanın önüne, iş sayfasının açılacağı açıya yaklaşır, görüntü kararır, sayfa aynı açıdan açılır (ic-ortak.js 'giris').
 // x, y, z, yaw, el: iş sayfasının ilk karesindeki bakış; u: oradaki açılış uzaklığının mahalledeki karşılığı
-const YAKLAS = { sophram: { x: 3.42, y: 2.35, z: 2.4, yaw: .618, el: .27, u: 20 }, borsa: { x: 16.35, y: 2.3, z: -4.6, yaw: .56, el: .2, u: 18 } }; let giren = null;
+const YAKLAS = { sophram: { x: 3.42, y: 2.35, z: 2.4, yaw: .618, el: .27, u: 20 }, borsa: { x: 16.35, y: 2.3, z: -4.6, yaw: .56, el: .2, u: 18 }, leyla: { x: 3.8, y: 2.6, z: -3.6, yaw: 1.12, el: .32, u: 18 }, sayda: { x: -3.2, y: 4.4, z: -3.6, yaw: .5, el: .16, u: 22 } }; let giren = null;
 const kararma = Object.assign(document.createElement('div'), { className: 'kararma' }); document.body.append(kararma);
 document.querySelectorAll('[data-durak] a.btn[href^="is/"]').forEach(a => { const ad = a.closest('[data-durak]').dataset.durak; if (!YAKLAS[ad]) return;
   a.addEventListener('pointerenter', () => { if (a.onden) return; a.onden = 1; document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: a.href })); });

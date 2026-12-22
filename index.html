@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<script>{const m=/[?&]teknik=(sophram|borsa)(&|$)/.exec(location.search);m&&location.replace("is/"+m[1]+".html#bodrum")}</script>
+<script>{const m=/[?&]teknik=(sophram|borsa|leyla|sayda)(&|$)/.exec(location.search);m&&location.replace("is/"+(m[1]=="leyla"?"leyla-pektas":m[1])+".html#bodrum")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fatih Kayacı, yazılım geliştirici</title>
 <meta name="description" content="Fatih Kayacı, İstanbul'da yaşayan bilgisayar mühendisi. Restoran sistemi Sophram'ı geliştiriyor, Dost'un yazılım tarafını yürütüyor, CyfTech ile yazılım üretiyor.">
@@ -66,13 +66,13 @@
 <section class="durak" data-durak="leyla" id="leyla-pektas"><div class="ic"><div class="soz">
 <h2>Leyla Pektaş</h2>
 <p>Protez saç bakım ürünleri satan bir mağaza. Müşterinin gördüğü vitrini de, siparişlerin yönetildiği paneli de baştan yazdım.</p>
-<div class="dugme"><a class="btn" href="is/leyla-pektas.html">Nasıl yaptığımı oku</a><a class="tk-ac" href="?teknik=leyla" data-proje="leyla">Teknik taraf</a><a href="film/leyla.html#oynat">Filmini izle</a><a href="https://magaza.hairhotel.com.tr" target="_blank" rel="noopener">Mağazayı gez</a></div>
+<div class="dugme"><a class="btn" href="is/leyla-pektas.html">Binaya gir</a><a href="https://magaza.hairhotel.com.tr" target="_blank" rel="noopener">Mağazayı gez</a></div>
 </div></div></section>
 <section class="durak" data-durak="sayda" id="sayda"><div class="ic"><div class="soz">
 <h2>Sayda İnşaat</h2>
 <p>1996'dan beri çalışan inşaat şirketinin yeni sitesi. Yalnızca yenilemedim, Google'da bulunur hale de getirdim.</p>
 <dl class="sayi"><div><dt>günlük gösterim, önce</dt><dd>33</dd></div><div><dt>günlük gösterim, şimdi</dt><dd>453</dd></div></dl>
-<div class="dugme"><a class="btn" href="is/sayda.html">Nasıl yaptığımı oku</a><a class="tk-ac" href="?teknik=sayda" data-proje="sayda">Teknik taraf</a><a href="film/sayda.html#oynat">Filmini izle</a><a href="https://www.sayda.com.tr" target="_blank" rel="noopener">sayda.com.tr</a></div>
+<div class="dugme"><a class="btn" href="is/sayda.html">Binaya gir</a><a href="https://www.sayda.com.tr" target="_blank" rel="noopener">sayda.com.tr</a></div>
 </div></div></section>
 <section class="durak" data-durak="borsa" id="borsa"><div class="ic"><div class="soz">
 <h2>Borsa Panel</h2>
@@ -123,6 +123,6 @@
 <p class="tk-tel-kanit" aria-live="polite"></p>
 </div>
 <script type="module" src="sahne/posta.js?v=3"></script>
-<script type="module" src="teknik/giris.js?v=5"></script>
+<script type="module" src="teknik/giris.js?v=6"></script>
 </body>
 </html>

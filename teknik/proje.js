@@ -220,6 +220,61 @@ RewriteRule ^vrmak/ - [G,L]
 RewriteCond %{QUERY_STRING} (^|&)PNR=3(&|$)
 RewriteRule ^Proje_Detay.aspx/?$ /projeler/atlas-park-avm-ofis/? [R=301,L,NC]`]] },
 
+  yayin: { p: 'leyla', ad: 'Tek düğmeyle yayın', alt: 'kendiliğinden geri dönüş',
+  ne: 'Yeni sürüm sağlıklı açılmazsa betik önceki sürüme dönüyor. Uygulanmamış veritabanı değişikliği varsa ya da yedek okunamıyorsa yayın hiç başlamıyor.',
+  parca: [['kod', 'scripts/deploy.sh', String.raw`say "Önceki sürüme dönülüyor"
+if restore_previous && docker compose up -d --no-build --wait --wait-timeout 180 && check_sites; then
+  echo "::error::Yeni sürüm sağlıklı açılmadı, önceki sürüme dönüldü. Site çalışıyor."
+else
+  echo "::error::Yeni sürüm açılmadı ve geri dönüş de başarısız oldu. SUNUCUYA HEMEN BAKILMALI."
+fi ;;
+…
+[ -z "$PENDING" ] || fail "Uygulanmamış veritabanı değişikliği var, deploy başlamadı: $(echo $PENDING)"
+…
+docker exec -i "$DB_CONTAINER" pg_restore --list < "$DUMP" > /dev/null || fail "Yedek okunamadı, deploy başlamadı."
+…
+STAGE=switch
+say "Yeni sürüme geçiliyor"
+docker compose up -d --no-build --wait --wait-timeout 180
+check_sites
+STAGE=done`]] },
+
+  smtp: { p: 'sayda', ad: 'PHP, SMTP', alt: 'formun kendi posta istemcisi',
+    ne: 'Form, e-postayı posta sunucusuyla kendisi konuşarak gönderiyor. Her adımda beklediği cevabı arıyor; gelmezse hangi adımda kaldığını döndürüyor.',
+    parca: [['kod', 'public/form.php', String.raw`// Minimal SMTP istemcisi (SSL/465 veya STARTTLS/587). Başarıda null, hatada hata metni döner.
+function smtp_send(array $cfg, string $from, string $to, string $message): ?string
+{
+…
+    $send('DATA');
+    $fail = $expect($read(), '354');
+    if ($fail) { fclose($socket); return "DATA: $fail"; }
+
+    // Satır başındaki noktaları çiftle (dot-stuffing)
+    $normalized = str_replace(["\r\n", "\r"], "\n", $message);
+    $send(str_replace("\n", "\r\n", preg_replace('/^\./m', '..', $normalized)));
+    $send('.');
+    $fail = $expect($read(), '250');
+…
+    return $fail ? "gonderim: $fail" : null;
+}`]] },
+
+  sss: { p: 'sayda', ad: 'Yapısal veri, JSON-LD', alt: 'sorular arama motoruna da gidiyor',
+    ne: 'Yazının altındaki sorular bir kez yazılıyor. Sayfada görünen liste de arama motorunun okuduğu FAQPage verisi de aynı kayıttan çıkıyor.',
+    parca: [['kod', 'src/pages/blog/[slug].astro', String.raw`const faqItems = blocks.flatMap((block) =>
+  block.type === 'faq' ? block.items.map((item) => ({ question: plain(item.question), answer: plain(item.answer) })) : []
+);`],
+    ['kod', 'src/utils/schema.ts', String.raw`export function faqLd(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}`]] },
+
   hat: { p: 'trend', ad: 'CQRS, MediatR', alt: 'kendi istek hattım',
     ne: 'TrendEndex\'te MediatR yerine kendi gönderici hattımı yazdım: işleyiciyi DI\'dan buluyor, davranışları sondan başa sarıyor.',
     parca: [['kod', 'backend/TrendEndex.Application/Common/Messaging/Sender.cs', String.raw`private sealed class RequestWrapper<TRequest, TResult> : RequestWrapper<TResult> where TRequest : IRequest<TResult>
@@ -291,15 +346,104 @@ const SAYFA = {
   leyla: {
     ozet: "Hair Hotel'in protez saç bakım ürünleri için bir mağaza: vitrin, yönetim paneli ve ikisini besleyen API.",
     kunye: [['Sunucu', '.NET 10, MediatR'], ['Arayüz', 'Next.js 16, React 19, Tailwind'], ['Veri', 'PostgreSQL 16, EF Core'], ['Ödeme', 'Garanti BBVA ortak ödeme sayfası, canlıda'], ['Yayın', 'Docker Compose, yedekli tek düğme']],
-    koddan: ['garanti', 'jwt', 'eposta'] },
+    giris: 'Çoğu canlıdaki bir mağazanın çıkardığı sorular.',
+  karar: [
+  { id: 'l1', soru: 'Tek düğmeyle yayın yarıda kalırsa ne oluyor?', kod: ['yayin'],
+    dert: 'Yeni sürümde yedeği, gereken veritabanı değişikliğini ve derlemeyi sunucuda sırayla elle yapıyordum.',
+    sec: [['Adımları her seferinde elle yapmak (eski hâli)', 0], ["GitHub'dan elle başlatılan tek düğme", 1]],
+    yol: 'Düğmeye basınca önce testler koşuyor, sonra veritabanı yedekleniyor; yedek okunamazsa yayın başlamıyor. Yeni sürüm site açıkken derleniyor. Açılmazsa ya da siteler cevap vermezse betik önceki sürüme kendisi dönüyor.',
+    neden: 'Betik kodu geri alabiliyor ama veritabanını almıyor. Bu yüzden uygulanmamış bir veritabanı değişikliği görürse hiçbir şeye dokunmadan duruyor; onu elle uygulayıp düğmeye yeniden basıyorum.' },
+  { id: 'l2', soru: 'Müşteri ödeyip sekmeyi kapatırsa sipariş ne olur?', kod: ['garanti'],
+    dert: "Garanti'nin ortak ödeme sayfasında sonuç, müşterinin tarayıcısıyla geri geliyor. Sekme o anda kapanırsa kart çekilmiş ama sipariş ödenmemiş görünebilir; ödemesi gelmeyen sipariş de 30 dakika sonra iptal ediliyordu.",
+    sec: [['Süre dolunca doğrudan iptal etmek (eski hâli)', 0], ['İptalden önce bankaya sormak', 1]],
+    yol: 'Süre dolunca sunucu, sonucu gelmemiş ödemeyi bankaya soruyor. Ödenmişse sipariş iptal edilmiyor, ödendi olarak işleniyor. Banka cevap vermezse iptal erteleniyor; altı saat sonra hâlâ cevap yoksa sipariş iptal ediliyor ve panele uyarı düşüyor.',
+    neden: 'Ödenmiş bir siparişi iptal etmek istemedim, ama stok da süresiz kilitli kalmamalıydı.' },
+  { id: 'l3', soru: 'Son ürünü iki kişi aynı anda alırsa?',
+    dert: 'Stok okunuyor, düşülüyor ve yeni sayı geri yazılıyordu. Aynı anda gelen iki sipariş aynı sayıyı okursa son ürün iki kez satılabilirdi.',
+    sec: [['Okuduğum sayıyı düşüp denetimsiz yazmak (eski hâli)', 0], ["PostgreSQL'in satır sürümüyle (xmin) kontrol", 1]],
+    yol: 'Stok kaydına satır sürümü kontrolü koydum: yarışı kaybeden sipariş kaydedilmiyor, müşteriye stoğun değiştiği söyleniyor. Stok ödemeden önce, sipariş açılırken ayrılıyor; ödeme gelmezse geri bırakılıyor.',
+    neden: 'Müşteri ödeme sayfasındayken aynı ürünü başkası alamasın diye.' },
+  { id: 'l4', soru: 'İki sekme açmak neden hırsızlık sayılıyordu?', kod: ['jwt'],
+    dert: 'Yenileme anahtarı her kullanımda değişiyor; eskisi yeniden gelirse çalınmış sayılıp bütün oturumlar kapanıyor. İki sekme aynı anda yenileme isteyince ikincisi eski anahtarla geliyor ve kişinin bütün oturumları kapanıyordu.',
+    sec: [['Her tekrarı hırsızlık saymak (eski hâli)', 0], ['Aynı ana denk gelen yenilemeye kısa bir pay bırakmak', 1]],
+    yol: 'Yeni değişmiş bir anahtar kısa bir süre daha kabul ediliyor. Süre ilk değişimden başlıyor ve uzatılamıyor. Tarayıcı tarafında da aynı anda gelen yenilemeleri tek isteğe topladım.',
+    neden: 'İki sekme bir saldırı değil, yarış. Süre dışında gelen eski anahtar hâlâ bütün oturumları kapatıyor.' },
+  { id: 'l5', soru: 'Tek panelden iki siteyi farklı kişiler nasıl yönetiyor?',
+    dert: 'Panel hem mağazayı hem Hair Hotel sitesini yönetiyor. İçerik, talep ve rapor izinleri ikisi için ortaktı; oysa iki tarafa farklı kişiler bakacaktı.',
+    sec: [['İki site için ortak izin (eski hâli)', 0], ['Her iznin tek bir siteye ait olması', 1]],
+    yol: 'İzinleri siteye göre böldüm; talepler ve raporlar da kişinin iznine göre süzülüyor. Eski izni olan rollere yeni karşılığını veritabanı değişikliğiyle ekledim. Süper yönetici dışında kimse kendinde olmayan bir izni başkasına veremiyor.',
+    neden: 'Herkes yalnız kendi tarafını görsün, ama geçişte kimse yetki kaybetmesin istedim. Bir rolün izni değişince eski anahtar hemen geçersiz oluyor; kişi oturumu kapanmadan yeni izinleriyle devam ediyor.' },
+  { id: 'l6', soru: 'E-posta sunucusu düşerse sipariş onayı kaybolur mu?', kod: ['eposta'],
+    dert: 'E-postalar kuyruktaydı ama beş deneme 15 saniye arayla yapılıyordu. Bir iki dakikalık bir kesinti, onay e-postasının hiç gitmemesine yetebilirdi.',
+    sec: [['15 saniyede bir, beş deneme (eski hâli)', 0], ['Giderek açılan aralıklarla altı deneme', 1]],
+    yol: 'Onay e-postası, siparişin ödendi kaydıyla birlikte veritabanına yazılıyor; gönderimi arka plandaki iş yapıyor. Aralar bir dakikadan üç saate açılıyor. Son deneme de tutmazsa panele uyarı düşüyor.',
+    neden: 'Kısa bir kesinti yüzünden e-posta kaybolmasın diye. Her gönderim ayrı kaydediliyor ki iş yarıda kesilirse gidenler yeniden gitmesin.' },
+],
+    koddan: [] },
   borsa: {
     ozet: 'Lotların hangi kurumdan çıkıp hangisine girdiğini gün gün gösteren panel. CyfTech ile geliştiriyoruz; veri toplayıcı, veritabanı ve yayın tarafı benim.',
     kunye: [['Sunucu', '.NET 10 Minimal API, ayrı veri toplayıcı'], ['Arayüz', 'Next.js 16, Chart.js'], ['Veri', 'PostgreSQL 17, düz SQL'], ['Yayın', 'Docker Compose, Caddy']],
-    koddan: ['kuyruk', 'indeks'] },
+    giris: 'Hepsi büyüyen verinin çıkardığı sorular.',
+  karar: [
+  { id: 'b1', soru: 'Bir hisse sayfası neden yarım dakikada açılıyordu?', kod: ['indeks'],
+    dert: 'Takas tablosu tarihe göre dizili. Tek bir hissenin satırları diskte binlerce sayfaya dağılıyordu; ilk kez açılan bir hisse sayfası yarım dakikayı bulabiliyordu.',
+    sec: [['Hisse ve tarihe göre düz indeks (eski hâli)', 0], ['Gereken alanları da içinde taşıyan kapsayan indeks', 1]],
+    yol: 'Takas ve günlük alım satım tablolarına, hisseye göre sıralı ve okunacak değerleri de içeren birer indeks kurdum, eskilerini kaldırdım. Aynı sayfa artık en geç 1,4 saniyede açılıyor.',
+    neden: 'Düz indeks satırın yerini söylüyor ama değer için yine tabloya gitmek gerekiyordu. Kapsayan indekste değer indeksin içinde, sıralı okunuyor.' },
+  { id: 'b2', soru: 'Kim topladı, kim boşalttı: bunu ne zaman hesaplıyorum?',
+    dert: 'Panelin asıl sorusu iki gün arasındaki lot farkı. Bazı ekranlar bunu her istekte baştan hesaplıyor, bazıları kaynaktan gelen hazır fark alanını topluyordu. O alan bir günlük farka eşit çıkmadı.',
+    sec: [['Kaynağın hazır fark alanını kullanmak', 0], ['Farkı her istekte yeniden hesaplamak', 0], ['Farkı önceden hesaplayıp ayrı tabloda tutmak', 1]],
+    yol: 'Farkı veri toplayıcı hesaplatıyor, sonuç ayrı bir tabloya yazılıyor; panel oradan okuyor. Her günün hangi veriyle hesaplandığını da saklıyorum. Yeni gün gelince ya da eksik bir gün tamamlanınca yalnızca etkilenen günler yeniden hesaplanıyor.',
+    neden: 'Kural tek yerde duruyor; akış, piyasa ve dikkat çekenler ekranları aynı farkı gösteriyor.' },
+  { id: 'b3', soru: 'Listede olmayan hisse sıfır mı demek?',
+    dert: 'Büyük bir kurumun portföyü kaynaktan her zaman tek seferde tam gelmiyor. Eksik hisseyi sıfır saysam, kurum elindekinin hepsini satmış gibi görünürdü.',
+    sec: [['Gelmeyen hisseyi sıfır saymak', 0], ['Portföy tam değilse “bilinmiyor” demek', 1]],
+    yol: 'Portföy yarım geldiyse eksik hisseleri tamamlayacak yeni bir iş sıraya giriyor. Gelmeyen hisseyi yalnızca o günün portföyü eksiksizse sıfır sayıyorum; değilse o kurum için fark yazmıyorum.',
+    neden: 'Yanlış bir satış göstermektense o satırı hiç göstermemek daha doğru.' },
+  { id: 'b4', soru: 'İş kuyruğu neden veritabanında?', kod: ['kuyruk'],
+    dert: "2020'den bugüne her kurumun her günü ayrı bir iş. Kaynağın istek sınırı var, hepsi bir anda çekilemiyor; süreç yarıda kapanırsa nerede kaldığını bilmesi gerekiyor.",
+    sec: null,
+    yol: "Her iş PostgreSQL'de bir satır. İşçiler aynı satırı kapmadan iş alıyor; önce yeni günler, sonra geçmiş geliyor. Hata alan iş her seferinde biraz daha uzun bekleyip yeniden deneniyor, yarıda kalan iş 10 dakika sonra sıraya dönüyor. Bütün işçiler aynı hız sınırından geçiyor.",
+    neden: 'Kalınan yer veriyle aynı veritabanında duruyor; ayrı bir kuyruk servisi çalıştırmam gerekmiyor.' },
+  { id: 'b5', soru: 'Panel veriyi neden kaynağa sormuyor?',
+    dert: 'İlk sürüm PHP idi. Hisse sayfası açılırken veri önbellekte yoksa kaynağa soruluyordu; sayfa kaynağın cevabını bekliyordu.',
+    sec: [['Sayfa açılırken kaynağa sormak, cevabı dosyada saklamak (eski hâli)', 0], ['Veriyi ayrı bir programla toplamak, paneli veritabanından okutmak', 1]],
+    yol: 'Veri toplayıcıyı API’den ayrı bir .NET programı yaptım; sunucuda kendi konteynerinde, kendi bellek sınırıyla çalışıyor. Saat başı son günlerin eksiğine bakıyor, bulduğunu veritabanına yazıyor. Panel piyasa verisini yalnızca oradan okuyor.',
+    neden: 'Sayfanın açılması kaynağın hızına ve istek sınırına bağlı kalmıyor.' },
+],
+    koddan: [] },
   sayda: {
     ozet: "1996'dan beri çalışan bir inşaat şirketinin kurumsal sitesi. Veritabanı yok, sunucuda çalışan tek kod form dosyası.",
     kunye: [['Site', 'Astro, tamamen statik'], ['İçerik', 'JSON dosyaları'], ['Form', 'PHP, kendi SMTP istemcisiyle'], ['Sunucu', 'Apache, .htaccess']],
-    koddan: ['htaccess'] },
+    giris: 'Sade bir sitenin arkasındaki sorular.',
+  karar: [
+  { id: 's1', soru: 'Sitede neden veritabanı yok?',
+    dert: 'Kuruluş yılı sitenin üstünde, altında, hakkımızda sayfasında ve arama motoruna giden veride geçiyor. Aynı bilgi ayrı ayrı yazılsaydı biri düzelir, öbürü eski kalırdı.',
+    sec: null,
+    yol: 'Projeler, haberler, yazılar ve şirket bilgileri JSON dosyalarında duruyor. 34 projenin sayfası tek şablondan çıkıyor, 13 haber ve 6 yazı da öyle. Site yayından önce derleniyor, sunucuya hazır sayfalar gidiyor. Yönetim panelini ilk planda bilerek dışarıda bıraktım.',
+    neden: 'Bilgi tek yerde durunca onu okuyan her sayfa birlikte değişiyor. Bedeli şu: panel olmadığı için her içerik değişikliğinde siteyi yeniden derlemek gerekiyor.' },
+  { id: 's2', soru: 'Eski adresler yeni siteye kaç adımda varıyor?', kod: ['htaccess'],
+    dert: "Eski sitede 39 proje ve 13 haber sayfası vardı, adresleri de bambaşkaydı. İlk kurallarım çalışıyordu ama hedeflerin sonunda eğik çizgi yoktu; sunucu ziyaretçiyi bir kez daha yönlendiriyordu. Search Console'da bulunamayan eski liste sayfaları da çıktı.",
+    sec: [['Sonunda eğik çizgi olmayan hedef (eski hâli): iki yönlendirme', 0], ['Doğrudan sayfanın son adresi: tek yönlendirme', 1]],
+    yol: "Eski proje ve haber adreslerini tek tek yeni sayfalarına bağladım. Karşılığı olmayan liste sayfaları proje listesine gidiyor. Sonra hedefleri sayfaların son adresine çevirdim ve hepsini derlenmiş siteyle karşılaştırdım. Site içindeki bağlantıları da derleme sırasında aynı biçime getiriyorum.",
+    neden: 'Başka sitelerin eski adreslere verdiği bağlantılar boşa gitmesin diye. Arama motoru da her bağlantıda fazladan bir yönlendirmeyle uğraşmasın.' },
+  { id: 's3', soru: 'Sunucusu olmayan bir sitede form nasıl e-posta gönderiyor?', kod: ['smtp'],
+    dert: 'Site hazır sayfalardan oluştuğu için form kendi başına e-posta gönderemiyor. Formları önce hazır bir servise göre yazmıştım; o da üçüncü bir tarafa ve aylık gönderim sınırına bağlı kalmak demekti.',
+    sec: [['Hazır form servisi (Web3Forms): ilk hâli', 0], ["PHP'nin kendi mail() işlevi: ikinci hâli", 0], ['Posta sunucusuna doğrudan bağlanan küçük bir SMTP istemcisi', 1]],
+    yol: 'Sunucuda çalışan tek bir PHP dosyası yazdım. İletişim, teklif, kariyer ve bülten formları oraya geliyor. Dosya posta sunucusuna kendisi bağlanıyor ve her adımda beklediği cevabı arıyor. Posta şifresi kod deposunda yok.',
+    neden: 'mail() paylaşımlı sunucuda çoğu zaman çalışmıyor. Kendi istemcimde gönderim başarısız olursa hangi adımda takıldığı kayda geçiyor.' },
+  { id: 's4', soru: 'Dokuz büyük fotoğraf açılışı neden yavaşlatmıyor?',
+    dert: 'Ana sayfanın girişinde dokuz büyük fotoğraf sırayla dönüyor. Sayfa yüklenince öbür sekizini birden indiriyordum; bu da ilk fotoğrafla yarışıyordu.',
+    sec: [['Sayfa yüklenince kalan fotoğrafların hepsini indirmek (eski hâli)', 0], ['Her fotoğrafı sırası gelmeden hemen önce indirmek', 1]],
+    yol: 'İlk fotoğraf öncelikli iniyor. İkincisi sayfa yüklendikten üç saniye sonra geliyor, sonrakiler sıraları yaklaştıkça. Her birinin 960 piksellik küçük bir kopyası da var; hangisinin ineceğini ekrana göre tarayıcı seçiyor.',
+    neden: 'Ziyaretçinin ilk gördüğü şey ilk fotoğraf. Henüz sırası gelmemiş bir fotoğraf onu bekletmemeli.' },
+  { id: 's5', soru: 'Yazılar neden cevapla başlıyor?', kod: ['sss'],
+    dert: 'Kentsel dönüşümü arayan kişi bir soruyla geliyor: kaç ay sürer, rapor kaç günde çıkar, müteahhit nasıl seçilir?',
+    sec: [['Bütün sorular için genel bir SSS sayfası', 0], ['Her soruyu ilgili yazının altında cevaplamak', 1]],
+    yol: "Yayındaki altı yazının başlığı bir soru ya da aranan konu; cevap ilk cümlede. Her yazıda tablo, kaynaklar ve altta sık sorulan sorular var. Bu soruların bir kısmı Search Console'daki gerçek aramalardan geldi. Aynı sorular sayfaya yapısal veri olarak da ekleniyor.",
+    neden: 'Ayrı bir SSS sayfasının aramaya katkı sağlayacağını düşünmedim. Soruyu bir kez yazıyorum; sayfada görünenle arama motorunun okuduğu aynı kayıttan çıkıyor.' },
+],
+    koddan: [] },
   trend: {
     kunye: [['Neyle yazdık', '.NET 10, React 19, PostgreSQL 17, PayTR, Claude API']],
     koddan: ['hat'] },

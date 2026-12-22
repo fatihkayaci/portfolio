@@ -15,3 +15,5 @@ derle film-sayda-kaynak.js film-sayda.js
 derle film-borsa-kaynak.js film-borsa.js
 derle ic-sophram-kaynak.js ic-sophram.js
 derle ic-borsa-kaynak.js ic-borsa.js
+derle ic-leyla-kaynak.js ic-leyla.js
+derle ic-sayda-kaynak.js ic-sayda.js

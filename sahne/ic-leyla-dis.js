@@ -1,0 +1,94 @@
+// Leyla Pektaş'ın dış yüzü: kesitte de kalan pudra pembe çerçeve, çizgili tente ve tabela; yana açılan vitrinler; arkada üst kat ve dev şişe; meydan; yer altının üç katı.
+import { T, rastgele, std, isik, ekle, grup, blok, kup, sil, kure, torna, yz, pano, insan, birlestir } from './ortak.js';
+import { sayda, agac } from './ic-mahalle.js';
+import { ozel, plan, taban, tuval, tas, duz, KES } from './ic-yeralti.js';
+const PI = Math.PI;
+export const GV = '#e9bcae', GK = '#d49c8f', AC = '#fff4ec', LC = '#22315a', AL = '#d9ab4f', DUV = 4.6, ON = 5.65, YAN = 6.9, AY = -5.4, YY = -10.2, BY = -15;   // AY panel · YY yayın · BY bodrum
+const GECE = '#101a33', lamba = isik('#ffe0b8', 2.4), cam = new T.MeshBasicMaterial({ color: '#ffd0a0', transparent: true, opacity: .2, depthWrite: false, toneMapped: false, fog: false }), altin = std(AL, { metalness: .55, roughness: .32 });
+const hale = tuval(128, 128, x => { const d = x.createRadialGradient(64, 64, 0, 64, 64, 64); d.addColorStop(0, '#fff'); d.addColorStop(.45, '#ffffff66'); d.addColorStop(1, '#ffffff00'); x.fillStyle = d; x.fillRect(0, 0, 128, 128); });
+export const isilti = (p, w, h, x, y, z, k = .4, yat, c = '#ffb08a') => { const o = duz(p, w, h, new T.MeshBasicMaterial({ map: hale, color: c, transparent: true, opacity: k, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false }), x, y, z); if (yat) o.rotation.x = -PI / 2; o.renderOrder = 3; return o; };
+
+// ---- bakım ürünleri: 0 uzun şişe · 1 saç yağı · 2 sprey · 3 pompalı şampuan · 4 maske kavanozu. c: gövde, e: kuşak
+export const URENK = [['#fff4ec', '#c9a3b8'], ['#8c3346', '#d9ab4f'], [LC, '#f2c9bd'], ['#e58f83', '#fff4ec'], ['#fff4ec', '#8c3346']];
+export const sise = (p, i, x = 0, y = 0, z = 0, k = 1, renk = URENK[i], n = 14) => {
+  const g = grup(p, x, y, z), [c, e] = renk; g.scale.setScalar(k); const t = (a, m) => ekle(new T.LatheGeometry(a.map(b => new T.Vector2(...b)), n), typeof m === 'string' ? std(m, { roughness: .4 }) : m, g), h = (r, a, b, m) => t([[0, a], [r, a], [r, b], [0, b]], m);
+  if (i === 0) { t([[0, 0], [.46, 0], [.5, .05], [.5, 1.72], [.4, 1.9], [0, 1.9]], c); h(.51, .45, 1.3, e); h(.33, 1.9, 2.4, altin); }
+  if (i === 1) { t([[0, 0], [.38, 0], [.42, .04], [.42, 1.1], [.34, 1.2], [0, 1.2]], c); h(.27, 1.2, 1.4, altin); h(.22, 1.4, 1.84, e); h(.43, .35, .8, e); }
+  if (i === 2) { t([[0, 0], [.42, 0], [.46, .05], [.46, 1.35], [.24, 1.66], [0, 1.66]], c); h(.24, 1.66, 1.8, altin); h(.47, .4, .95, e); kup(g, .56, .22, .26, c, .06, 1.95, 0); }
+  if (i === 3) { t([[0, 0], [.55, 0], [.6, .06], [.6, 1.5], [.52, 1.6], [0, 1.6]], c); h(.61, .4, 1.1, e); h(.33, 1.6, 1.84, altin); h(.1, 1.84, 2.1, altin); h(.21, 2.1, 2.26, altin); kup(g, .56, .12, .16, altin, .3, 2.2, 0); }
+  if (i === 4) { t([[0, 0], [.56, 0], [.6, .05], [.6, .62], [0, .62]], c); h(.61, .16, .48, e); h(.63, .62, .88, altin); }
+  return g;
+};
+// çizgili tente: ucu yarım daire dilimli
+export const tente = (p, w, d, x, y, z, a = AC, b = LC, e = .5) => { const g = grup(p, x, y, z), n = Math.round(w / .62) | 1, s = w / n; g.rotation.x = e; for (let i = 0; i < n; i++) { const c = i % 2 ? a : b, X = -w / 2 + s * (i + .5); kup(g, s, .07, d, c, X, 0, d / 2); ekle(new T.CylinderGeometry(s / 2, s / 2, .07, 16), std(c), g, X, -.03, d - .02).rotation.x = PI / 2 - e; } kup(g, w + .1, .1, .1, AL, 0, .03, .04); return g; };
+const yaziCiz = (x, w, h, c = LC, k = .72) => { x.font = `italic 700 ${h * k}px Fr`; yz(x, 'Leyla Pektaş', w / 2, h * .7, `italic 700 ${h * k}px Fr`, c, 'center'); };
+
+// her zaman duran çerçeve: iki yan ayak, tente, kemerli alınlık ve tabela
+export const cerceve = sc => {
+  const g = grup(sc); [-1, 1].forEach(k => { const x = k * (YAN + .75); blok(g, 1.5, DUV, .5, GV, x, 0, ON, .06); blok(g, 1.66, .55, .64, AC, x, 0, ON, .05); blok(g, .92, 2.5, .1, AC, x, .95, ON + .24, .04); blok(g, .74, 2.32, .1, GV, x, 1.04, ON + .27, .04); kure(g, .2, lamba, x, 2.3, ON + .56).castShadow = false; sil(g, .045, .045, .3, altin, x, 2.02, ON + .5, 8); isilti(g, 2.2, 2.2, x, 2.3, ON + .62, .32); });
+  blok(g, 17.1, .3, .9, AC, 0, DUV - .7, ON + .15, .05); tente(g, 14.4, 1.75, 0, DUV - .52, ON + .5);
+  blok(g, 17, 2, .8, GV, 0, DUV - .42, ON, .06); blok(g, 17.5, .2, 1.2, AC, 0, DUV + 1.56, ON + .05, .06);
+  // orta kemer: tabela bunun üstünde
+  { const s = new T.Shape(); s.moveTo(-4.7, 0); s.lineTo(4.7, 0); s.lineTo(4.7, 1); s.quadraticCurveTo(3.9, 1.02, 3.6, 1.42); s.quadraticCurveTo(2.3, 2.42, 0, 2.42); s.quadraticCurveTo(-2.3, 2.42, -3.6, 1.42); s.quadraticCurveTo(-3.9, 1.02, -4.7, 1); s.closePath(); const u = (d, c, y, z, k) => { const o = ekle(new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 2, curveSegments: 24 }), new T.MeshStandardMaterial({ color: c, roughness: .8 }), g, 0, y, z); o.scale.set(k, k, 1); }; u(.5, AC, DUV - .1, ON + .1, 1); u(.5, GV, DUV - .06, ON + .22, .95); }
+  const tb = pano(g, 6.9, 1.32, (x, w, h) => { x.shadowColor = '#ffe9c4'; for (const b of [h * .3, h * .1]) { x.shadowBlur = b; yaziCiz(x, w, h, '#fff8ee', .84); } x.shadowBlur = 0; yaziCiz(x, w, h, LC, .84); }, 0, DUV + 1.02, ON + .82, 0, 1, 150); tb.material.transparent = true; tb.material.depthWrite = false; isilti(g, 11, 3.6, 0, DUV + 1, ON + .86, .3, 0, '#ffc9a0'); birlestir(g, [tb]); return ozel(g);
+};
+// iki kanat: yan ayaklardan menteşeli vitrinler; içlerinde büyük ürünler. Kapı ortada
+export const onYuz = kok => [-1, 1].map(k => {
+  const p = grup(kok, k * YAN, 0, 0), S = x => k * (x - YAN), G = 1.3, a = 2.05, b = 6.45, kp = (u, v, y, h, c = GV) => blok(p, v - u, h, .3, c, S((u + v) / 2), y, ON, .03), m = (a + b) / 2, w = b - a;
+  kp(G, a, 0, DUV - .7); kp(b, YAN, 0, DUV - .7); kp(a, b, 0, .85); blok(p, w - .3, .5, .1, AC, S(m), .16, ON + .16, .04); blok(p, w - .5, .34, .1, GV, S(m), .24, ON + .19, .04); blok(p, w + .4, .14, .6, AC, S(m), .82, ON + .1, .04);
+  [a, b].forEach(x => kup(p, .14, 2.7, .3, AC, S(x), 2.25, ON + .06)); kup(p, w + .1, .14, .3, AC, S(m), 3.6, ON + .06); [1, 2].forEach(i => kup(p, .06, 2.7, .12, altin, S(a + w * i / 3), 2.25, ON + .04)); duz(p, w, 2.7, cam, S(m), 2.25, ON + .02).renderOrder = 2;
+  // vitrin: basamaklı kaideler, büyük ürünler
+  [[.55, .3, 3], [1.35, .62, 0], [2.2, .36, 1], [3.05, .7, 2], [3.85, .3, 4]].forEach(([u, h, i]) => { sil(p, .42, .44, h, [AC, GV, '#8c3346', AC, GV][i], S(a + u), .9, ON - .62, 22); sise(p, i, S(a + u), .9 + h, ON - .62, .58); }); kup(p, w, .08, 1.2, AC, S(m), .88, ON - .7); isilti(p, w, 2.4, S(m), 2.3, ON + .1, .16);
+  blok(p, .2, 3.3, .56, AC, S(G + .02), 0, ON + .05, .04); blok(p, G + .2, .3, .6, AC, S((G + .1) / 2), 3.2, ON + .06, .04);
+  const kapi = grup(p, S(G - .06), .05, ON); kup(kapi, .14, 2.9, .1, LC, -k * .07, 1.5, 0); kup(kapi, .14, 2.9, .1, LC, -k * 1.15, 1.5, 0); [.2, 2.88].forEach(y => kup(kapi, 1.2, .26, .1, LC, -k * .61, y, 0)); kup(kapi, 1, 2.5, .04, cam, -k * .61, 1.55, 0); sil(kapi, .035, .035, .8, altin, -k * 1.02, 1.1, .1, 8); birlestir(kapi); kapi.rotation.y = k * 1.3; birlestir(p, [kapi]); return p;
+});
+// sağ yan duvar: iki kat pencere; asansör çıkarken geri çekilir
+export const yanDuvar = p => { const X = 8.15, d = (z0, z1, y, h) => blok(p, .3, h, z1 - z0, GV, X, y, (z0 + z1) / 2, .03), P = [[-4.7, -2.7], [-1.2, .8], [2.3, 4.3]]; d(-5.8, 5.5, 0, 1); d(-5.8, 5.5, 3.2, DUV + 1.5 - 3.2); let s = -5.8; P.forEach(([a, b]) => { const m = (a + b) / 2, w = b - a; d(s, a, .95, 2.3); s = b; duz(p, w, 2.2, cam, X + .08, 2.1, m).rotation.y = PI / 2; [a, b].forEach(z => kup(p, .24, 2.4, .14, AC, X + .12, 2.1, z)); [1, 3.2].forEach(y => kup(p, .3, .14, w + .4, AC, X + .14, y, m)); kup(p, .12, 2.2, .07, AC, X + .1, 2.1, m); kup(p, .5, .3, w * .9, AC, X + .4, .84, m); for (let i = 0; i < 5; i++) kure(p, .2, i % 2 ? '#e79ab0' : '#6fae7c', X + .42, 1.12, m - w * .36 + i * w * .18); }); d(s, 5.5, .95, 2.3); kup(p, .4, .5, 11.3, AC, X, .25, -.15); kup(p, .5, .2, 11.4, AC, X + .02, DUV - .35, -.15); kup(p, .8, .2, 11.5, AC, X, DUV + 1.66, -.15); [-1.95, 1.55].forEach(z => { kure(p, .17, lamba, X + .34, 2.5, z).castShadow = false; }); birlestir(p); };
+
+// ---- binanın arkası: ışıklı pencereli üst kat, yanında dev pompalı şişe
+export const arkaBlok = sc => {
+  const g = grup(sc), P = isik('#ffc98f', .95); blok(g, 17, DUV + 1, 5.4, GV, 0, 0, -8.7, .06); blok(g, 17.4, .26, 5.8, AC, 0, DUV + 1, -8.7, .06); blok(g, 6.4, 5, 4.6, GV, -5.1, DUV + 1.2, -8.7, .06); blok(g, 6.8, .26, 5, AC, -5.1, DUV + 6.2, -8.7, .06);
+  [-7, -5.1, -3.2].forEach(x => { kup(g, 1.35, 2.2, .14, AC, x, DUV + 3.95, -6.38); kup(g, 1.1, 1.95, .16, P, x, DUV + 3.95, -6.36).castShadow = false; kup(g, .06, 1.95, .2, AC, x, DUV + 3.95, -6.34); kup(g, 1.6, .12, .4, AC, x, DUV + 2.8, -6.25); });
+  const s = grup(g, 5.2, DUV + 1.26, -8.6); s.scale.setScalar(1.35); torna(s, [[0, 0], [1.55, 0], [1.7, .2], [1.7, 3.1], [1.38, 3.75], [.55, 4.05], [.55, 4.4], [0, 4.4]], AC); sil(s, 1.72, 1.72, 1.5, LC, 0, .95, 0, 48); sil(s, .74, .74, .62, altin, 0, 4.36, 0, 32); sil(s, .17, .17, .6, altin, 0, 4.95, 0); blok(s, .56, .3, 1.55, altin, 0, 5.5, .4, .1); { const o = pano(s, 2.5, .8, (x, w, h) => yaziCiz(x, w, h, '#fff4ec', .56), 0, 1.7, 1.74, 0, 1, 160); o.material.transparent = true; }
+  birlestir(g); return ozel(g);
+};
+
+// ---- çevre: açık pudra meydan, solda yan sokak, arkada Sayda. on: açılırken yere inen ön şerit
+const kaldirim = (p, z0, z1) => { const t = tuval(1024, 640, (x, w, h) => { const Q = rastgele(12); x.fillStyle = '#b79b98'; x.fillRect(0, 0, w, h); for (let j = 0; j < 16; j++) for (let i = -1; i < 13; i++) { x.fillStyle = ['#e2cdc6', '#dcc4bd', '#e8d6cf', '#d6bbb6'][Math.floor(Q() * 4)]; x.fillRect(i * 80 + (j % 2) * 40 + 2, j * 40 + 2, 76, 36); } }), g = new T.ShapeGeometry(plan(-14.4, 26, z0, z1)), u = g.attributes.uv; t.wrapS = t.wrapT = T.RepeatWrapping; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) / 16, u.getY(i) / 10); ekle(g.rotateX(-PI / 2), new T.MeshStandardMaterial({ map: t, roughness: .85 }), p, 0, .012, 0).castShadow = false; };
+export const cevre = sc => {
+  const g = grup(sc), on = grup(sc), R = rastgele(37), X = [-46, 46], yol = '#5a5266', ser = '#fff0e6', YX = -18; taban(g, ...X, -38, KES, -.64, -.04, '#dcc6c0'); taban(on, ...X, KES, 17.3, -.64, -.04, '#dcc6c0'); taban(on, X[0] - .4, X[1] + .4, KES, 17.9, -1.12, -.62, '#a98d8b'); kaldirim(g, -13, KES); kaldirim(on, KES, 11.9);
+  blok(on, 92, .03, 4.4, yol, 0, -.03, 14.2, .5); for (let i = 0; i < 30; i++) kup(on, 1.5, .02, .14, ser, -44 + i * 3, .02, 14.2); kup(g, 4.4, .03, 43, yol, YX, -.02, KES - 21.5); kup(on, 4.4, .03, 7, yol, YX, -.02, KES + 3.5); for (let i = 0; i < 13; i++) kup(g, .14, .02, 1.5, ser, YX, .012, 4.4 - i * 3);
+  const sy = grup(g); sayda(sy, -27, -15, 1.4, R);
+  // komşu evler: alçak, sıcak renkli, pencereleri yanık
+  { const P = isik('#ffc48a', 1), S = isik('#8f86c9', .14), Q = rastgele(21); [[17, -14, 7, 6.6, '#a9788f'], [25, -14.6, 6.4, 8, '#8a6f9c'], [32.6, -14, 7, 6, '#b98a7e']].forEach(([x, z, w, h, c]) => { blok(g, w, h, 6, c, x, 0, z, .1); blok(g, w + .4, .3, 6.4, '#e8d3cc', x, h, z, .1); [-.3, 0, .3].forEach(a => [2.1, 4.4].forEach(y => { kup(g, 1.2, 1.5, .1, '#e8d3cc', x + a * w, y, z + 3.02); kup(g, 1, 1.3, .12, Q() < .6 ? P : S, x + a * w, y, z + 3.03); })); }); }
+  [[13.2, -6.5, 1.35, 1], [22.5, -4, 1.4, 0], [27, 3, 1.3, 1], [-23.5, 4, 1.4, 1], [-23.6, -9.5, 1.3, 0], [-31, 4, 1.5, 1], [24, 9.6, 1.25, 1], [-12.6, 7.9, 1.15, 1], [-13.4, -5, 1.3, 0]].forEach(([x, z, k, r]) => agac(z > KES ? on : g, x, z, k, r ? '#eba3b7' : '#6fa57c', R));
+  [[-10.4, 11.4], [12.6, 11.4], [13.2, 1.4], [-12.6, 2.4], [22, -1], [-22, -9]].forEach(([x, z]) => { const p = z > KES ? on : g; sil(p, .08, .12, 4, '#3a2a40', x, 0, z, 8); ekle(new T.TorusGeometry(.36, .04, 8, 20, PI), std('#3a2a40'), p, x + .36, 4, z); kure(p, .27, lamba, x + .72, 3.76, z); });
+  { const Q = rastgele(8), D = ['#4b3560', '#553a68', '#402e58', '#5e4270'], P = isik('#ffc28a', 1.1), S = isik('#a48fff', .14); for (let i = 0; i < 13; i++) { const x = -45 + i * 7.4 + Q() * 1.5, h = 5 + Q() * 6, w = 4.6 + Q() * 1.8, z = -31 - Q() * 3; blok(g, w, h, 4.5, D[i % 4], x, -.04, z, .1); for (let a = 0; a < 3; a++) for (let b = 0; b < Math.floor(h / 1.7); b++) kup(g, .8, .9, .08, Q() < .42 ? P : S, x + (a - 1) * w * .3, 1.1 + b * 1.6, z + 2.27); } }
+  // teslimat aracı
+  const t = grup(sc, 14.4, 0, 14.7); blok(t, 4.4, 2.1, 1.9, AC, .5, .36, 0, .22); blok(t, 4.44, .5, 1.94, GV, .5, .36, 0, .2); blok(t, 1.5, 1.2, 1.8, AC, -2.3, .36, 0, .3); kup(t, .08, .74, 1.5, isik('#bcd3ee', .3), -1.78, 1.86, 0); { const o = pano(t, 3.2, .8, (x, w, h) => yaziCiz(x, w, h, LC, .62), .6, 1.7, .97, 0, .8, 160); o.material.transparent = true; } [-1.9, 1.6].forEach(x => [-.86, .86].forEach(z => { ekle(new T.CylinderGeometry(.42, .42, .2, 18), std('#241c2c'), t, x, .42, z).rotation.x = PI / 2; ekle(new T.CylinderGeometry(.18, .18, .22, 12), std('#e8d3cc'), t, x, .42, z).rotation.x = PI / 2; })); [-.6, .6].forEach(z => kure(t, .13, isik('#fff0c0', 3), -3.02, .86, z));
+  birlestir(t); birlestir(g, [sy]); birlestir(sy); birlestir(on); ozel(g); ozel(t); return { g, on, arac: t, sayda: sy };
+};
+
+// ---- kapının önü: basamak, yuvarlak budanmış ağaççıklar, bisiklet, bekleme sırası
+export const onu = p => {
+  blok(p, 4.6, .14, 2.2, AC, 0, 0, ON + 1.2, .05); blok(p, 3.8, .14, 1.6, '#f3dfd6', 0, .13, ON + .95, .05); kup(p, 2.3, .02, 3.4, '#8c3346', 0, .03, ON + 3.7); isilti(p, 6, 6.4, -4.2, .05, 8.4, .34, 1); isilti(p, 6, 6.4, 4.2, .05, 8.4, .34, 1); [-3.6, -.2, 3.4].forEach(z => isilti(p, 5, 3.6, 10.1, .03, z, .36, 1));
+  [-1, 1].forEach(k => { const x = k * 1.95, z = ON + 1.5; sil(p, .42, .32, .7, AC, x, .02, z, 20); sil(p, .44, .44, .1, altin, x, .66, z, 20); sil(p, .05, .05, .8, '#7d5638', x, .7, z, 8); [[1.72, .5], [2.4, .36]].forEach(([y, q]) => ekle(new T.IcosahedronGeometry(q, 2), std('#5f9a6c', { flatShading: true }), p, x, y, z)); for (let i = 0; i < 9; i++) { const a = i * 2.4; kure(p, .07, '#f2b3c2', x + Math.cos(a) * .44, 1.5 + (i % 4) * .16, z + Math.sin(a) * .44); } });
+  // vitrinlerin altında çiçeklikler
+  [-1, 1].forEach(k => { blok(p, 3.6, .42, .5, '#8c3346', k * 4.4, .02, ON + .85, .06); for (let i = 0; i < 11; i++) { const x = k * 4.4 - 1.55 + i * .31; ekle(new T.IcosahedronGeometry(.2, 1), std(i % 2 ? '#6fae7c' : '#5f9a6c', { flatShading: true }), p, x, .5, ON + .85); kure(p, .1, i % 3 ? '#f2b3c2' : '#fff4ec', x + .05, .68, ON + .95); } });
+  { const b = grup(p, -7, 0, 9.4); [-1, 1].forEach(k => blok(b, .14, .5, .66, LC, k * 1.05, .02, 0, .03)); [-.2, .03, .26].forEach(z => kup(b, 2.5, .08, .18, AC, 0, .56, z)); [.86, 1.12].forEach(y => kup(b, 2.5, .18, .07, AC, 0, y, -.32)); const m = insan(b, { ust: '#8c3346', sac: '#4b2f22', uzun: 1 }); m.position.set(-.35, .04, .02); m.userData.otur(); m.userData.kol.forEach(q => q.rotation.x = -.9); const q = grup(b, .62, .6, 0); cantaYap(q, 1); }
+  // bisiklet: önünde sepet
+  { const b = grup(p, 6.9, .02, 9.6); b.rotation.y = -.35; const c = std('#e58f83'); [-.85, .85].forEach(x => { ekle(new T.TorusGeometry(.46, .045, 8, 28), std('#2b2233'), b, x, .5, 0); sil(b, .05, .05, .1, altin, x, .45, 0, 8); }); const bo = (x0, y0, x1, y1) => { const l = Math.hypot(x1 - x0, y1 - y0), o = kup(b, l, .07, .07, c, (x0 + x1) / 2, (y0 + y1) / 2, 0); o.rotation.z = Math.atan2(y1 - y0, x1 - x0); }; bo(-.85, .5, -.4, 1.1); bo(-.85, .5, -.05, .5); bo(-.05, .5, -.4, 1.2); bo(-.4, 1.02, .55, 1.08); bo(-.05, .5, .6, 1); bo(.85, .5, .55, 1.36); blok(b, .42, .1, .2, '#5b3a2c', -.42, 1.22, 0, .05); kup(b, .06, .06, .62, '#2b2233', .52, 1.4, 0); blok(b, .5, .36, .5, '#c79a6b', .92, 1.02, 0, .06); kup(b, .05, .5, .05, '#2b2233', -.2, .25, .16); }
+};
+// alışveriş çantası
+export const cantaYap = (g, k = 1) => { blok(g, .5 * k, .56 * k, .26 * k, GV, 0, 0, 0, .02); kup(g, .5 * k, .1 * k, .27 * k, LC, 0, .12 * k, 0); [-1, 1].forEach(s => ekle(new T.TorusGeometry(.1 * k, .014 * k, 6, 14, PI), std(LC), g, 0, .56 * k, s * .09 * k)); return g; };
+
+// ---- yer altı: lacivert perde, üç katın pembe çerçevesi, taş bordür
+export const yeralti = p => {
+  const g = grup(p), R = rastgele(41), a = -8.3, b = 11.3, x0 = -60, x1 = 60, zb = KES, B = BY, m = c => new T.MeshStandardMaterial({ color: c, roughness: .8 }), ce = m('#d9a496'), ko = m('#b47a70'), cz = isik('#ffd9a8', 1.6), orta = (a + b) / 2, W = b - a;
+  { const s = new T.Shape(); s.moveTo(x0, -.3); s.lineTo(x0, -64); s.lineTo(x1, -64); s.lineTo(x1, -.3); s.lineTo(b - .1, -.3); s.lineTo(b - .1, B - .1); s.lineTo(a + .1, B - .1); s.lineTo(a + .1, -.3); s.closePath(); duz(g, 1, 1, new T.MeshBasicMaterial({ color: GECE, toneMapped: false, fog: false }), 0, 0, zb - .02).geometry = new T.ShapeGeometry(s); }
+  const kt = tas(R, ['#e9d5cd', '#dfc8c0', '#f0dfd8', '#d6bcb4'], '#b79b98'), er = tuval(4, 128, x => { const q = x.createLinearGradient(0, 0, 0, 128); q.addColorStop(0, '#8d7480'); q.addColorStop(.25, '#584a62aa'); q.addColorStop(1, '#101a3300'); x.fillStyle = q; x.fillRect(0, 0, 4, 128); }), kenar = (u, v, alt) => { const t = kt.clone(); t.wrapS = T.RepeatWrapping; t.repeat.set((v - u) / 5.2, 1); t.needsUpdate = true; duz(g, v - u, .78, new T.MeshStandardMaterial({ map: t, roughness: .9 }), (u + v) / 2, -.39, zb + .01); if (alt) duz(g, v - u, 1, new T.MeshBasicMaterial({ map: er, transparent: true, depthWrite: false, toneMapped: false, fog: false }), (u + v) / 2, -1.28, zb + .005).renderOrder = 1; }; kenar(x0, a - .42, 1); kenar(b + .42, x1, 1); kenar(a - .42, b + .42);
+  blok(g, W + .84, .36, .34, ce, orta, -1.12, zb - .08, .04); [AY, YY].forEach(y => blok(g, W + .84, .62, .36, ce, orta, y - .66, zb - .08, .04)); blok(g, W + .84, .42, .4, ko, orta, B - .42, zb - .08, .04); [a - .21, b + .21].forEach(x => blok(g, .42, -B - .9, .34, ce, x, B - .1, zb - .08, .04)); [-1.17, AY - .7, YY - .7].forEach(y => kup(g, W, .05, .06, cz, orta, y, zb + .06));
+  duz(g, W + 5, 2.3, new T.MeshBasicMaterial({ map: tuval(512, 128, (x, w, h) => { const q = x.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#94707c'); q.addColorStop(.3, '#4a3f5e'); q.addColorStop(1, '#101a3300'); x.fillStyle = q; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-in'; const u = x.createLinearGradient(0, 0, w, 0); [[0, '#0000'], [.13, '#000'], [.87, '#000'], [1, '#0000']].forEach(n => u.addColorStop(...n)); x.fillStyle = u; x.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, toneMapped: false, fog: false }), orta, B - 1.55, zb + .02).renderOrder = 1;
+  const sw = m('#a98a92'); [AY, YY].forEach(y => kup(g, W, .66, 1.02, sw, orta, y - .36, zb - .575)); kup(g, W, .4, 1.1, sw, orta, -.95, zb - .62); kup(g, 3.3, -B, .2, sw, 9.85, B / 2 - .5, -1.45); kup(g, .2, -B - .5, 7.3, sw, 11.42, B / 2 - .35, 2.25); kup(g, W, .4, 1.02, sw, orta, B - .15, zb - .575); kup(g, .3, -B, 1.1, sw, a - .1, B / 2 - .3, zb - .62);
+  birlestir(g); return { g: ozel(g) };
+};
