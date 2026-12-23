@@ -202,3 +202,11 @@ body::after{content:"";position:fixed;z-index:5;inset:0;background:#060a15;opaci
  .buyuk .kaydir{place-items:center start;padding:70px 12px 20px}
  .buyuk img{width:auto;height:min(72dvh,620px);max-width:none}
 }
+
+/* seçeneğin altında artısı ve eksisi yazıyorsa üstü çizilmez */
+.pj-oy .red.notlu{color:inherit;opacity:1;text-decoration:none}
+.pj-oy .oy-not{display:block;margin-top:2px;font-weight:450;opacity:.85}
+
+/* kararın altındaki davet */
+.pj-yaz{margin-top:16px}
+.pj-yaz a{font-weight:700}

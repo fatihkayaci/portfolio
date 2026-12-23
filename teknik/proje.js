@@ -308,39 +308,46 @@ const SAYFA = {
     karar: [
       { id: 'k1', soru: 'Aynı siparişe iki istek gelirse ne oluyor?', kod: ['xmin'],
         dert: 'Başta son yazan kazanıyordu: iki kasiyer aynı siparişi aynı anda öderse kasa bakiyesi bozulabilirdi.',
-        sec: [['Denetimsiz bırakmak, son yazan kazanır', 0], ["PostgreSQL'in satır sürümüyle (xmin) kontrol", 1]],
-        yol: 'Sipariş, masa, kasa, vardiya ve stok kayıtlarına xmin kontrolü koydum; ek kolon gerekmedi. Pilotta ürünler ve set menüler ayrı isteklerle gidip birbirine takılınca gönderimi tek isteğe topladım. Yine çakışırsa sunucu siparişi taze okuyup iki kez daha deniyor.',
-        neden: 'Kasada son yazanın kazanması kabul edilemezdi. Yeniden deneme güvenli, çünkü eklemeler birbirini ezmiyor.' },
+        sec: [['Kontrol etmemek', 0, 'En kolayı, ama son yazan diğerinin yazdığını silebilir.'],
+          ['Siparişi kilitlemek', 0, 'Çakışma olmazdı, ama aynı siparişe dokunan herkes sırasını beklerdi.'],
+          ['RabbitMQ ile sıraya koymak', 0, 'İstekler tek tek işlenirdi, ama garson sonucu hemen göremezdi; bakılacak bir program daha olurdu.'],
+          ["PostgreSQL'in satır numarasıyla (xmin) kontrol", 1, 'Kimse beklemiyor, yalnızca çakışan duruyor. Bedeli, onu yeniden denemek.']],
+        yol: 'Her siparişin veritabanında, sipariş değiştikçe değişen bir numarası var (xmin). Siparişi okurken bu numarayı da alıyorum, yazarken hâlâ aynı mı diye bakıyorum. Aynıysa yazılıyor. Değiştiyse araya biri girmiş demektir; ürün eklemede sunucu siparişi yeniden okuyup en fazla iki kez daha deniyor. Aynı kontrol masa, kasa, vardiya ve stokta da var.',
+        neden: 'Bu nadir olur, o yüzden herkesi bekletmek yerine yalnızca çakışanı durduruyorum. İki garson aynı anda çay ve künefe eklerse ikisi de siparişe girmeli; ikincisini sunucu kendisi yeniden deniyor. Ödemede denemiyor, çünkü aynı parayı iki kez yazabilir; orada kasiyer yeniden bakıyor.' },
       { id: 'k2', soru: 'Bir şube başka şubenin verisine ulaşabilir mi?',
-        dert: 'Bütün şubeler aynı veritabanında. Bir dönem birçok uç kaydı yalnızca kimlik numarasıyla buluyordu; numarayı bilen başka bir şubenin kullanıcısı da o kayda ulaşabilirdi.',
-        sec: [['Kaydı yalnızca kimlik numarasıyla bulmak (eski hâli)', 0], ['Her sorguyu erişilebilen şubelerle süzmek', 1]],
-        yol: 'Her istek önce kullanıcının erişebildiği şubeleri çıkarıyor, her sorgu bu listeyle süzülüyor. Her kayıt türü şubeye giden yolunu biliyor: ürün, kategorisi üzerinden şubesine bağlanıyor.',
-        neden: 'Bir şube başka şubenin verisine ulaşmamalı; fark edince kapattım. Şubeler arası erişimi testler de deniyor.' },
-      { id: 'k3', soru: 'Yetki değişince ne kadar beklemek gerekiyor?',
-        dert: 'Garsonun ödeme alıp alamayacağı ya da hangi bölgenin masalarına bakacağı anahtarda olsaydı, yönetici bir yetkiyi kaldırınca anahtarın yenilenmesini beklemek gerekirdi.',
-        sec: [['Her şeyi anahtara koymak: daha az sorgu, ama değişiklik anahtarın ömrü kadar gecikir', 0], ['Rol anahtarda, ince yetkiler veritabanında', 1]],
-        yol: 'Garson, kasiyer, mutfak gibi rolleri oturum anahtarında taşıyorum; kaba kontrol veritabanına gitmeden yapılıyor. İnce yetkileri her istekte veritabanından okuyorum.',
-        neden: 'Değişiklik hemen geçerli oluyor. Rolün kendisi değişirse sonraki yenilemede bütün oturumlar kapanıyor ve kişi yeniden giriş yapıyor.' },
-      { id: 'k4', soru: 'Ödeme neden bir vardiyaya bağlı?',
-        dert: 'Sophram para çekmiyor; kasada nakit, kart, QR ya da IBAN ile alınan ödemeyi kaydediyor. Gün sonunda kasa farkı çıkabiliyor.',
+        dert: 'Bütün restoranlar ve şubeler aynı veritabanında duruyor. Bir şubenin garsonu, başka bir şubenin siparişini açamamalı.',
         sec: null,
-        yol: 'Her ödeme bir kasaya ve o kasanın açık vardiyasına yazılıyor; kasiyer yalnızca kendi vardiyasındaki kasaya ödeme alabiliyor. Kayıt KDV oranına göre ayrı satırlara bölünüyor.',
-        neden: 'Gün sonunda kasa farkı çıkarsa doğru kişiye yazılsın diye.' },
+        yol: 'Kullanıcı giriş yapınca şubesi token’a yazılıyor. Sunucu şubeyi istekten değil oradan okuyor ve kaydı yalnızca o şubenin içinde arıyor. Başka şubenin siparişi istenirse “bulunamadı” dönüyor. Restoran sahibi ise kendi bütün şubelerini görebiliyor.',
+        neden: 'Şubeyi kullanıcıya sorsaydım başka bir şubeyi yazabilirdi. Token’ı ise değiştiremez, çünkü sunucunun imzası var. Şubeler arası erişimi testler de deniyor.' },
+      { id: 'k3', soru: 'Yetki değişince ne kadar beklemek gerekiyor?',
+        dert: 'Garsona “ödeme alabilir” gibi yetkiler veriliyor. Bu yetki token’da yazsaydı, yönetici kaldırdıktan sonra garson yeni token alana kadar, yani 15 dakikaya kadar ödeme almaya devam ederdi.',
+        sec: [['Yetkileri token’a yazmak', 0, 'Her işlemde sorgu atmazdım, ama kaldırılan yetki 15 dakikaya kadar geçerli kalırdı.'], ['Rol token’da, yetkiler veritabanında', 1, 'İşlem başına küçük bir sorgu var, ama değişiklik hemen geçerli.']],
+        yol: 'Token’da yalnızca kişinin kim olduğu, şubesi ve rolü var. Yetkisini sunucu her işlemde veritabanından okuyor; yönetici kaldırdığı an geçerli oluyor.',
+        neden: 'Yetki nadir değişir, ama değiştiğinde çoğu zaman acildir. Ödeme alırken sipariş ve kasa zaten okunuyor, bir sorgu daha fark etmiyor.' },
+      { id: 'k4', soru: 'Ödeme neden bir vardiyaya bağlı?',
+        dert: 'Aynı kasayı gün içinde birden çok kişi kullanıyor. Akşam çekmecede 5.000 ₺ olması gerekirken 4.800 ₺ çıkarsa, eksiğin kimin zamanında olduğu bilinmeli.',
+        sec: [['Ödemeyi yalnızca güne yazmak', 0, 'Daha kolay, ama kasa eksik çıkınca kimin zamanında olduğu bilinmezdi.'],
+          ['Ödemeyi açık vardiyaya yazmak', 1, 'Eksiğin hangi vardiyada olduğu belli. Bedeli, vardiyasız ödeme alınamaması.']],
+        yol: 'Her ödeme, o an açık olan vardiyaya yazılıyor. Kasiyer yalnızca kendi vardiyasına ödeme alabiliyor, vardiyası yoksa alamıyor. Yönetici ödeme alırken kasada açık vardiya yoksa sistem onun adına açıyor.',
+        neden: 'Her vardiya kendi içinde sayılıyor; kasa eksik çıkarsa kimse başkasının açığını üstlenmiyor.' },
       { id: 'k5', soru: 'Ekranlara veri mi gidiyor, sinyal mi?', kod: ['hub', 'react'],
-        dert: 'Garson siparişi gönderince mutfak, kasa ve müşterinin QR sayfası hemen haberdar olmalı. Müşterinin sayfasında giriş yok.',
-        sec: [['Olayla birlikte bütün veriyi göndermek', 0], ['Yalnızca sinyal; veri normal istekle okunur', 1]],
-        yol: 'SignalR bağlantısından çoğunlukla “bu sipariş değişti” sinyali geçiyor; ekran listeyi normal bir istekle yeniden okuyor. Mutfakta olaylar art arda gelince ekran kısa bekleyip hepsi için tek istek atıyor.',
-        neden: 'Veriyi olayla yollamak, giriş yapılmamış bir sayfaya sipariş ayrıntısı göndermek demekti. Sinyal ürün, tutar ya da isim taşımıyor.' },
+        dert: 'Garson siparişi gönderince mutfak, kasa ve müşterinin QR sayfası bunu hemen görmeli. Sunucu bu ekranlara siparişin kendisini mi göndersin, yoksa yalnızca “değişti” diye haber mi versin?',
+        sec: [['Siparişi doğrudan göndermek', 0, 'Bir istek az olurdu, ama ekran bir parçayı kaçırırsa eksik kalırdı.'],
+          ['Yalnızca sinyal göndermek', 1, 'Ekran her seferinde güncel listenin tamamını alıyor. Bedeli, sinyalden sonra bir istek daha.']],
+        yol: 'Sunucu SignalR ile çoğunlukla yalnızca “bir şey değişti” diyor, ekran güncel listeyi kendisi istiyor. Mutfakta sinyaller art arda gelirse ekran kısa bir an bekleyip hepsi için tek istek atıyor.',
+        neden: 'Kaçan bir sinyal ekranı yanlış bırakmıyor: bir sonrakinde ya da bağlantı geri gelince liste baştan okunuyor.' },
       { id: 'k6', soru: 'Yayına alırken neyi şansa bırakmıyorum?', kod: ['deploy'],
-        dert: 'Sunucu küçük, 1,8 GB bellekli. Yeni sürüm sunucunun üstünde derleniyordu; arayüzün derlemesi bellek yetmediği için düşüyordu.',
-        sec: [['Sunucuda derlemek: denedim, bellek yetmedi', 0], ["GitHub'da derleyip imajı sunucuya çekmek", 1]],
-        yol: "Testler geçerse imajlar GitHub'da hazırlanıyor, sunucu yalnızca çekip çalıştırıyor. Her yayından önce yedek alınıyor; yedek alınamazsa yayın duruyor. Ters giderse önceki sürümün imajına dönebiliyorum.",
-        neden: 'Sunucuda bellek yetmiyordu. Yedek şart, çünkü veritabanı değişiklikleri uygulama açılırken uygulanıyor.' },
+        dert: 'Yeni sürümü canlı sunucuda derliyordum. Derleme ağır bir iş; o sırada restoranlara hizmet veren uygulamayla aynı işlemciyi ve belleği kullanıyor. Yayın uzuyor, canlı sistem de yavaşlayabiliyor.',
+        sec: [['Sunucuda derlemek', 0, 'Kurulumu kolay, ama her yayında canlı sistemi yoruyor.'],
+          ["GitHub'da derleyip hazır paketi indirmek", 1, 'Sunucu yalnızca indirip başlatıyor, kesinti birkaç saniye. Bedeli, kurulacak bir düzen daha.']],
+        yol: "Testler geçerse paket GitHub'da hazırlanıyor. Yayından önce veritabanı yedekleniyor; yedek alınamazsa yayın duruyor, canlıya dokunulmuyor. Yeni sürüm bozuk çıkarsa eskisini tek komutla geri başlatıyorum.",
+        neden: 'Kodu geri almak kolay, silinen veriyi geri getirmek değil. Yeni sürüm veritabanını da değiştirebildiği için yedeksiz yayına çıkmıyorum.' },
       { id: 'k7', soru: 'Repository katmanını neden kaldırdım?',
-        dert: 'İlk sürümde her tablo için bir repository, üstünde unit of work vardı. Uygulama büyüdükçe bu katman sorguyu parça parça kurmayı, yalnızca gereken alanları çekmeyi ve sayfalamayı zorlaştırdı.',
-        sec: [["Repository'de kalmak", 0], ['Doğrudan EF Core, bir arayüz arkasından', 1]],
-        yol: '18 repository sınıfını sildim; komutlar ve sorgular veritabanına bir arayüz arkasından, doğrudan EF Core ile erişiyor. Testleri sahte repository’lerden bellekte çalışan gerçek bir veritabanı bağlamına taşıdım.',
-        neden: "O katman, EF Core'un üstünde onun daha az yetenekli bir kopyası olmuştu." },
+        dert: 'İlk sürümde bir GenericRepository ve ondan türeyen 18 repository vardı. Hepsi aynı birkaç hazır işi biliyordu. Bana şubelerin yalnızca kimlikleri lazımken bütün bilgileri geliyor, gerisini atıyordum.',
+        sec: [['Repository ile devam etmek', 0, 'Sorgular tek yerde dururdu, ama her yeni ihtiyaçta ya fazla veri çekecek ya da yeni bir metot ekleyecektim.'],
+          ["Doğrudan EF Core kullanmak", 1, 'Yalnızca gereken alanları isteyebiliyorum. Bedeli, kodun EF Core’a bağlı olması.']],
+        yol: "18 repository'yi, GenericRepository'yi ve UnitOfWork'ü sildim. Kod veritabanına bir arayüz arkasından, doğrudan EF Core ile erişiyor.",
+        neden: 'EF Core bu işleri zaten yapıyor. Üstüne koyduğum katman bana bir şey kazandırmıyor, sorguyu kısıtlıyordu. EF Core kullanmadığım bir projede ise repository hâlâ işe yarar.' },
     ],
     koddan: ['xunit', 'migration', 'dogrulama'] },
   leyla: {
@@ -478,9 +485,12 @@ const kesitler = idler => idler.flatMap(id => K[id].parca).map(parcaHtml).join('
 
 // ---- sayfa
 const ADIM = (n, ad, ic) => `<div class="pj-adim"><h4><i>${n}</i>${ad}</h4>${ic}</div>`;
-const kararAc = k => { let n = 0;
+// kararın altındaki davet: mektup formunu, hangi karar için yazıldığı hazır gelecek şekilde açar (sahne/posta.js okur). kok: sayfadan ana sayfaya yol
+const yazHTML = (k, p, kok) => `<p class="pj-yaz">Sen olsan farklı mı yapardın? <a href="${kok}?karar=${encodeURIComponent(`${p.duz}: ${k.soru}`)}#iletisim" data-yaz>Bana yaz</a></p>`;
+const kararAc = (k, p, kok) => kararIc(k) + yazHTML(k, p, kok);
+const kararIc = k => { let n = 0;
   const adimlar = ADIM(++n, 'Dert', `<p>${k.dert}</p>`) +
-    (k.sec ? ADIM(++n, 'Seçenekler', `<ul class="pj-oy">${k.sec.map(([t, s]) => `<li class="${s ? 'sec' : 'red'}"><span class="im" aria-hidden="true"></span>${t}${s ? '' : '<span class="gizli"> (seçmedim)</span>'}</li>`).join('')}</ul>`) : '') +
+    (k.sec ? ADIM(++n, 'Seçenekler', `<ul class="pj-oy">${k.sec.map(([t, s, not]) => `<li class="${s ? 'sec' : 'red'}${not ? ' notlu' : ''}"><span class="im" aria-hidden="true"></span>${not ? '<span>' : ''}${t}${s ? '' : '<span class="gizli"> (seçmedim)</span>'}${not ? `<span class="oy-not">${not}</span></span>` : ''}</li>`).join('')}</ul>`) : '') +
     ADIM(++n, 'Seçtiğim yol', `<p>${k.yol}</p>`) + ADIM(++n, 'Neden', `<p class="pj-neden">${k.neden}</p>`);
   return k.kod ? `<div class="pj-ac-ic yanli"><div class="pj-adimlar">${adimlar}</div><div class="pj-kanit"><p class="pj-l">Kodda</p>${kesitler(k.kod)}</div></div>`
     : `<div class="pj-ac-ic"><div class="pj-adimlar d${n}">${adimlar}</div></div>`; };
@@ -500,7 +510,7 @@ export function projeHTML(p) {
  <header class="pj-bl"><h2 id="pj-kb">Kararlar</h2><p>${s.giris}</p></header>
  <ol class="pj-kl">${s.karar.map((k, i) => `<li class="pj-k" data-k="${k.id}">
   <button type="button" class="pj-soru" aria-expanded="false" aria-controls="pj-${k.id}"><span class="pj-no">${String(i + 1).padStart(2, '0')}</span><span class="pj-q">${k.soru}</span>${k.kod ? '<span class="pj-kodvar">kod</span>' : ''}<span class="pj-art" aria-hidden="true"></span></button>
-  <div class="pj-ac" id="pj-${k.id}" hidden>${kararAc(k)}</div></li>`).join('')}</ol>
+  <div class="pj-ac" id="pj-${k.id}" hidden>${kararAc(k, p, './')}</div></li>`).join('')}</ol>
 </section>` : '';
   // kod kesitleri: kararlarla aynı satır kalıbı (basınca yerinde açılır), ama karar değil: numara yerine kod işareti, soru yerine kesitin adı ve kısa notu
   const kd = s.koddan;
@@ -551,6 +561,6 @@ export function bodrumHTML(p, sn) {
 ${olcu(ilk)}<div class="dugme"><a class="btn tumu" href="#detay">Tüm teknik detaylar</a><a class="tekfilm" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle</a></div>
 <div class="tum" id="detay">
 ${olcu(kalan)}<dl class="kunye">${s.kunye.map(([a, d]) => `<dt>${a}</dt><dd>${d}</dd>`).join('')}</dl>
-${s.karar ? `<h3>Kararlar</h3>\n<div class="kararlar">\n${s.karar.map(k => uzun(k.soru, k.kod ? 'kodu da var' : '', kararAc(k))).join('\n')}\n</div>\n` : ''}${s.koddan.length ? `<h3>Koddan</h3>\n<div class="koddan">\n${s.koddan.map(id => uzun(K[id].ad, K[id].alt, `<p>${K[id].ne}</p>${kesitler([id])}`)).join('\n')}\n</div>\n` : ''}<div class="dugme"><a class="btn iki" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle (${sn} saniye)</a><a href="../?teknik">Bütün projelerin teknik tarafı</a></div>
+${s.karar ? `<h3>Kararlar</h3>\n<div class="kararlar">\n${s.karar.map(k => uzun(k.soru, k.kod ? 'kodu da var' : '', kararAc(k, p, '../'))).join('\n')}\n</div>\n` : ''}${s.koddan.length ? `<h3>Koddan</h3>\n<div class="koddan">\n${s.koddan.map(id => uzun(K[id].ad, K[id].alt, `<p>${K[id].ne}</p>${kesitler([id])}`)).join('\n')}\n</div>\n` : ''}<div class="dugme"><a class="btn iki" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle (${sn} saniye)</a><a href="../?teknik">Bütün projelerin teknik tarafı</a></div>
 </div>`;
 }

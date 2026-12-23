@@ -8,9 +8,8 @@ import { projeHTML, projeBagla } from './proje.js';
 
 // i: karanlık zeminde parlayan ışık rengi (cephe rengi koyu kalan binalarda daha açık tonu)
 // durumSinif: canli (yeşil nokta), yapim (sarı nokta); kapali: soluk görünür; navAlt: kısa durum (şu an kullanılmıyor)
-// binası biten projelerin sayfası; kartları ve bağlantıları o binanın bodrumuna gider (index.html'deki ?teknik= yönlendirmesiyle birlikte güncellenir)
-const BINA = { sophram: 'is/sophram.html', borsa: 'is/borsa.html', leyla: 'is/leyla-pektas.html', sayda: 'is/sayda.html' };
-const projeYol = id => BINA[id] ? BINA[id] + '#bodrum' : '#proje-' + id;
+// karolar ve bağlantılar teknik tarafın içinde kalır: proje sayfası aynı ekranda açılır, binaya gidilmez
+const projeYol = id => '#proje-' + id;
 export const PROJE = [
   { id: 'sophram', ad: 'Sophram<i>.</i>', duz: 'Sophram', bina: 'sophram', c: '#3f8f68', i: '#6fc39a', durum: 'canlıda', durumSinif: 'canli',
     ne: 'Restoranın masası, mutfağı, kuryesi ve kasası tek sistemde.',
@@ -131,7 +130,7 @@ const filmlerHTML = () => `<div class="gorunum filmler kay" hidden>
  <header class="fl-ust"><div><h1 class="ark">Neyle yapıldı?</h1><p>Binalar katlarını açıyor: önde arayüz, içeride sunucu, altta veritabanı.</p></div><a class="fl-d buyuk" href="${filmYol()}" data-film>${OK}Hepsini tek filmde izle<small>42 sn</small></a></header>
  <ul class="fl-l">${FILM.map(([id, sn, on, ic, alt]) => { const p = pr(id), kat = (ad, l) => `<div><dt>${ad}</dt><dd>${l.join(', ') || 'Veritabanı yok'}</dd></div>`;
    return `<li style="--i:${p.i}"><a class="fl-k" href="${filmYol(id)}" data-film aria-label="${p.duz}: teknik filmi izle, ${sn} saniye"><img src="teknik/kare-${id}.webp" width="640" height="852" alt=""><span class="fl-b"><span class="fl-ad">${p.duz}</span><span class="fl-o">${OK}${sn} sn</span></span></a>
-  <dl>${kat('Önde', on)}${kat('İçeride', ic)}${kat('Altta', alt)}</dl><a class="fl-p" href="${projeYol(id)}">${BINA[id] ? 'Binaya gir' : 'Proje sayfası'}</a></li>`; }).join('')}</ul>
+  <dl>${kat('Önde', on)}${kat('İçeride', ic)}${kat('Altta', alt)}</dl><a class="fl-p" href="${projeYol(id)}">Proje sayfası</a></li>`; }).join('')}</ul>
 </div>`;
 
 const navHTML = (surum, film) => `<a class="sec" href="#genel" data-g="genel"><span class="n g"></span><span class="ad">Genel</span></a>` +

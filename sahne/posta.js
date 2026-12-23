@@ -19,3 +19,7 @@ f.addEventListener('submit', async e => {
   const h = { bitti }; dispatchEvent(new CustomEvent('mektup', { detail: h })); if (!h.alindi) bitti();
 });
 yeni.addEventListener('click', () => { dispatchEvent(new Event('mektup-bastan')); yolda.hidden = true; f.hidden = false; f.querySelector('input').focus({ preventScroll: true }); });
+
+// teknik taraftaki bir kararın altından gelindiyse (?karar=…) mesaj hangi karar için yazıldığıyla başlar
+const karar = new URLSearchParams(location.search).get('karar'), mesaj = f.querySelector('[name=mesaj]');
+if (karar && !mesaj.value) mesaj.value = `“${karar.slice(0, 160)}” kararı için:\n`;

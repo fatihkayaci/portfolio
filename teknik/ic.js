@@ -4,6 +4,7 @@
 // Giriş betiğinin beklediği dışa aktarımlar: hedefler(W, H), sifirla(pid), projeMi(pid), basaOdak().
 
 import { panoKur, pr } from './pano.js';
+import { yazBagla } from './yaz.js';
 
 const katman = document.querySelector('.tk'), alan = document.querySelector('.tk-alan'), nav = document.querySelector('.tk-nav');
 alan.dataset.surum = 'b';   // @scope(.tk) içinde seçiciler kökün altında aranır; o yüzden .tk'ye değil alana
@@ -18,6 +19,7 @@ const ac = (g, odakla) => { gorunum = g;
   if (odakla) basaOdak(); };   // kaydırma goster'de başa döner
 ac('genel');
 
+yazBagla(katman);
 // içerideki bağlantılar: #genel, #yetkinlikler, #proje-… görünümü içeride değiştirir (adres değişmez)
 katman.addEventListener('click', e => {
   // filme giderken adres bulunduğun ekranı tutsun; geri gelince Genel değil aynı ekran açılır
