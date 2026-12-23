@@ -161,7 +161,7 @@
 
 /* seçeneğin altında artısı ve eksisi yazıyorsa üstü çizilmez */
 .pj-oy .red.notlu{color:#fff6e4d9;opacity:1;text-decoration:none}
-.pj-oy .sec.notlu{padding:0;margin:0}
+.pj-oy li.sec{padding:0;margin:0;min-height:0;border-radius:0;background:none!important;box-shadow:none}
 .pj-oy .oy-not{display:block;margin-top:2px;font-weight:450;opacity:.85}
 
 /* kararın altındaki davet */
