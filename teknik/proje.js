@@ -1,5 +1,5 @@
 // Teknik taraf: proje sayfası. Karoya basınca aynı kabuğun içinde açılır (pano.js çağırır).
-// Sophram tam sayfa: baş, künye, 7 karar (yerinde açılır; kodu olan kararda kesit yanında), "Koddan".
+// Sophram tam sayfa: baş, künye, 9 karar (yerinde açılır; kodu olan kararda kesit yanında), "Koddan".
 // Öbür projeler sade: baş, künye ve eldeki kod kesitleri ("Koddan", kararlarla aynı alt alta satırlar).
 // Kaynaklar: kararların metni taslak-karar.js (s1–s7), soru başlıkları teknik-sophram.html, künye ve özet taslak-duvar.js,
 // kod kesitleri taslak-kanit.js (depolardan birebir; atlanan yerler "…"). Gizlilik: deploy.yml'deki yedek yolu ve
@@ -348,6 +348,20 @@ const SAYFA = {
           ["Doğrudan EF Core kullanmak", 1, 'Yalnızca gereken alanları isteyebiliyorum. Bedeli, kodun EF Core’a bağlı olması.']],
         yol: "18 repository'yi, GenericRepository'yi ve UnitOfWork'ü sildim. Kod veritabanına bir arayüz arkasından, doğrudan EF Core ile erişiyor.",
         neden: 'EF Core bu işleri zaten yapıyor. Üstüne koyduğum katman bana bir şey kazandırmıyor, sorguyu kısıtlıyordu. EF Core kullanmadığım bir projede ise repository hâlâ işe yarar.' },
+      { id: 'k8', soru: 'Aynı istek iki kez gelirse ne oluyor?',
+        dert: 'Garson masaya bir çay ekliyor. Sunucu çayı yazıyor, ama “tamam” cevabı yolda kayboluyor. Garson hata görüp yeniden basıyor. Sunucuya iki kez “Masa 5, 1 çay” geliyor; bu bir tekrar da olabilir, masa gerçekten ikinci çayı istemiş de.',
+        sec: [['Kaçıncı deneme olduğunu göndermek', 0, 'Tekrar olduğu anlaşılırdı, ama hangi işin tekrarı olduğu anlaşılmazdı.'],
+          ['Ödemede kalan tutara bakmak', 0, 'Çoğu durumda yeterdi, ama ekran yenilenince tutar değişir ve aynı ödeme yeni sanılırdı.'],
+          ['Her işe bir numara vermek', 1, 'Tekrar da yeni iş de belli. Bedeli, numaraları kaydetmek ve cevap kaybolunca bir kez sormak.']],
+        yol: 'Ekran her iş için bir numara üretiyor, sunucu işi ve numarayı birlikte kaydediyor. Onay gelince ekran numarayı siliyor, sonraki iş yeni numara alıyor. Onay gelmezse aynı iş yeniden gönderilirken ekran önce sunucuya soruyor: “Bunu yazdın mı?” Yazdıysa ikinci kez yazılmıyor ve garsona söyleniyor, yazmadıysa aynı numarayla gidiyor.',
+        neden: 'Cevap gelmemesi “olmadı” demek değil; iş yapılmış da olabilir, yapılmamış da. Bunu içeriğe bakarak tahmin etseydim ya aynı çay iki kez yazılır ya da ikinci çay kaybolurdu. Aynı kural ödemede, iadede, kasada ve stokta da geçerli.' },
+      { id: 'k9', soru: 'Bağlantı kopup gelince ekran kaçırdığını nasıl öğreniyor?',
+        dert: 'Mutfak tabletinin interneti iki dakika gidiyor. O arada garson Masa 7’ye köfte ekliyor; köfte veritabanına yazılıyor ama “bir şey değişti” sinyali mutfağa ulaşmıyor. İnternet geri gelince her şey düzelmiş görünüyor, köfte ise ekranda yok.',
+        sec: [['Aşçıya “sayfayı yenile” demek', 0, 'Köfte gelirdi, ama aşçının servis sırasında uyarıyı fark etmesine bağlı kalırdı.'],
+          ['Düzenli aralıklarla sormak', 0, 'Kendiliğinden gelirdi, ama hem gecikir hem de hiçbir şey değişmese bile bütün gün istek atardı.'],
+          ['Yeniden bağlanınca listeyi baştan çekmek', 1, 'Bağlantı gelir gelmez tek istek yetiyor. Bedeli, az şey değişse de listenin tamamını okumak.']],
+        yol: 'Bağlantı kopunca ekran bunu söylüyor ve sunucuya yeniden bağlanmayı deniyor: hemen, sonra seyrekleşerek, en sonunda 15 saniyede bir. Bağlanınca denemeyi bırakıyor ve veritabanındaki güncel listeyi çekiyor. Mutfak, kasa, garson ve yönetici ekranları aynı şekilde çalışıyor.',
+        neden: 'Bağlantının geri gelmesi kaçan sinyali geri getirmiyor. Ekran neyi kaçırdığını bilmiyor, listenin tamamını aldığı için bilmesi de gerekmiyor. Bağlantının geldiğini ilk ekranın kendisi fark ettiği için ne aşçının yenilemesi ne de sunucunun ayrıca haber vermesi gerekiyor.' },
     ],
     koddan: ['xunit', 'migration', 'dogrulama'] },
   leyla: {
@@ -489,7 +503,7 @@ const ADIM = (n, ad, ic) => `<div class="pj-adim"><h4><i>${n}</i>${ad}</h4>${ic}
 const yazHTML = (k, p, kok) => `<p class="pj-yaz">Sen olsan farklı mı yapardın? <a href="${kok}?karar=${encodeURIComponent(`${p.duz}: ${k.soru}`)}#iletisim" data-yaz>Bana yaz</a></p>`;
 const kararAc = (k, p, kok) => kararIc(k) + yazHTML(k, p, kok);
 const kararIc = k => { let n = 0;
-  const adimlar = ADIM(++n, 'Dert', `<p>${k.dert}</p>`) +
+  const adimlar = ADIM(++n, 'Sorun', `<p>${k.dert}</p>`) +
     (k.sec ? ADIM(++n, 'Seçenekler', `<ul class="pj-oy">${k.sec.map(([t, s, not]) => `<li class="${s ? 'sec' : 'red'}${not ? ' notlu' : ''}"><span class="im" aria-hidden="true"></span>${not ? '<span>' : ''}${t}${s ? '' : '<span class="gizli"> (seçmedim)</span>'}${not ? `<span class="oy-not">${not}</span></span>` : ''}</li>`).join('')}</ul>`) : '') +
     ADIM(++n, 'Seçtiğim yol', `<p>${k.yol}</p>`) + ADIM(++n, 'Neden', `<p class="pj-neden">${k.neden}</p>`);
   return k.kod ? `<div class="pj-ac-ic yanli"><div class="pj-adimlar">${adimlar}</div><div class="pj-kanit"><p class="pj-l">Kodda</p>${kesitler(k.kod)}</div></div>`
