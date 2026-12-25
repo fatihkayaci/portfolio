@@ -1,0 +1,11 @@
+/* "Dost": film.css'in üstüne küçük ekler */
+.iz{flex:1;min-width:0;display:flex}
+.golge{height:34%;background:linear-gradient(transparent,#0b14284d 60%,#0b1428b3)}
+.altyazi{min-height:1.04em;max-width:9.6em;text-shadow:0 2px 18px #0b142899}
+.son .btn{font-weight:650;padding:14px 24px}
+.altyazi.sozlu{font:650 clamp(1.25rem,2vw,2.1rem)/1.22 Dm,sans-serif;font-stretch:normal;letter-spacing:-.012em;max-width:19em;text-shadow:0 1px 3px #0b1428cc,0 2px 18px #0b1428cc}
+.izle{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;font-weight:650}
+@media (prefers-reduced-motion:reduce){.altyazi.gor{animation:none}}
+@media (max-width:700px){.altyazi{font-size:7.2vw}.altyazi.sozlu{font-size:5.4vw;max-width:15.5em}.son{gap:12px 16px;font-size:.92rem}.son .btn{padding:11px 16px}}
+@media (min-aspect-ratio:1/1){.bitti .alt{flex-direction:row;align-items:flex-end;gap:18px}.bitti .altyazi{flex:0 1 auto}.bitti .son{flex:none;margin-left:auto;flex-wrap:nowrap;white-space:nowrap}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.alt{bottom:58px}.altyazi,.altyazi.sozlu{font-size:17px}.kumanda{bottom:8px}}
