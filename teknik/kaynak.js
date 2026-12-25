@@ -555,10 +555,15 @@ const adKoy = () => { const v = ust && genel && ADI[ust] && !IS && TK.p === 0; a
 // x, y, z, yaw, el: iş sayfasının ilk karesindeki bakış; u: oradaki açılış uzaklığının mahalledeki karşılığı
 const YAKLAS = { sophram: { x: 3.42, y: 2.35, z: 2.4, yaw: .618, el: .27, u: 20 }, borsa: { x: 16.35, y: 2.3, z: -4.6, yaw: .56, el: .2, u: 18 }, leyla: { x: 3.8, y: 2.6, z: -3.6, yaw: 1.12, el: .32, u: 18 }, sayda: { x: -3.2, y: 4.4, z: -3.6, yaw: .5, el: .16, u: 22 } }; let giren = null;
 const kararma = Object.assign(document.createElement('div'), { className: 'kararma' }); document.body.append(kararma);
+// İçerisi önceden hazırlanır: binanın bölümüne gelince sayfası ve sahnesi iner (indir); düğmenin üstüne gelince ya da basınca,
+// destekleyen tarayıcı sayfayı arkada kurar (kur), kamera yaklaşırken bina hazır olur. Yalnız son istenen bina kurulur.
+const indir = async a => { if (a.indi || navigator.connection?.saveData) return; a.indi = 1; try { const h = await (await fetch(a.href, { priority: 'low' })).text(), s = h.match(/src="([^"]*\/ic-[^"]+)"/); if (s) await (await fetch(new URL(s[1], a.href), { priority: 'low' })).arrayBuffer(); } catch { a.indi = 0; } };
+let kurE = null; const kur = a => { if (!HTMLScriptElement.supports?.('speculationrules') || navigator.connection?.saveData || kurE?.ad === a.href) return; kurE?.remove(); kurE = Object.assign(document.createElement('script'), { type: 'speculationrules', textContent: JSON.stringify({ prerender: [{ urls: [a.href], eagerness: 'immediate' }] }) }); kurE.ad = a.href; document.head.append(kurE); };
+const yakin = new IntersectionObserver(l => l.forEach(o => { if (o.isIntersecting) { yakin.unobserve(o.target); indir(o.target.dugme); } }), { rootMargin: '-20% 0px' });
 document.querySelectorAll('[data-durak] a.btn[href^="is/"]').forEach(a => { const ad = a.closest('[data-durak]').dataset.durak; if (!YAKLAS[ad]) return;
-  a.addEventListener('pointerenter', () => { if (a.onden) return; a.onden = 1; document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: a.href })); });
-  a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || azHareket || !yer.length) return; e.preventDefault(); if (giren) return; const o = durak(ad); giren = { b: anlik(), h: { ...YAKLAS[ad], ox: o.ox, oy: o.oy, u: YAKLAS[ad].u * (dar ? o.u / 25 : Math.max(1, .92 / (.53 * W / H))) }, t: performance.now() }; kok.classList.add('giriyor'); try { sessionStorage.setItem('giris', ad); } catch {} setTimeout(() => location.href = a.href, 1080); }); });
-addEventListener('pageshow', e => { if (e.persisted) { giren = null; kok.classList.remove('giriyor'); } });
+  const e = a.closest('[data-durak]'); e.dugme = a; yakin.observe(e); ['pointerenter', 'focus'].forEach(n => a.addEventListener(n, () => { indir(a); kur(a); }));
+  a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || azHareket || !yer.length) return; e.preventDefault(); if (giren) return; const o = durak(ad); kur(a); giren = { b: anlik(), h: { ...YAKLAS[ad], ox: o.ox, oy: o.oy, u: YAKLAS[ad].u * (dar ? o.u / 25 : Math.max(1, .92 / (.53 * W / H))) }, t: performance.now() }; kok.classList.add('giriyor'); try { sessionStorage.setItem('giris', ad); } catch {} setTimeout(() => location.href = a.href, 1080); }); });
+addEventListener('pageshow', e => { if (e.persisted) { giren = null; kurE?.remove(); kurE = null; kok.classList.remove('giriyor'); } });
 
 const TK = { p: 0, hedef: 0, p0: 0, t0: 0, sure: 2000, S: null, F: null, w: 0, sabit: null, itti: false, b: null };
 const katman = document.querySelector('.tk'), kok = document.documentElement, EP = new T.Vector3(), TN = Math.tan(T.MathUtils.degToRad(9));

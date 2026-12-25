@@ -146,10 +146,12 @@ export const sayfa = ({ yedek, zemin }) => {
       let eskiOdak = null; addEventListener('blur', () => { eskiOdak = document.activeElement; });
       addEventListener('focusin', e => { const ayni = e.target === eskiOdak; eskiOdak = null; if (ayni) return; const j = bolum.findIndex(b => b.contains(e.target)); if (j < 0) return; if (j !== sec()) git(j); if (tas[j] && e.target.matches(':focus-visible')) git(j, e.target.offsetTop > soz[j].clientHeight / 2); });
       Promise.all(['900 40px Archivo', '700 60px Fr', '700 40px Dm'].map(f => document.fonts.load(f, 'Şğı'))).catch(() => {}).then(() => {
-        const y = scrollY; try { giris = !azHareket && sessionStorage.getItem('giris') === document.querySelector('main').dataset.is && !location.hash && y < 9; sessionStorage.removeItem('giris'); } catch {} document.body.classList.add('canli'); document.body.append(nav); hazirla?.(); olc(); scrollTo({ top: y, behavior: 'instant' }); adres();
+        const y = scrollY; try { giris = !azHareket && (document.prerendering || sessionStorage.getItem('giris') === document.querySelector('main').dataset.is) && !location.hash && y < 9; sessionStorage.removeItem('giris'); } catch {} document.body.classList.add('canli'); document.body.append(nav); hazirla?.(); olc(); scrollTo({ top: y, behavior: 'instant' }); adres();
         W = kutu.clientWidth; H = kutu.clientHeight; elle = true; D.forEach((d, i) => { q = b = i; s = d.son / 2; ciz(); }); elle = false;   // bütün odalar bir kez çizilir, ilk geçiş takılmaz
         isit(); hd = q = b = yB = sec(); s = 0; if (azHareket) s = D[b].son; isaretle(); new ResizeObserver(boy).observe(kutu); boy(); yaziKoy(); kutu.classList.add('hazir');
         const dongu = () => { son = performance.now(); r.setAnimationLoop(document.hidden ? null : don); }; dongu(); document.addEventListener('visibilitychange', dongu);
+        // mahalleden girilirken sayfa arkada kurulmuş olabilir (teknik/kaynak.js kur): açılana kadar bekler, açılınca ilk kareden başlar
+        if (document.prerendering) document.addEventListener('prerenderingchange', () => { try { sessionStorage.removeItem('giris'); } catch {} boy(); dongu(); }, { once: true });
       });
       if (location.hostname === '127.0.0.1') window.IC = { sc, r, cam,   // yalnız yerelde: kareye git, durumu oku
         an: (y, sn) => { r.setAnimationLoop(null); elle = true; q = y; b = Math.round(y); s = sn; t = sn; g = cik = null; ciz(); ciz(); }, cizim: () => r.info.render,
