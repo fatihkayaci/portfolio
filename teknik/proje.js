@@ -501,6 +501,8 @@ const kesitler = idler => idler.flatMap(id => K[id].parca).map(parcaHtml).join('
 const ADIM = (n, ad, ic) => `<div class="pj-adim"><h4><i>${n}</i>${ad}</h4>${ic}</div>`;
 // kararın altındaki davet: mektup formunu, hangi karar için yazıldığı hazır gelecek şekilde açar (sahne/posta.js okur). kok: sayfadan ana sayfaya yol
 const yazHTML = (k, p, kok) => `<p class="pj-yaz">Sen olsan farklı mı yapardın? <a href="${kok}?karar=${encodeURIComponent(`${p.duz}: ${k.soru}`)}#iletisim" data-yaz>Bana yaz</a></p>`;
+// listenin sonu: yazılanlar kararların hepsi değil
+const DEVAM = '<p class="pj-devam"><b>Devamı geliyor.</b> Bunlar verdiğim kararların bir kısmı; kalanları sırayla yazıyorum.</p>';
 const kararAc = (k, p, kok) => kararIc(k) + yazHTML(k, p, kok);
 const kararIc = k => { let n = 0;
   const adimlar = ADIM(++n, 'Sorun', `<p>${k.dert}</p>`) +
@@ -525,6 +527,7 @@ export function projeHTML(p) {
  <ol class="pj-kl">${s.karar.map((k, i) => `<li class="pj-k" data-k="${k.id}">
   <button type="button" class="pj-soru" aria-expanded="false" aria-controls="pj-${k.id}"><span class="pj-no">${String(i + 1).padStart(2, '0')}</span><span class="pj-q">${k.soru}</span>${k.kod ? '<span class="pj-kodvar">kod</span>' : ''}<span class="pj-art" aria-hidden="true"></span></button>
   <div class="pj-ac" id="pj-${k.id}" hidden>${kararAc(k, p, './')}</div></li>`).join('')}</ol>
+ ${DEVAM}
 </section>` : '';
   // kod kesitleri: kararlarla aynı satır kalıbı (basınca yerinde açılır), ama karar değil: numara yerine kod işareti, soru yerine kesitin adı ve kısa notu
   const kd = s.koddan;
@@ -575,6 +578,6 @@ export function bodrumHTML(p, sn) {
 ${olcu(ilk)}<div class="dugme"><a class="btn tumu" href="#detay">Tüm teknik detaylar</a><a class="tekfilm" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle</a></div>
 <div class="tum" id="detay">
 ${olcu(kalan)}<dl class="kunye">${s.kunye.map(([a, d]) => `<dt>${a}</dt><dd>${d}</dd>`).join('')}</dl>
-${s.karar ? `<h3>Kararlar</h3>\n<div class="kararlar">\n${s.karar.map(k => uzun(k.soru, k.kod ? 'kodu da var' : '', kararAc(k, p, '../'))).join('\n')}\n</div>\n` : ''}${s.koddan.length ? `<h3>Koddan</h3>\n<div class="koddan">\n${s.koddan.map(id => uzun(K[id].ad, K[id].alt, `<p>${K[id].ne}</p>${kesitler([id])}`)).join('\n')}\n</div>\n` : ''}<div class="dugme"><a class="btn iki" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle (${sn} saniye)</a><a href="../?teknik">Bütün projelerin teknik tarafı</a></div>
+${s.karar ? `<h3>Kararlar</h3>\n<div class="kararlar">\n${s.karar.map(k => uzun(k.soru, k.kod ? 'kodu da var' : '', kararAc(k, p, '../'))).join('\n')}\n</div>\n${DEVAM}\n` : ''}${s.koddan.length ? `<h3>Koddan</h3>\n<div class="koddan">\n${s.koddan.map(id => uzun(K[id].ad, K[id].alt, `<p>${K[id].ne}</p>${kesitler([id])}`)).join('\n')}\n</div>\n` : ''}<div class="dugme"><a class="btn iki" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle (${sn} saniye)</a><a href="../?teknik">Bütün projelerin teknik tarafı</a></div>
 </div>`;
 }

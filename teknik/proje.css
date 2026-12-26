@@ -141,6 +141,10 @@
 .pj-kli li>span:last-child{min-width:0;overflow-wrap:anywhere}
 .pj-kli .tar{flex:none;min-width:4.2em;color:var(--s);opacity:.85}
 
+/* karar listesinin sonu: soru yazısıyla aynı hizada */
+.pj-devam{margin:0;padding:14px 12px 0 calc(10px + 2.6em + 14px);font-size:1rem;line-height:1.45;color:#fff6e4c7;text-wrap:pretty}
+.pj-devam b{font-weight:650;color:var(--s)}
+
 /* ---- Koddan: kararlara bağlanmayan kesitler. Kararlarla aynı satır kalıbı; numara yerine kod işareti, soru yerine kesitin adı ve kısa notu */
 .pj-koddan{margin-top:clamp(16px,2.6vh,24px)}
 .pj-kodno{font:600 .9rem/1 var(--mono);letter-spacing:-.12em;opacity:.9}

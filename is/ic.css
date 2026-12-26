@@ -63,6 +63,7 @@
 .tum .kunye{margin-top:20px;gap:5px 18px;grid-template-columns:5em 1fr;font-size:.98rem}
 .tum h3{margin:24px 0 6px;font-size:1.15rem;letter-spacing:-.02em}
 .tum :is(.kararlar,.koddan){width:100%;max-width:35em}
+.tum .pj-devam{max-width:35em;margin:12px 0 0;line-height:1.45}
 .tum summary{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;padding:6px 34px 6px 0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);list-style:none;cursor:pointer;line-height:1.4}
 .tum summary::-webkit-details-marker{display:none}
 .tum summary::after{content:"+";position:absolute;right:8px;top:50%;translate:0 -54%;font-size:1.5rem;line-height:1;color:var(--s)}
@@ -108,7 +109,7 @@ details .metin{padding:14px 0 22px}
 .oku .tum{color:#1b2238}
 .oku .tum summary::after{color:#a3470f}
 .oku .tum .kunye{font-size:1.02rem}
-.oku .tum :is(.kararlar,.koddan){max-width:none}
+.oku .tum :is(.kararlar,.koddan,.pj-devam){max-width:none}
 .oku .tum .olcu{margin-top:0}
 .oku .btn.iki{background:#1b2238;color:#fff6e4}
 /* tıklanabilen yerin işareti: sarı yuvarlak düğme (ic-ortak.js SIMGE). Dokunma alanı 44 piksel, görünen yuvarlak daha küçük */
