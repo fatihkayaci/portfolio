@@ -22,10 +22,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
-<link href="../site.css?v=31" rel="stylesheet">
-<link href="ic.css?v=21" rel="stylesheet">
+<link href="../site.css?v=35" rel="stylesheet">
+<link href="ic.css?v=29" rel="stylesheet">
+<link rel="preload" href="../sahne/yazi/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../sahne/yazi/dm-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../sahne/yazi/fraunces-latin-tr-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../sahne/yazi/fraunces-latin-ext-tr-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../sahne/yazi/fraunces-latin-tr-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../sahne/yazi/fraunces-latin-ext-tr-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/ilk-leyla.webp?v=1" as="image" media="(max-aspect-ratio:115/100)">
 </head>
-<body class="ayrinti icerde" style="--gece:#101a33;--pano:#101a33">
+<body class="ayrinti icerde" style="--ilk:url(../img/ilk-leyla.webp?v=1);--gece:#101a33;--pano:#101a33">
+<script>if(!location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){document.body.classList.add('on');setTimeout(()=>document.body.classList.contains('canli')||document.body.classList.remove('on'),15000)}</script>
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><p class="olay" aria-hidden="true"></p></div>
 <nav class="menu" aria-label="Ana menü"><a href="../#leyla-pektas">Mahalleye dön</a><a href="../#iletisim">Bana yaz</a></nav>
 <main data-is="leyla">
@@ -85,6 +93,6 @@
 <div class="sirada"><p>Senin de böyle bir işin varsa anlat, nasıl yapılacağını konuşalım.</p><div class="dugme"><a class="btn" href="../#iletisim">Bana yaz</a><a class="btn iki" href="sayda.html">Sıradaki proje: Sayda İnşaat</a></div></div>
 </div></section>
 </main>
-<script type="module" src="../sahne/ic-leyla.js?v=6"></script>
+<script type="module" onerror="document.body.classList.remove('on')" src="../sahne/ic-leyla.js?v=17"></script>
 </body>
 </html>

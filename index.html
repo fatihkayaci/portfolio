@@ -23,11 +23,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap" rel="stylesheet">
-<link href="site.css?v=32" rel="stylesheet">
+<link href="site.css?v=35" rel="stylesheet">
 <link href="teknik/giris.css?v=1" rel="stylesheet">
 <link href="teknik/teknik.css?v=10" rel="stylesheet">
+<link rel="preload" href="sahne/yazi/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sahne/yazi/dm-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sahne/yazi/fraunces-latin-tr-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sahne/yazi/fraunces-latin-ext-tr-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sahne/yazi/fraunces-latin-tr-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sahne/yazi/fraunces-latin-ext-tr-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sahne/fatih.bin?v=1" as="fetch" crossorigin>
+<link rel="preload" href="img/ilk-mahalle.webp?v=1" as="image" media="(max-aspect-ratio:115/100)">
 </head>
-<body>
+<body style="--ilk:url(img/ilk-mahalle.webp?v=1)">
+<script>if(!location.hash&&!location.search&&performance.getEntriesByType('navigation')[0]?.type==='navigate')document.body.classList.add('ilk')</script>
 <div class="sahne-kap"><canvas id="sahne" aria-hidden="true"></canvas><div class="perde"></div></div>
 <nav class="menu" aria-label="Ana menü"><a href="#isler">İşler</a><a class="nc" href="#nasil">Nasıl çalışırım?</a><a href="#hakkimda">Hakkımda</a><a class="kus yok" href="#giris">Kuş bakışı</a><a href="#iletisim">Bana yaz</a></nav>
 <main>
@@ -139,6 +148,6 @@
 <p class="tk-tel-kanit" aria-live="polite"></p>
 </div>
 <script type="module" src="sahne/posta.js?v=5"></script>
-<script type="module" src="teknik/giris.js?v=29"></script>
+<script type="module" src="teknik/giris.js?v=34"></script>
 </body>
 </html>

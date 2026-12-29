@@ -18,17 +18,21 @@ const isaretYap = o => { const e = document.createElement(o.href ? 'a' : 'button
   const d = o.d; let f = 0, k = 0; const y = () => { d && (d.zor = !!(f || k)); }; e.onpointerenter = v => { if (v.pointerType === 'mouse') { f = 1; y(); } }; e.onpointerleave = () => { f = 0; y(); }; e.onfocus = () => { k = e.matches(':focus-visible'); y(); }; e.onblur = () => { k = 0; y(); };
   if (o.tik) e.onclick = () => o.tik(); return e; };
 
+import { resimBekle } from './ortak.js';
+import { telTempo, onDerle, nefes } from './tempo.js';
+
+resimBekle.doku = true;
 export const sayfa = ({ yedek, zemin }) => {
   buyut();
   const kutu = document.querySelector('.sahne-kap'), tuval = document.querySelector('#sahne'), olay = document.querySelector('.olay'), azHareket = matchMedia('(prefers-reduced-motion:reduce)').matches, darMi = () => innerWidth / innerHeight < 1.15;
-  let r; try { r = new T.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance' }); } catch (h) { const i = new Image(); i.src = yedek; i.alt = ''; i.className = 'yedek'; tuval.replaceWith(i); throw h; }   // 3D açılmıyorsa sabit resim
+  let r; try { r = new T.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: 'high-performance' }); } catch (h) { document.body.classList.remove('on'); const i = new Image(); i.src = yedek; i.alt = ''; i.className = 'yedek'; tuval.replaceWith(i); throw h; }   // 3D açılmıyorsa sabit resim
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   const sc = new T.Scene(); sc.background = new T.Color(zemin); sc.fog = new T.Fog(zemin, 60, 130); sc.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .32;
   const cam = new T.PerspectiveCamera(40, 1, .1, 320), sirali = [...document.querySelectorAll('.bolum')], bolum = sirali.map((e, i) => [+(e.dataset.sahne ?? i), e]).sort((a, b) => a[0] - b[0]).map(a => a[1]), P = sirali.map(e => bolum.indexOf(e));   // bolum: sahnedeki durak sırası (data-sahne) · P: sayfadaki sıra (kapı katı bodrumdan sonra gelir)
   let ciz = () => {}, dur = null, ek = { k: 0, yon: 0 };
   let kataGitD = () => {}, isitD = () => {};
   return {
-    kataGit: h => kataGitD(h), sc, cam, r, dar: darMi(), yenidenCiz: () => { isitD(); ciz(); },
+    kataGit: h => kataGitD(h), sc, cam, r, dar: darMi(), yenidenCiz: () => isitD(),
     yaklas: h => new Promise(coz => { ek.coz?.(false); if (h) ek.h = h; Object.assign(ek, { yon: h ? 1 : -1, coz }); if (azHareket) { ek.k = ek.yon = 0; ek.coz = null; coz(true); } }),   // kamera duraktan ayrılıp h'ye gider { p, l, f, oy }; null: yerine döner
     durdur: f => { dur = f; },   // film açıkken bina çizilmez; başka kata kaydırılırsa f filmi kapatır
     // Kaydırma yalnız hedef durağı seçer; geçişi ve olayı sayfa kendi hızında oynatır.
@@ -49,12 +53,16 @@ export const sayfa = ({ yedek, zemin }) => {
       const kabuk = (i, y) => { const a = icMi[i], K = gecK[i]; if (i === SON || a === icMi[i + 1]) return { iceride: a, kapiA: +a, ac: +a }; return a ? { iceride: y < K, kapiA: 1 - yum(kis((y - K - .06) / .3)), ac: 1 - kis(y / K) } : { iceride: y >= K, kapiA: yum(kis((y - K * .45) / (K * .4))), ac: kis((y - K) / (1 - K)) }; };
       const poz = { p: new T.Vector3(), l: new T.Vector3(), f: 40 }, soz = bolum.map(e => e.querySelector('.soz')), perdeE = document.createElement('div'); perdeE.className = 'kararma'; kutu.append(perdeE);
       let kes = false, kat = null, oyna = 0, bekle = 0, giris = 0, gordu = false, q = 0, t = 0, son = 0, W, H, n = 0, sonYazi, oran = 9, top = 0, say = 0, elle = false, atla = false, b = 0, s = 0, cik = null, g = null, perde = 0, itme = 0, serbest = 1, yB = 0, yO = 1, hd = 0, hdT = 0, kayT = 0, kirli = true;
+      const tempo = telTempo(() => { let l = null; sc.traverse(o => { if (o.isLight && o.castShadow) l ??= o; }); return l; }, () => boy()), hareketli = () => t < 3 || !!g || cik !== null || !!ek.yon || itme > 0;   // telefonda kamera yoldayken akıcı, durunca seyrek
 
       // ---- kaydırma → durak. Bölüm boyu = ADIM + ekrana sığmayan yazı payı (tas); pay kadar kaydırınca yazı kayar
-      kataGitD = h => kataGit(h); let bas = [], tas = [], ADIM = 600;
+      kataGitD = h => kataGit(h); let bas = [], tas = [], ADIM = 600, kad = [];   // kad: telefonda odanın kadrajlandığı üst pay; kart kısaysa oda aşağı ortalanır
+      const svh = Object.assign(document.createElement('div'), { ariaHidden: 'true' }); svh.style.cssText = 'position:fixed;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.append(svh);
+      const dipte = e => { e.classList.toggle('uzun', e.scrollHeight > e.clientHeight + 2); e.classList.toggle('dip', e.scrollTop + e.clientHeight > e.scrollHeight - 12); }; soz.forEach(e => e.addEventListener('scroll', () => dipte(e), { passive: true }));   // telefonda uzun yazı kartın içinde kayar
       const olc = () => {
-        const dar = darMi(), boyu = dar ? kutu.offsetHeight / .46 : innerHeight, alan = dar ? boyu - kutu.offsetHeight : boyu; ADIM = boyu * .7;
-        tas = soz.map(e => Math.max(0, Math.ceil(e.scrollHeight - alan))); bolum.forEach((e, i) => e.style.height = (i !== P[SON] ? ADIM : Math.max(innerHeight, boyu) + 2) + tas[i] + 'px'); bas = bolum.map(e => e.offsetTop - sirali[0].offsetTop);
+        const dar = darMi(), boyu = dar ? svh.offsetHeight : innerHeight, alan = boyu; ADIM = boyu * (dar ? .5 : .7); if (dar) soz.forEach(e => e.style.setProperty('--h', e.offsetHeight + 'px')); 
+        tas = soz.map(e => dar ? 0 : Math.max(0, Math.ceil(e.scrollHeight - alan))); bolum.forEach((e, i) => e.style.height = (i !== P[SON] ? ADIM : Math.max(innerHeight, boyu) + 2) + tas[i] + 'px'); bas = bolum.map(e => e.offsetTop - sirali[0].offsetTop);
+        if (dar) soz.forEach(dipte); if (dar) kad = soz.map(e => Math.max(.46, 1 - (12 + e.offsetHeight) / boyu) + .06);
       };
       const sec = () => { const y = scrollY, e = P.indexOf(hd); let i = 0; while (i < SON && y >= bas[P[i + 1]] - ADIM / 2) i++; if (Math.abs(i - e) === 1 && Math.abs(y - (bas[P[Math.max(i, e)]] - ADIM / 2)) < ADIM * .04) return hd; return P[i]; };
       const git = (i, dip) => scrollTo({ top: bas[i] + (dip ? tas[i] : 0), behavior: 'instant' });
@@ -73,30 +81,31 @@ export const sayfa = ({ yedek, zemin }) => {
       });
 
       // ilk kez görünen parça ekran kartına o an yüklenip takılmasın: her şey bir kez, görüntü çıkmadan çizilir (ardından hep ciz() gelir)
-      const isit = () => { const l = []; sc.traverse(o => { if (o.isLight) return; l.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); cam.updateMatrixWorld(); r.shadowMap.needsUpdate = true; r.render(sc, cam); l.forEach(([o, v, c]) => { o.visible = v; o.frustumCulled = c; }); }; isitD = isit;
+      const isit = () => { const l = []; sc.traverse(o => { if (o.isLight) return; l.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; }); cam.updateMatrixWorld(); r.shadowMap.needsUpdate = true; r.render(sc, cam); l.forEach(([o, v, c]) => { o.visible = v; o.frustumCulled = c; }); }; 
 
       ciz = () => {
         const G = g?.yol ? g : g?.onceki && !g.cikis ? g.onceki : null; let i = Math.min(SON, Math.floor(q + 1e-6)), hi = Math.min(SON, i + 1), y = i === SON ? 0 : Math.max(0, q - i);
         if (G) { i = Math.min(G.a, G.h); hi = Math.max(G.a, G.h); y = G.a < G.h ? G.u : 1 - G.u; } if (y >= 1) { i = hi; hi = Math.min(SON, i + 1); y = 0; }
         const B = i === SON ? bacak[SON - 1] : bacak[i], k = i === SON ? 1 : kg(B, y); kes = !!g?.yol && !!B.kes && Math.abs(k - .5) < .03; B.p.getPoint(k, poz.p); B.l.getPoint(k, poz.l); poz.f = mix(B.f[0], B.f[1], k);
-        if (i === 0 && giris) poz.p.lerp(poz.l, .32 * (1 - yum(kis((t - .25) / 1.7))) * (1 - k)); else if (i === 0 && !azHareket && !elle) poz.p.lerp(poz.l, -.12 * (1 - yum(kis(t / 2.8))) * (1 - k));   // açılışta hafifçe yaklaşır
+        if (i === 0 && giris) poz.p.lerp(poz.l, .32 * (1 - yum(kis((t - .25) / 1.7))) * (1 - k)); else if (i === 0 && !azHareket && !elle && !darMi()) poz.p.lerp(poz.l, -.12 * (1 - yum(kis(t / 2.8))) * (1 - k));   // açılışta hafifçe yaklaşır
         if (itme > 0) poz.p.lerp(poz.l, .07 * itme * itme);   // kararmadan çıkarken yerine süzülür
-        const kb = kabuk(i, y), dar = darMi(), a = (dar ? 1 : .53) * W / H; const E = yum(ek.k), OR = D[i + 1]?.orta && y > 0 ? 1 - yum(kis(Math.abs(k - .5) * 2)) : 0; kutu.classList.toggle('ortada', OR > .5); if (E > 0) { poz.p.lerp(ek.h.pv ??= V(ek.h.p), E); poz.l.lerp(ek.h.lv ??= V(ek.h.l), E); }
-        cam.fov = mix(2 * Math.atan(Math.tan(poz.f * Math.PI / 360) * Math.max(1, .92 / a)) * 180 / Math.PI, ek.h?.f || 0, E); cam.aspect = W / H; if (dar) cam.clearViewOffset(); else cam.setViewOffset(W, H, -.2 * W * (1 - E) * (1 - OR), (ek.h?.oy || 0) * E, W, H);   // sahne tüm genişlikte, ortası sağda
+        const kb = kabuk(i, y), dar = darMi(), HV = dar ? H * (kad[b] || .52) : H, a = (dar ? 1 : .53) * W / HV; const E = yum(ek.k), OR = D[i + 1]?.orta && y > 0 ? 1 - yum(kis(Math.abs(k - .5) * 2)) : 0; kutu.classList.toggle('ortada', OR > .5); if (E > 0) { poz.p.lerp(ek.h.pv ??= V(ek.h.p), E); poz.l.lerp(ek.h.lv ??= V(ek.h.l), E); }
+        cam.fov = mix(2 * Math.atan(Math.tan(poz.f * Math.PI / 360) * Math.max(1, .92 / a)) * 180 / Math.PI, ek.h?.f || 0, E); cam.aspect = W / HV; if (dar) cam.setViewOffset(W, HV, 0, 0, W, H);   /* telefonda oda üst yarıya göre kadrajlanır, sahne kartın arkasından aşağı sürer */ else cam.setViewOffset(W, H, -.2 * W * (1 - E) * (1 - OR), (ek.h?.oy || 0) * E, W, H);   // sahne tüm genişlikte, ortası sağda
         cam.position.copy(poz.p); cam.lookAt(poz.l); const u = Math.min(14, poz.p.distanceTo(poz.l)) * serbest * (1 - E); cam.translateX(fare.sx * u * .045); cam.translateY(-fare.sy * u * .025); cam.lookAt(poz.l); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
         const ayril = bitir && g && cik !== null, kal = cik === null || ayril ? 1 : 1 - kis(cik * 4);
-        kare({ t, b, s: ayril ? mix(s, D[b].son, yum(kis(cik * 2.2))) : s, cik: ayril ? null : cik, kal, ...kb, i, hi, y, cam, yak: E }); if (n++ % (dar ? 3 : 2) === 0 || azHareket || elle) r.shadowMap.needsUpdate = true; r.render(sc, cam);
+        kare({ t, b, s: ayril ? mix(s, D[b].son, yum(kis(cik * 2.2))) : s, cik: ayril ? null : cik, kal, ...kb, i, hi, y, cam, yak: E }); if (azHareket || elle || (dar ? tempo.golge(son, hareketli()) : n++ % 2 === 0)) r.shadowMap.needsUpdate = true; r.render(sc, cam);
         const z = g || cik !== null ? '' : (yazi[b].find(o => s >= o[0] && s < o[1]) || [])[2] || ''; if (z !== sonYazi) { sonYazi = z; olay.classList.toggle('gor', !!z); if (z) olay.textContent = z; }
         perdeE.style.opacity = yum(perde); isaretKoy(OR);
       };
 
       // ---- yazı: ekranda hep en çok bir tane; eskisi tamamen kaybolmadan yenisi gelmez
       const yaziKoy = () => soz.forEach((e, j) => { const o = j === yB ? yO : 0, kay = Math.min(tas[j], Math.max(0, scrollY - bas[j])); e.style.opacity = o; e.style.transform = `translateY(${-kay + (azHareket ? 0 : (1 - o) * 16)}px)`; e.classList.toggle('gizli', o < .5); const m = kay > 4 && !darMi() ? `linear-gradient(transparent ${kay + 74}px,#000 ${kay + 104}px)` : ''; if (e.style.maskImage !== m) e.style.maskImage = m; });   // uzun yazı kayarken üstteki menünün altına girmez
-      const yaziYurut = dt => { const ist = !g ? b : g.yol ? (g.u > (g.kes && g.h > g.a ? .985 : .74) && g.hiz > 0 ? g.h : -1) : g.cikis && perde < .55 ? g.h : -1; if (yB !== ist) { yO -= dt / .2; if (yO <= 0 || yB < 0) { yO = 0; yB = ist; } } else if (yB >= 0) yO = Math.min(1, yO + dt / .28); yaziKoy(); };
+      const yaziYurut = dt => { const ist = !g ? b : g.yol ? (g.u > (g.kes && g.h > g.a ? .985 : .74) && g.hiz > 0 ? g.h : -1) : g.cikis && perde < .55 ? g.h : -1; if (yB !== ist) { yO -= dt / (darMi() ? .08 : .2); if (yO <= 0 || yB < 0) { yO = 0; yB = ist; if (ist >= 0 && darMi()) soz[ist].scrollTop = 0; } } else if (yB >= 0) yO = Math.min(1, yO + dt / (darMi() ? .14 : .28)); yaziKoy(); };
 
+      // telefonda kamera odalar arasında yürümez, kesitte beklemez: kısa bir kararmayla oda ve yazısı birlikte değişir (~.3 sn)
       const gecis = (dt, ms) => {
         const h = sec(); if (h !== hd) { hd = h; hdT = ms; isaretle(); }
-        if (!g && h !== b) { cik ??= 0; g = Math.abs(h - b) === 1 && !azHareket ? { yol: 1, a: b, h, u: 0, hiz: 1, kes: bacak[Math.min(b, h)].kes, sure: D[Math.max(b, h)].sure } : { h, onceki: null }; if (ek.yon > 0 || ek.k > 0) { ek.coz?.(false); ek.coz = null; ek.yon = -1; } }
+        if (!g && h !== b) { cik ??= 0; g = Math.abs(h - b) === 1 && !azHareket && !darMi() ? { yol: 1, a: b, h, u: 0, hiz: 1, kes: bacak[Math.min(b, h)].kes, sure: D[Math.max(b, h)].sure } : { h, onceki: null }; if (ek.yon > 0 || ek.k > 0) { ek.coz?.(false); ek.coz = null; ek.yon = -1; } }
         if (g?.yol && h !== g.h) {
           if (h === g.a) g = { ...g, a: g.h, h: g.a, u: 1 - g.u, hiz: -g.hiz };   // vazgeçti: aynı yoldan geri
           else if (g.u < .85 || Math.abs(h - g.h) > 1) g = { h, onceki: g };
@@ -107,9 +116,9 @@ export const sayfa = ({ yedek, zemin }) => {
         } else if (g) {
           const o = g.onceki; if (!g.cikis) {
             if (o) { o.hiz *= Math.exp(-dt * 4); o.u = kis(o.u + o.hiz * dt / o.sure); q = mix(o.a, o.h, o.u); }
-            perde = Math.min(1, perde + dt / .26); if (perde === 1 && ms - hdT > 90 && (ms - kayT > 110 || ms - hdT > 480)) { q = b = g.h = h; s = azHareket ? D[h].son : 0; cik = null; itme = azHareket ? 0 : 1; g = { h, cikis: 1 }; }
+            perde = Math.min(1, perde + dt / (darMi() ? .1 : .26)); if (perde === 1 && (darMi() || ms - hdT > 90) && (darMi() || ms - kayT > 110 || ms - hdT > 480)) { q = b = g.h = h; s = azHareket ? D[h].son : 0; cik = null; itme = azHareket || darMi() ? 0 : 1; g = { h, cikis: 1 }; }
           } else if (h !== g.h) g = { h, onceki: null };
-          else { perde = Math.max(0, perde - dt / .5); if (perde === 0) g = null; }
+          else { perde = Math.max(0, perde - dt / (darMi() ? .18 : .5)); if (perde === 0) g = null; }
         }
         itme = Math.max(0, itme - dt / .9); serbest += ((g ? 0 : 1) - serbest) * (1 - Math.exp(-dt * (g ? 9 : 2.5)));
         if (cik !== null) { cik += dt / .8; if (cik >= 1) { cik = 1; if (!g) { cik = null; s = 0; } } }
@@ -125,14 +134,15 @@ export const sayfa = ({ yedek, zemin }) => {
         if (v !== fare.tut) fare.tut = v; document.body.classList.toggle('tut', !!(kat || v && dokun.find(o => o.kutu === v).tik)); dokun.forEach(o => { o.k += ((o.kutu === v || o.zor ? 1 : 0) - o.k) * (1 - Math.exp(-dt * 9)); });
       };
       const don = ms => {
+        if (!azHareket && !dur && darMi() && !tempo.sira(ms, hareketli() || s < D[b].son)) return;
         const gecen = Math.max(0, ms - son), dt = Math.min(.1, gecen / 1000); son = ms; if (dur) { if (sec() !== hd) dur(true); return; } if (!azHareket) t += dt;
         if (ek.yon) { ek.k = kis(ek.k + ek.yon * dt / (ek.yon > 0 ? 1.15 : .8)); if (ek.k === (ek.yon > 0 ? 1 : 0)) { ek.yon = 0; const f = ek.coz; ek.coz = null; if (!dur) ciz(); f?.(true); } }
-        if (t > 3 && gecen < 200) { top += gecen; if (++say === 60) { if (top / say > 22 && oran > 1) { oran = Math.max(1, r.getPixelRatio() - .25); boy(); } top = say = 0; } }   // cihaz zorlanırsa çözünürlük bir kademe iner
+        if (!darMi() && t > 3 && gecen < 200) { top += gecen; if (++say === 60) { if (top / say > 22 && oran > 1) { oran = Math.max(1, r.getPixelRatio() - .25); boy(); } top = say = 0; } }   // cihaz zorlanırsa çözünürlük bir kademe iner
         const g0 = g, b0 = b; gecis(dt, ms); yaziYurut(dt);
         if (azHareket) { if (g || g0 || b !== b0 || kirli) { kirli = false; ciz(); } return; }
         fare.sx += (fare.x - fare.sx) * (1 - Math.exp(-dt * 2.6)); fare.sy += (fare.y - fare.sy) * (1 - Math.exp(-dt * 2.6)); dokunma(dt); ciz();
       };
-      const boy = () => { olc(); W = kutu.clientWidth; H = kutu.clientHeight; if (!W || !H) return; r.setPixelRatio(Math.min(devicePixelRatio || 1, darMi() ? 1.6 : 1.75, oran)); r.setSize(W, H, false); kirli = true; ciz(); };
+      const boy = () => { olc(); W = kutu.clientWidth; H = kutu.clientHeight; if (!W || !H) return; r.setPixelRatio(Math.min(devicePixelRatio || 1, darMi() ? tempo.oran() : Math.min(1.75, oran))); r.setSize(W, H, false); kirli = true; ciz(); };
       if (!azHareket) {
         addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; fare.x = e.clientX / innerWidth * 2 - 1; fare.y = e.clientY / innerHeight * 2 - 1; const bos = !e.target.closest?.('a,button,dialog,.soz>*') && e.clientY < H; fare.px = bos ? e.clientX : -9; fare.py = e.clientY; oyna = performance.now(); { const od = document.activeElement; if (od?.classList.contains('isaret') && !od.contains(e.target)) od.blur(); } /* aynı anda tek nesne öne çıksın */ }, { passive: true });
         addEventListener('click', e => { if (!kes || e.target.closest?.('a,button,dialog')) return; const k = katBul(e.clientX, e.clientY); if (k) kataGit(k.h); });
@@ -145,11 +155,15 @@ export const sayfa = ({ yedek, zemin }) => {
       // başka sekmeden ya da pencereden dönünce tarayıcı son tıklanan düğmeyi yeniden odaklar; o zaman yerinde kalır
       let eskiOdak = null; addEventListener('blur', () => { eskiOdak = document.activeElement; });
       addEventListener('focusin', e => { const ayni = e.target === eskiOdak; eskiOdak = null; if (ayni) return; const j = bolum.findIndex(b => b.contains(e.target)); if (j < 0) return; if (j !== sec()) git(j); if (tas[j] && e.target.matches(':focus-visible')) git(j, e.target.offsetTop > soz[j].clientHeight / 2); });
-      Promise.all(['900 40px Archivo', '700 60px Fr', '700 40px Dm'].map(f => document.fonts.load(f, 'Şğı'))).catch(() => {}).then(() => {
-        const y = scrollY; try { giris = !azHareket && (document.prerendering || sessionStorage.getItem('giris') === document.querySelector('main').dataset.is) && !location.hash && y < 9; sessionStorage.removeItem('giris'); } catch {} document.body.classList.add('canli'); document.body.append(nav); hazirla?.(); olc(); scrollTo({ top: y, behavior: 'instant' }); adres();
-        W = kutu.clientWidth; H = kutu.clientHeight; elle = true; D.forEach((d, i) => { q = b = i; s = d.son / 2; ciz(); }); elle = false;   // bütün odalar bir kez çizilir, ilk geçiş takılmaz
-        isit(); hd = q = b = yB = sec(); s = 0; if (azHareket) s = D[b].son; isaretle(); new ResizeObserver(boy).observe(kutu); boy(); yaziKoy(); kutu.classList.add('hazir');
+      Promise.all(['900 40px Archivo', '700 60px Fr', '700 40px Dm'].map(f => document.fonts.load(f, 'Şğı'))).catch(() => {}).then(async () => {
+        resimBekle.doku = false; hazirla?.(); await onDerle(r, sc, cam);
+        const y = scrollY; try { giris = !azHareket && (document.prerendering || sessionStorage.getItem('giris') === document.querySelector('main').dataset.is) && !location.hash && y < 9 && !darMi(); sessionStorage.removeItem('giris'); } catch {} document.body.classList.add('canli'); document.body.append(nav); olc(); scrollTo({ top: y, behavior: 'instant' }); adres();
+        W = kutu.clientWidth; H = kutu.clientHeight; hd = q = b = yB = sec(); s = 0; if (azHareket) s = D[b].son; isaretle(); new ResizeObserver(boy).observe(kutu); boy(); yaziKoy(); kutu.classList.add('hazir');
         const dongu = () => { son = performance.now(); r.setAnimationLoop(document.hidden ? null : don); }; dongu(); document.addEventListener('visibilitychange', dongu);
+        // sayfa ilk odayla açılır; öteki odalar arkada teker teker bir kez çizilir ki ilk geçiş takılmasın (aynı anda gerçek kare de çizildiği için görünmez)
+        const bos = async () => { do await nefes(140); while (g || cik !== null || ek.k || dur || document.hidden); }, isindir = f => { const o = [q, b, s, sonYazi]; elle = true; f(); elle = false; [q, b, s] = o; ciz(); };
+        const sira = D.map((_, i) => i).filter(i => i !== b); for (const i of sira) { await bos(); isindir(() => { q = b = i; s = D[i].son / 2; ciz(); }); } await bos(); isindir(isit);
+        isitD = () => bos().then(() => isindir(isit));   // sonradan inen model
         // mahalleden girilirken sayfa arkada kurulmuş olabilir (teknik/kaynak.js kur): açılana kadar bekler, açılınca ilk kareden başlar
         if (document.prerendering) document.addEventListener('prerenderingchange', () => { try { sessionStorage.removeItem('giris'); } catch {} boy(); dongu(); }, { once: true });
       });

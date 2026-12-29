@@ -1,5 +1,6 @@
 // Filmlerin ortak parçaları: malzeme, biçim, insan, oynatıcı
 import * as T from 'three';
+import { topla } from './topla.js';
 import { RoomEnvironment } from 'ortam';
 import { GLTFLoader } from 'gltf';
 export { T };
@@ -18,27 +19,29 @@ export const sekil = (w, h, q, s = new T.Shape()) => {
   const x = -w / 2, y = -h / 2; s.moveTo(x + q, y); s.lineTo(x + w - q, y); s.absarc(x + w - q, y + q, q, -Math.PI / 2, 0); s.lineTo(x + w, y + h - q); s.absarc(x + w - q, y + h - q, q, 0, Math.PI / 2);
   s.lineTo(x + q, y + h); s.absarc(x + q, y + h - q, q, Math.PI / 2, Math.PI); s.lineTo(x, y + q); s.absarc(x + q, y + q, q, Math.PI, Math.PI * 1.5); return s;
 };
+const blokG = new Map(), kureG = new Map();   // aynı ölçü yeniden hesaplanmaz
 export const blok = (p, w, h, d, c, x = 0, y = 0, z = 0, q = .12, o) => {
-  const b = Math.min(.05, h * .3, q * .9), g = new T.ExtrudeGeometry(sekil(w - 2 * b, d - 2 * b, Math.max(.01, q - b)), { depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: q < .1 ? 2 : 8 });
-  g.rotateX(-Math.PI / 2); g.translate(0, b, 0); return ekle(g, M(c, o), p, x, y, z);
+  const ad = `${w},${h},${d},${q}`; let g = blokG.get(ad); if (g) return ekle(g, M(c, o), p, x, y, z);
+  const b = Math.min(.05, h * .3, q * .9); g = new T.ExtrudeGeometry(sekil(w - 2 * b, d - 2 * b, Math.max(.01, q - b)), { depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: q < .1 ? 2 : 8 });
+  g.rotateX(-Math.PI / 2); g.translate(0, b, 0); blokG.set(ad, g); return ekle(g, M(c, o), p, x, y, z);
 };
 export const kup = (p, w, h, d, c, x = 0, y = 0, z = 0) => ekle(new T.BoxGeometry(w, h, d), M(c), p, x, y, z);
 export const sil = (p, a, b, h, c, x = 0, y = 0, z = 0, n = 20, o) => ekle(new T.CylinderGeometry(a, b, h, n).translate(0, h / 2, 0), M(c, o), p, x, y, z);
-export const kure = (p, q, c, x = 0, y = 0, z = 0, o) => ekle(new T.SphereGeometry(q, 20, 14), M(c, o), p, x, y, z);
+export const kure = (p, q, c, x = 0, y = 0, z = 0, o) => ekle(kureG.get(q) || kureG.set(q, new T.SphereGeometry(q, 20, 14)).get(q), M(c, o), p, x, y, z);
 export const torna = (p, n, c, o) => ekle(new T.LatheGeometry(n.map(a => new T.Vector2(a[0], a[1])), 32), M(c, o), p);
 
 export const yz = (x, s, a, b, f, c, al = 'left') => { x.font = f; x.fillStyle = c; x.textAlign = al; x.fillText(s, a, b); };
-const yenile = [];
+const yenile = [], resimBekle = { doku: false };   // resimBekle.doku: yazı tipleri inene kadar resimler çizilmez, hazirla() hepsini bir kez çizer
 export const doku = (w, h, f) => {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
-  let son; t.ciz = (d = 0) => { if (d === son) return; son = d; x.clearRect(0, 0, w, h); f(x, w, h, d); t.needsUpdate = true; }; t.ciz(); yenile.push(() => { const d = son; son = undefined; t.ciz(d); }); return t;
+  let son; t.ciz = (d = 0) => { if (d === son) return; son = d; if (resimBekle.doku) return; x.clearRect(0, 0, w, h); f(x, w, h, d); t.needsUpdate = true; }; t.ciz(); yenile.push(() => { const d = son; son = undefined; t.ciz(d); }); return t;
 };
 export const pano = (p, w, h, f, x = 0, y = 0, z = 0, ry = 0, g = .9, px = 200) => {
   const t = doku(Math.round(w * px), Math.round(h * px), f), o = ekle(new T.PlaneGeometry(w, h), g > .8 ? new T.MeshBasicMaterial({ map: t, side: T.DoubleSide, toneMapped: false }) : new T.MeshStandardMaterial({ map: t, roughness: .6, emissive: '#fff', emissiveMap: t, emissiveIntensity: g, side: T.DoubleSide }), p, x, y, z);
   o.rotation.y = ry; o.castShadow = false; o.ciz = t.ciz; return o;
 };
 const yuvar = (x, a, b, w, h, q) => { x.beginPath(); x.roundRect(a, b, w, h, q); x.fill(); };
-export { yuvar, yenile };
+export { yuvar, yenile, resimBekle };
 // konuşma balonu: hep kameraya bakar
 export const balon = (p, yazi, x, y, z, renk = '#fffdf8', yc = '#1b2238', en = 2.5) => {
   const t = doku(640, 220, (c, w, h) => { c.fillStyle = renk; yuvar(c, 6, 6, w - 12, 158, 60); c.beginPath(); c.moveTo(w / 2 - 34, 160); c.lineTo(w / 2, 212); c.lineTo(w / 2 + 34, 160); c.fill(); c.font = '700 68px Dm'; yz(c, yazi, w / 2, 108, `700 ${Math.min(68, 68 * 530 / c.measureText(yazi).width)}px Dm`, yc, 'center'); });
@@ -94,17 +97,12 @@ export const karakter = async url => {
 // ---- kımıldamayan parçaları birleştir
 const turM = new Map();
 export const birlestir = (kok, haric = []) => {
-  const ayri = new Set(haric), kume = new Map(), ters = new T.Matrix4(), m4 = new T.Matrix4(), v = new T.Vector3(), N = new T.Matrix3(); kok.updateMatrixWorld(true); ters.copy(kok.matrixWorld).invert();
+  const ayri = new Set(haric), kume = new Map(), ters = new T.Matrix4(); kok.updateMatrixWorld(true); ters.copy(kok.matrixWorld).invert();
   const gez = o => { for (const c of [...o.children]) { if (ayri.has(c)) continue; if (c.isMesh) { const t = c.material.userData.tur, k = (t ?? c.material.uuid) + c.castShadow; kume.has(k) || kume.set(k, []); kume.get(k).push(c); } gez(c); } }; gez(kok);
   for (const l of kume.values()) {
-    const ilk = l[0], tur = ilk.material.userData.tur; if (l.length < 2) continue; const P = [], Q = [], U = [], C = [], I = [];
-    for (const o of l) {
-      const g = o.geometry, a = g.attributes, b = P.length / 3; m4.multiplyMatrices(ters, o.matrixWorld); N.getNormalMatrix(m4);
-      for (let i = 0; i < a.position.count; i++) { v.fromBufferAttribute(a.position, i).applyMatrix4(m4); P.push(v.x, v.y, v.z); v.fromBufferAttribute(a.normal, i).applyMatrix3(N).normalize(); Q.push(v.x, v.y, v.z); tur === undefined ? U.push(a.uv ? a.uv.getX(i) : 0, a.uv ? a.uv.getY(i) : 0) : C.push(o.material.color.r, o.material.color.g, o.material.color.b); }
-      const n = g.index ? g.index.count : a.position.count; for (let i = 0; i < n; i++) I.push(b + (g.index ? g.index.getX(i) : i)); o.removeFromParent();
-    }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(Q, 3)); g.setIndex(I); let m = ilk.material;
-    if (tur === undefined) g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); else { g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); if (!turM.has(tur)) { const y = m.clone(); y.color.set('#fff'); y.vertexColors = true; turM.set(tur, y); } m = turM.get(tur); }
+    const ilk = l[0], tur = ilk.material.userData.tur; if (l.length < 2) continue;
+    const g = topla(l, ters, tur !== undefined); l.forEach(o => o.removeFromParent()); let m = ilk.material;
+    if (tur !== undefined) { if (!turM.has(tur)) { const y = m.clone(); y.color.set('#fff'); y.vertexColors = true; turM.set(tur, y); } m = turM.get(tur); }
     const o = new T.Mesh(g, m); o.castShadow = ilk.castShadow; o.receiveShadow = true; kok.add(o);
   }
 };

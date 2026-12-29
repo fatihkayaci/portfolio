@@ -1,7 +1,7 @@
-@font-face{font-family:Fr;src:url(sahne/yazi/fraunces-latin-ext-full-normal.woff2);font-weight:100 900;unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20CF}
-@font-face{font-family:Fr;src:url(sahne/yazi/fraunces-latin-full-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
-@font-face{font-family:Fr;font-style:italic;src:url(sahne/yazi/fraunces-latin-ext-full-italic.woff2);font-weight:100 900;unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20CF}
-@font-face{font-family:Fr;font-style:italic;src:url(sahne/yazi/fraunces-latin-full-italic.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Fr;src:url(sahne/yazi/fraunces-latin-ext-tr-normal.woff2);font-weight:100 900;unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:Fr;src:url(sahne/yazi/fraunces-latin-tr-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Fr;font-style:italic;src:url(sahne/yazi/fraunces-latin-ext-tr-italic.woff2);font-weight:100 900;unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:Fr;font-style:italic;src:url(sahne/yazi/fraunces-latin-tr-italic.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 @font-face{font-family:Dm;src:url(sahne/yazi/dm-sans-latin-ext-wght-normal.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20CF}
 @font-face{font-family:Dm;src:url(sahne/yazi/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 *{box-sizing:border-box;margin:0}
@@ -113,7 +113,11 @@ td:nth-child(n+2){font:900 clamp(1.4rem,2.2vw,2.2rem)/1 Archivo,sans-serif;font-
 .davet p{margin:0;flex:1 1 15em;max-width:22em!important;font-weight:650}
 
 @media (max-aspect-ratio:115/100){
+ .durak{height:100vh}
+ .ic{position:relative}
  .perde{display:none}
+ .giriyor .kararma{transition:opacity .2s .2s ease-in}
+ .ilk .sahne-kap{background:var(--ilk) center/cover}
  .menu{padding:16px;gap:6px;font-size:.94rem}
  .menu a{padding:8px 13px;white-space:nowrap}
  .menu:has(.kus:not(.yok)){padding:16px 10px;gap:5px;font-size:.86rem}
