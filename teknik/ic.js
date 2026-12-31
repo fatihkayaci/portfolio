@@ -5,16 +5,18 @@
 
 import { panoKur, pr } from './pano.js';
 import { yazBagla } from './yaz.js';
+import { tanitEkle, hikayeEkle } from './isveren.js';
 
 const katman = document.querySelector('.tk'), alan = document.querySelector('.tk-alan'), nav = document.querySelector('.tk-nav');
 alan.dataset.surum = 'b';   // @scope(.tk) içinde seçiciler kökün altında aranır; o yüzden .tk'ye değil alana
 const { goster, sifirla: yakSondur } = panoKur({ surum: 'b', nav, alan, film: true });
+tanitEkle(alan);
 alan.querySelectorAll('h1').forEach(h => h.tabIndex = -1);
 
 // g: 'genel' | 'yetkinlikler' | 'proje-<id>' (karo, proje sayfasındaki bina şeridi ya da yetkinliklerdeki proje listesi)
 let gorunum = 'genel';
 const ac = (g, odakla) => { gorunum = g;
-  if (g.startsWith('proje-')) goster('proje', { pid: g.slice(6) }); else goster(g);
+  if (g.startsWith('proje-')) { goster('proje', { pid: g.slice(6) }); hikayeEkle(alan, g.slice(6)); } else goster(g);
   katman.scrollTop = 0;   // telefonda katmanın kendisi kayar
   if (odakla) basaOdak(); };   // kaydırma goster'de başa döner
 ac('genel');

@@ -1,0 +1,38 @@
+/* İşveren için eklenenler: /teknik ve mahalleden geçişte ortak (isveren.js) */
+/* tanıtım: Genel'in başı */
+.is-tanit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px 22px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid #fff6e41f}
+.is-tanit img{width:76px;height:76px;border-radius:50%}
+.is-soz{font-weight:700;font-size:1.3rem;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.tk .is-alt{margin-top:4px;color:#fff6e4c7}
+.is-cv{display:flex;flex-wrap:wrap;gap:10px}
+.tk .is-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--s);color:var(--l);font-weight:750;transition:background .15s}
+.tk .is-btn:hover{background:#ffbd1f}
+.tk .is-btn.iki{background:none;color:var(--k);box-shadow:inset 0 0 0 2px #fff6e459}
+.tk .is-btn.iki:hover{background:var(--hap)}
+
+/* iletişim: sol şeritte, her ekranda */
+.is-ulas{display:grid;gap:2px;margin:0;padding:0 0 0 14px;font-weight:600}
+.is-ulas a{display:inline-block;padding:5px 0;text-decoration:underline;text-decoration-color:var(--s);text-decoration-thickness:2px;text-underline-offset:.25em}
+
+/* hikâye: proje sayfasında kararların üstünde */
+.is-hikaye{margin-top:clamp(22px,3.4vh,34px)}
+.is-hikaye .pj-adimlar{margin-top:14px}
+.tk .is-hikaye p{line-height:1.5}
+
+@media (max-width:980px),(max-aspect-ratio:115/100){
+ .is-tanit{grid-template-columns:auto minmax(0,1fr)}
+ .is-cv{grid-column:1/-1}
+ .is-ulas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 20px;padding:0}
+}
+@media (max-width:520px){
+ .is-tanit{align-items:start;gap:16px}
+ .is-tanit img{width:60px;height:60px}
+ .is-soz{font-size:1.15rem}
+ .is-tanit>div:not(.is-cv){display:contents}
+ .tk .is-alt{grid-column:1/-1;margin:0}
+ .is-soz{align-self:center}
+}
+
+.tk .tk-cam img{height:auto}
+/* .n.y simgesi, yetkinlik düğmesinin (.y) boşluklarını almasın */
+.tk .tk-nav .n.y{margin:0;padding:0}

@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<script>{const q=new URLSearchParams(location.search),t=q.get('teknik');if(t!==null&&!q.has('gecis'))location.replace('teknik/'+(t?'#'+(t==='filmler'?t:'proje-'+t):''))}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web sitesi, online mağaza ve özel yazılım | Fatih Kayacı</title>
 <meta name="description" content="İstanbul'da yazılım geliştiriciyim. Firmalara web sitesi, online mağaza, sipariş ve takip paneli, işletmeye özel yazılım yapıyorum. İlk görüşme ücretsiz.">
@@ -26,6 +27,7 @@
 <link href="site.css?v=35" rel="stylesheet">
 <link href="teknik/giris.css?v=1" rel="stylesheet">
 <link href="teknik/teknik.css?v=10" rel="stylesheet">
+<link href="teknik/isveren.css?v=1" rel="stylesheet">
 <link rel="preload" href="sahne/yazi/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="sahne/yazi/dm-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="sahne/yazi/fraunces-latin-tr-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,7 +60,7 @@
   <li><a href="#borsa" style="--c:#4f7fe0"><i></i>Borsa Panel</a></li>
   <li><a href="#hakkimda" style="--c:#F2A900"><i></i>Benim evim</a></li>
 </ul>
-<div class="dugme"><a class="btn" href="#isler">İşlerimi gör</a><button type="button" class="btn iki tk-ac">Teknik taraf</button><a href="film/mahalle.html#oynat">Filmi izle</a></div>
+<div class="dugme"><a class="btn" href="#isler">İşlerimi gör</a><a class="btn iki tk-ac" href="teknik/">Teknik taraf</a><a href="film/mahalle.html#oynat">Filmi izle</a></div>
 </div></div></section>
 <section class="durak" data-durak="dost" id="dost"><div class="ic"><div class="soz">
 <h2>Dost</h2>
@@ -104,7 +106,7 @@
   <div><dt>Ekim–Kasım 2023</dt><dd>IAS, ERP ekibinde stajyer</dd></div>
   <div><dt>2018–2024</dt><dd>Sivas Cumhuriyet Üniversitesi, Bilgisayar Mühendisliği</dd></div>
 </dl>
-<div class="dugme"><button type="button" class="btn tk-ac">Teknik taraf</button><a href="https://github.com/fatihkayaci" target="_blank" rel="noopener">Açık kaynak kodlarım</a></div>
+<div class="dugme"><a class="btn tk-ac" href="teknik/">Teknik taraf</a><a href="https://github.com/fatihkayaci" target="_blank" rel="noopener">Açık kaynak kodlarım</a></div>
 </div></div></section>
 <section class="durak" data-durak="nasil" id="nasil"><div class="ic"><div class="soz">
 <h2>Nasıl çalışırım?</h2>
@@ -140,14 +142,19 @@
 <!-- teknik taraf: evin penceresindeki ekranın içi; içerik teknik/ic.js -->
 <div class="tk" role="dialog" aria-modal="true" aria-labelledby="tk-baslik" inert>
 <aside class="tk-serit">
-  <div class="tk-kim"><p class="tk-baslik" id="tk-baslik">Teknik taraf</p><p class="tk-alt">Fatih Kayacı</p></div>
+  <div class="tk-kim"><p class="tk-baslik" id="tk-baslik">Fatih Kayacı</p><p class="tk-alt">.NET Developer</p></div>
   <nav class="tk-nav" aria-label="Teknik taraf"></nav>
-  <button type="button" class="tk-pencere"><span class="tk-cam"><img src="img/bina-fatih.webp?v=2" width="930" height="1052" alt=""></span><span class="tk-don"><u>Mahalleye dön</u><kbd>Esc</kbd></span></button>
+  <ul class="is-ulas" aria-label="Bana ulaş">
+    <li><a href="mailto:info@fatihkayaci.com">info@fatihkayaci.com</a></li>
+    <li><a href="https://www.linkedin.com/in/fatihkayaci" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/fatihkayaci" target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
+  <button type="button" class="tk-pencere"><span class="tk-cam"><img src="img/bina-fatih.webp?v=2" width="930" height="1052" alt=""></span><span class="tk-don"><u>Mahalleyi gez</u></span></button>
 </aside>
 <section class="tk-alan" aria-live="polite"></section>
 <p class="tk-tel-kanit" aria-live="polite"></p>
 </div>
 <script type="module" src="sahne/posta.js?v=5"></script>
-<script type="module" src="teknik/giris.js?v=34"></script>
+<script type="module" src="teknik/giris.js?v=44"></script>
 </body>
 </html>

@@ -579,7 +579,7 @@ const binasi = pid => { const d = pid && document.querySelector(`[data-durak] .t
 const donusYeri = () => '#' + (bolumu(TK.b || 'fatih')?.id || 'hakkimda'), donusAdresi = () => location.pathname + donusYeri();
 // "Mahalleye dön" penceresinde dönülecek binanın resmi
 const penCam = document.querySelector('.tk-cam'), penImg = penCam?.querySelector('img');
-const penAyarla = () => { if (!penImg) return; const a = TK.b || 'fatih'; penCam.dataset.bina = a; if (!penImg.src.includes(`bina-${a}.`)) penImg.src = `img/bina-${a}.webp`; };
+const penAyarla = () => { if (!penImg) return; const a = 'fatih'; penCam.dataset.bina = a; if (!penImg.src.includes(`bina-${a}.`)) penImg.src = `img/bina-${a}.webp`; };
 const kam = (A, B, k, kE = k, kU = k) => ({ x: mix(A.x, B.x, k), y: mix(A.y, B.y, k), z: mix(A.z, B.z, k), yaw: mix(A.yaw, B.yaw, k), el: mix(A.el, B.el, kE), u: Math.exp(mix(Math.log(A.u), Math.log(B.u), kU)), ox: mix(A.ox, B.ox, k), oy: mix(A.oy, B.oy, k) });
 const cerceve = ({ x, y, z, u, yaw, el, ox, oy }) => ({ x, y, z, u, yaw, el, ox, oy });
 // uzaktan (girişten) basılınca kamera önce yüksekten evin durağına süzülür, oradan pencereye dalar; iki hareket üst üste biner, arada durmaz
@@ -651,7 +651,7 @@ const katmanAyarla = () => {
   katman.style.visibility = TK.p > 0 ? 'visible' : 'hidden'; katman.inert = !(TK.p === 1 && TK.hedef === 1);
 };
 const tkBitti = () => {
-  if (TK.hedef === 1) { kal(); katmanAyarla(); zarCiz(); kok.classList.add('tk-ic'); ic.basaOdak(); return; }
+  if (TK.hedef === 1) { kal(); katmanAyarla(); zarCiz(); kok.classList.add('tk-ic'); location.href = tkAdres(TK.pid); return; }   // geçiş bitti: asıl sayfa /teknik açılır
   if (TK.b) ic.sifirla();   // binadan girişte sayfa, örtü küçülürken görünsün diye çıkışın başında değil burada Genel'e döner
   kok.classList.remove('tk-acik', 'tk-kilit'); ekran.scale.set(1, 1, 1); ekran.material.depthTest = true; ekran.renderOrder = 0; ekranCiz(); katmanAyarla(); zarCiz();
   const b = bolumu(TK.b || 'fatih')?.querySelector('.tk-ac'); b?.focus({ preventScroll: true });
@@ -664,13 +664,15 @@ function tkIlerle() {
 // pid: mahalledeki bir projenin "Teknik taraf" bağlantısından gelindiyse içeride o projenin sayfası açılır (yoksa Genel)
 // b: girilen binanın adı (proje bölümündeki bağlantı); yoksa evin penceresinden girilir. Geçiş yarıdayken yön değişirse yolu değişmez.
 const tkBinaBasla = (S, b) => { TK.S = S; TK.b = b; TK.w = 0; TK.sure = 2200; };
+const tkAdres = pid => new URL('teknik/' + (pid ? '#' + (pid === 'filmler' ? pid : 'proje-' + pid) : ''), document.baseURI).href;
 function tkAc(it = true, pid = null, b = null) {
   if (TK.hedef === 1 || !yer.length) return;
   if (!ic.projeMi(pid)) pid = null;
   if (!KAPI[b]) b = null;
-  if (it) { history.pushState({ tk: 1, p: pid, b }, '', location.pathname + '?teknik' + (pid ? '=' + pid : '')); TK.itti = true; }
+  TK.pid = pid; kur({ href: tkAdres(pid) });
   ust = null; ic.sifirla(pid); kok.classList.add('tk-acik', 'tk-kilit');
   if (TK.p === 0) { if (b) tkBinaBasla(anlik(), b); else { TK.b = null; tkBasla(anlik()); } }
+  if (it) history.replaceState(null, '', donusAdresi());   // geri tuşu evin (ya da binanın) önüne getirsin
   penAyarla(); if (TK.b) zarKur();
   TK.hedef = 1; TK.p0 = TK.p; TK.t0 = performance.now();
   if (azHareket) { TK.p = 1; katmanAyarla(); katman.style.opacity = 1; katman.animate({ opacity: [0, 1] }, { duration: 260 }); tkBitti(); }
@@ -686,8 +688,12 @@ function tkKapat(geri = true) {
   if (azHareket) { katman.animate({ opacity: [1, 0] }, { duration: 220 }).finished.then(() => { TK.p = 0; katman.style.opacity = 0; tkBitti(); Object.assign(gz, hd); kare(0); }); }
 }
 // .tk-ac: ilk ekrandaki ve evdeki düğme (Genel) ile proje bölümlerindeki "Teknik taraf" bağlantısı (data-proje: o projenin sayfası; kamera o binaya girer).
-// Bağlantının adresi (?teknik=sophram) betik yokken de aynı yere götürür; betik varken geçişle açılır.
-document.querySelectorAll('.tk-ac').forEach(b => b.addEventListener('click', e => { e.preventDefault(); const p = b.dataset.proje || null; tkAc(true, p, p && binasi(p) === b.closest('[data-durak]')?.dataset.durak ? binasi(p) : null); }));
+// Bağlantının adresi (teknik/) betik yokken, sahne hazır değilken ve yeni sekmede de aynı yere götürür; yoksa önce kamera geçişi oynar.
+document.querySelectorAll('.tk-ac').forEach(b => { const p = b.dataset.proje || null;
+  ['pointerenter', 'focus'].forEach(n => b.addEventListener(n, () => kur({ href: tkAdres(p) })));
+  b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || !yer.length) return; e.preventDefault(); tkAc(true, p, p && binasi(p) === b.closest('[data-durak]')?.dataset.durak ? binasi(p) : null); }); });
+// /teknik'ten geri gelince tarayıcı sayfayı kaldığı gibi (içeride) gösterir; kamera geçişi tersine oynayıp dışarı çıkar
+addEventListener('pageshow', e => { if (e.persisted && TK.hedef === 1) tkKapat(false); });
 document.querySelector('.tk-pencere').addEventListener('click', () => tkKapat());
 addEventListener('keydown', e => { if (e.key === 'Escape' && TK.hedef === 1) { e.preventDefault(); tkKapat(); } });
 history.scrollRestoration = 'manual';

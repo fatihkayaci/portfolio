@@ -13,8 +13,8 @@ const projeYol = id => '#proje-' + id;
 export const PROJE = [
   { id: 'sophram', ad: 'Sophram<i>.</i>', duz: 'Sophram', bina: 'sophram', c: '#3f8f68', i: '#6fc39a', durum: 'canlıda', durumSinif: 'canli',
     ne: 'Restoranın masası, mutfağı, kuryesi ve kasası tek sistemde.',
-    say: [['819', 'commit'], ['334', 'uç nokta'], ['1.495', 'test tanımı']],
-    sayB: [['819', 'commit'], ['334', 'uç nokta'], ['1.495', 'test tanımı'], ['78', 'migration'], ['6', 'SignalR hub']] },
+    say: [['890', 'commit'], ['364', 'uç nokta'], ['1.577', 'test tanımı']],
+    sayB: [['890', 'commit'], ['364', 'uç nokta'], ['1.577', 'test tanımı'], ['89', 'migration'], ['6', 'SignalR hub']] },
   { id: 'leyla', ad: 'Leyla Pektaş', duz: 'Leyla Pektaş', bina: 'leyla', c: '#edc9bd', i: '#edc9bd', durum: 'canlıda', durumSinif: 'canli',
     ne: 'Protez saç bakım ürünleri için vitrin, panel ve API.',
     say: [['364', 'commit'], ['323', 'uç nokta']], sayB: [['364', 'commit'], ['323', 'uç nokta'], ['335', 'test tanımı'], ['81', 'migration']], durumEk: 'gerçek ödeme' },
@@ -36,7 +36,7 @@ export const HARF = { s: 'sophram', l: 'leyla', b: 'borsa', y: 'sayda', t: 'tren
 // [ad, projeler (harf), kanıt, düzey]  a: en çok kullandıklarım, b: eskiden
 export const Y = {};
 [
-  ['C#', 'slbto', "Sophram'da 334, Leyla Pektaş'ta 323 uç nokta", 'a'],
+  ['C#', 'slbto', "Sophram'da 364, Leyla Pektaş'ta 323 uç nokta", 'a'],
   ['.NET, ASP.NET Core', 'slbto', 'Web API; Sophram .NET 9, ötekiler .NET 10', 'a'],
   ['REST API', 'slbto', "Learning Platform'da servisler birbirini senkron olarak REST ile çağırıyor"],
   ['JWT, refresh token', 'sl', "Token'ın yalnız özeti saklanıyor, her kullanımda yenileniyor"],
@@ -72,8 +72,8 @@ export const Y = {};
   ['Bunny CDN', 'sl', "Yüklenen görsel küçültülüp WebP'ye çevriliyor"],
   ['Git', 'slbyto', "Bütün projelerim Git'te"],
   ['Microsoft Azure', '', "Sophram'ı bir dönem Azure'da yayınladım, sonra kendi sunucuma aldım", 'b'],
-  ['xUnit', 'slt', "Sophram'da 1.495, Leyla Pektaş'ta 335 test tanımı"],
-  ['FluentValidation', 'st', "Sophram'da 107 doğrulayıcı"],
+  ['xUnit', 'slt', "Sophram'da 1.577, Leyla Pektaş'ta 335 test tanımı"],
+  ['FluentValidation', 'st', "Sophram'da 120'den fazla doğrulayıcı"],
   ['AAA kalıbı', ''],
   ['Moq', '', 'Kullandım, sonra testlerden kaldırdım', 'b'],
   ['React', 'slbt', "Sophram'da her rolün kendi ekranı: garson, mutfak, kasa, kurye", 'a'],
@@ -159,7 +159,7 @@ ${KUCUK.includes(p.id) ? '' : `<img class="k-bina" src="img/bina-${p.bina}.webp"
 const durus = surum => `<header class="durus">
  <h1 class="ark">Sıfırdan canlıya ürün çıkarıp ayakta tutarım.</h1>
  <div class="sayilar">
-  <div><b>1.407</b><span>commit</span></div>
+  <div><b>1.478</b><span>commit</span></div>
   <div><b>6</b><span>proje</span></div>
   ${surum === 'b' ? '' : '<div><b>55</b><span>yetkinlik</span></div>'}
   <div class="odeme"><b>Leyla Pektaş</b><span>canlıda gerçek ödeme alan e-ticaret</span></div>

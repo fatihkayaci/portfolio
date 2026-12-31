@@ -1,5 +1,5 @@
 // Teknik taraf: proje sayfası. Karoya basınca aynı kabuğun içinde açılır (pano.js çağırır).
-// Sophram tam sayfa: baş, künye, 9 karar (yerinde açılır; kodu olan kararda kesit yanında), "Koddan".
+// Sophram tam sayfa: baş, künye, 12 karar (yerinde açılır; kodu olan kararda kesit yanında), "Koddan".
 // Öbür projeler sade: baş, künye ve eldeki kod kesitleri ("Koddan", kararlarla aynı alt alta satırlar).
 // Kaynaklar: kararların metni taslak-karar.js (s1–s7), soru başlıkları teknik-sophram.html, künye ve özet taslak-duvar.js,
 // kod kesitleri taslak-kanit.js (depolardan birebir; atlanan yerler "…"). Gizlilik: deploy.yml'deki yedek yolu ve
@@ -71,8 +71,8 @@ docker compose pull api frontend
 docker compose up -d --no-build`]] },
 
   // kararlara bağlanmayanlar: "Koddan"
-  xunit: { p: 'sophram', ad: 'xUnit', alt: '1.495 test tanımından dördü',
-    ne: '1.495 test tanımından dördü: iki garson aynı anda aynı siparişe eklerse yeniden deneme satırı çiftliyor mu, diğerinin eklemesini eziyor mu?',
+  xunit: { p: 'sophram', ad: 'xUnit', alt: '1.577 test tanımından dördü',
+    ne: '1.577 test tanımından dördü: iki garson aynı anda aynı siparişe eklerse yeniden deneme satırı çiftliyor mu, diğerinin eklemesini eziyor mu?',
     parca: [['liste', 'Backend/RestaurantBill.Application.Tests/Features/Orders/ConcurrencyRetryTests.cs', [
       'AddLines_ConflictWithConcurrentAdd_RetriesAndKeepsBothWithoutDuplicates',
       'AddProduct_ConflictWithConcurrentAdd_RetriesAndSucceeds',
@@ -86,15 +86,15 @@ Assert.Equal(1, Assert.Single(items, i => i.ProductId == _suId).Quantity);  // d
 Assert.Equal(2 * 15m + 10m, await StoredTotalAsync());
 Assert.Equal(1, cashier.OrdersChangedCount); // bildirim yalnızca başarılı kayıttan sonra, bir kez`]] },
 
-  migration: { p: 'sophram', ad: 'EF Core, migration', alt: '78 migration’ın en son on ikisi',
-    ne: '78 migration\'ın en son on ikisi, dosya adlarından. Soldaki tarih migration\'ın oluşturulduğu gün.',
+  migration: { p: 'sophram', ad: 'EF Core, migration', alt: '89 migration’ın en son on ikisi',
+    ne: '89 migration\'ın en son on ikisi, dosya adlarından. Soldaki tarih migration\'ın oluşturulduğu gün.',
     parca: [['liste', 'Backend/RestaurantBill.Persistence/Migrations/', [
-      ['16 Ara', 'AddStaffMessaging'], ['7 Ara', 'AddMenuChangeRequests'], ['7 Ara', 'AddKitchenPermissions'], ['6 Ara', 'AddInquiries'], ['6 Ara', 'AddStock'],
-      ['3 Ara', 'AddDeliveryTrackingCode'], ['3 Ara', 'AddPhoneOrders'], ['2 Ara', 'AddFinanceRecurring'], ['2 Ara', 'AddFinanceEntries'], ['2 Ara', 'AddIbanPaymentNotes'],
-      ['2 Ara', 'AddCategoryImage'], ['1 Ara', 'AddPlatformPanel'], ['…', 've 66 migration daha']]]] },
+      ['29 Ara', 'AddEmailTemplates'], ['27 Ara', 'AddDemoSampleTracking'], ['27 Ara', 'AddMembershipCodes'], ['27 Ara', 'AddDemoAccounts'], ['22 Ara', 'AddTermsAcceptance'],
+      ['22 Ara', 'AddDeliveryFailure'], ['22 Ara', 'AddKitchenCancelAndDefaultPrep'], ['22 Ara', 'AddPaymentRefunds'], ['22 Ara', 'AddProcessedRequests'], ['22 Ara', 'KeepHistoryOnTableAndRegisterDelete'],
+      ['22 Ara', 'AddPaidKitchenItems'], ['16 Ara', 'AddStaffMessaging'], ['…', 've 77 migration daha']]]] },
 
-  dogrulama: { p: 'sophram', ad: 'FluentValidation', alt: '107 doğrulayıcı, tek davranış',
-    ne: 'Her komut işleyiciye varmadan MediatR hattında doğrulayıcılardan geçiyor. Sophram\'da 107 doğrulayıcı bu tek davranışla çalışıyor.',
+  dogrulama: { p: 'sophram', ad: 'FluentValidation', alt: '120’den fazla doğrulayıcı, tek davranış',
+    ne: 'Her komut işleyiciye varmadan MediatR hattında doğrulayıcılardan geçiyor. Sophram\'da 120\'den fazla doğrulayıcı bu tek davranışla çalışıyor.',
     parca: [['kod', 'Backend/RestaurantBill.Application/Behaviors/ValidationBehavior.cs', String.raw`public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
 {
     if (_validators.Any())
@@ -301,7 +301,7 @@ function smtp_send(array $cfg, string $from, string $to, string $message): ?stri
 const SAYFA = {
   sophram: {
     ozet: 'Kendi ürünüm: restoranda sipariş, mutfak, kasa ve paket servisi tek sistemde, birden çok şube tek hesaptan.',
-    say: [['819', 'commit'], ['334', 'uç nokta'], ['1.495', 'test tanımı'], ['78', 'migration'], ['53', 'tablo'], ['6', 'SignalR hub']],
+    say: [['890', 'commit'], ['364', 'uç nokta'], ['1.577', 'test tanımı'], ['89', 'migration'], ['59', 'tablo'], ['6', 'SignalR hub']],
     kunye: [['Sunucu', '.NET 9, ASP.NET Core, MediatR, SignalR'], ['Arayüz', 'React 19, TypeScript, Vite, Tailwind'], ['Veri', 'PostgreSQL 16, EF Core'], ['Yayın', 'Docker Compose, GitHub Actions, nginx']],
     giris: 'Her biri gerçek bir sorundan çıktı.',
     // soru: teknik-sophram.html; dert, sec, yol, neden: taslak-karar.js (s1–s7); kod: K'deki kesitler
@@ -362,6 +362,25 @@ const SAYFA = {
           ['Yeniden bağlanınca listeyi baştan çekmek', 1, 'Bağlantı gelir gelmez tek istek yetiyor. Bedeli, az şey değişse de listenin tamamını okumak.']],
         yol: 'Bağlantı kopunca ekran bunu söylüyor ve sunucuya yeniden bağlanmayı deniyor: hemen, sonra seyrekleşerek, en sonunda 15 saniyede bir. Bağlanınca denemeyi bırakıyor ve veritabanındaki güncel listeyi çekiyor. Mutfak, kasa, garson ve yönetici ekranları aynı şekilde çalışıyor.',
         neden: 'Bağlantının geri gelmesi kaçan sinyali geri getirmiyor. Ekran neyi kaçırdığını bilmiyor, listenin tamamını aldığı için bilmesi de gerekmiyor. Bağlantının geldiğini ilk ekranın kendisi fark ettiği için ne aşçının yenilemesi ne de sunucunun ayrıca haber vermesi gerekiyor.' },
+      { id: 'k10', soru: 'Hesabın yarısı ödenince KDV hangi üründen yazılıyor?',
+        dert: 'Masanın hesabı 1.000 lira: 700 lirası %10, 300 lirası %20 KDV’li. Masadan biri “500 lirasını buradan al” diyor. Hangi ürünleri ödediği belli değil, ama her ödemenin yanına KDV’si de yazılıyor; KDV raporu bu kayıtlardan çıkıyor.',
+        sec: [['Hepsini tek orana yazmak', 0, 'Hesap tamamen kapanınca toplam tutardı, ama arada bakılan rapor KDV’yi fazla ya da eksik gösterirdi.'],
+          ['Hesaptaki paylarına göre bölmek', 1, 'Rapor her ödemede masada ne varsa ona uyuyor. Bedeli, tek ödeme için oran başına ayrı kayıt.']],
+        yol: 'Sunucu hesabın ne kadarının hangi oranda olduğuna bakıyor ve ödemeyi aynı payla bölüyor: 500 liranın 350 lirası %10’a, 150 lirası %20’ye yazılıyor. Kuruş farkı payı en büyük olana ekleniyor. Kasiyer ürünleri seçerek öderse bölmeye gerek kalmıyor, çünkü oran üründen belli.',
+        neden: 'Müşteri için fark yok, iki durumda da 500 lira ödüyor; fark restoranın raporunda. Son ödeme, her oranda daha önce yazılanı düşerek alınıyor. Hesap kaç parçada ödenirse ödensin KDV’si ürünlerinkiyle aynı çıkıyor.' },
+      { id: 'k11', soru: 'QR’dan gelen sipariş neden doğrudan mutfağa düşmüyor?',
+        dert: 'Müşteri masadaki QR kodu okutup telefonundan sipariş veriyor. Siparişi gönderenin gerçekten o masada oturduğu yalnız koda bakarak bilinemez; doğrudan mutfağa düşseydi sahte bir siparişin yemeği de yapılmaya başlanırdı.',
+        sec: [['Siparişi doğrudan mutfağa göndermek', 0, 'Daha hızlı olurdu, ama yemek kimse kontrol etmeden ocağa girerdi.'],
+          ['Önce garsona onaylatmak', 1, 'Mutfağa yalnız kontrol edilmiş sipariş gidiyor. Bedeli, garson bakana kadar beklemek.']],
+        yol: 'QR’dan gelen sipariş önce bir istek olarak garsonun ekranına düşüyor. Garson onaylarsa masanın hesabına ekleniyor ve mutfağa gidiyor. Onaylamazsa nedenini yazabiliyor, müşteri de telefonunda görüyor. Bir masadan gelen istekler onaylanmadan birikirse yenisi alınmıyor; personel isterse o masanın QR siparişini tamamen kapatabiliyor.',
+        neden: 'Mutfak yemek yaparken her sipariş için birine soramaz. Kontrol, mutfaktan önce, masayı gören kişide olmalı.' },
+      { id: 'k12', soru: 'İki garson aynı anda satarsa stok nasıl doğru kalıyor?',
+        dert: 'Stokta 10 köfte var. Ayşe 2 köfte satıyor, Mehmet aynı anda 3 köfte. İkisi de 10 görüyor; Ayşe 8 yazıyor, Mehmet onun üstüne 7. Oysa 5 kalmalıydı.',
+        sec: [['Satmadan hemen önce stoka bir daha bakmak', 0, 'Çoğu zaman yeterdi, ama bakmakla yazmak arasında yine başkası satabilir.'],
+          ['Garsona “stok değişti, tekrar dene” demek', 0, 'Stok doğru kalırdı, ama garsona yoğun saatte fazladan bir adım çıkardı.'],
+          ['Sistemin kendisinin yeniden denemesi', 1, 'Garson hiçbir şey fark etmiyor. Bedeli, yoğun anda kaydın çok kısa gecikebilmesi.']],
+        yol: 'Kayıt sırasında xmin’e bakılıyor. Satır arada değiştiyse yazılmıyor; sunucu son stoku okuyup satışı onun üstünden düşüyor ve yeniden deniyor. Mehmet’in 3 köftesi 10’dan değil 8’den düşüyor, 5 kalıyor. Stok satışı durdurmuyor: malzeme bitince ürün “Tükendi” oluyor, sayı eksiye inerse sayım ya da alış girilmemiş demek.',
+        neden: 'Mehmet’in ne satmak istediği belli, yalnız gördüğü sayı eski. Bunu ona sormak fazladan bir adım olurdu; sistem onun yerine deneyebilir.' },
     ],
     koddan: ['xunit', 'migration', 'dogrulama'] },
   leyla: {
@@ -402,34 +421,34 @@ const SAYFA = {
 ],
     koddan: [] },
   borsa: {
-    ozet: 'Lotların hangi kurumdan çıkıp hangisine girdiğini gün gün gösteren panel. CyfTech ile geliştiriyoruz; veri toplayıcı, veritabanı ve yayın tarafı benim.',
+    ozet: 'Kurumların takas hareketlerini gün gün gösteren üyelikli panel. CyfTech ekibiyle geliştiriyoruz; arayüzden veritabanına ve yayına kadar her aşamasında yer alıyorum.',
     kunye: [['Sunucu', '.NET 10 Minimal API, ayrı veri toplayıcı'], ['Arayüz', 'Next.js 16, Chart.js'], ['Veri', 'PostgreSQL 17, düz SQL'], ['Yayın', 'Docker Compose, Caddy']],
     giris: 'Hepsi büyüyen verinin çıkardığı sorular.',
   karar: [
   { id: 'b1', soru: 'Bir hisse sayfası neden yarım dakikada açılıyordu?', kod: ['indeks'],
     dert: 'Takas tablosu tarihe göre dizili. Tek bir hissenin satırları diskte binlerce sayfaya dağılıyordu; ilk kez açılan bir hisse sayfası yarım dakikayı bulabiliyordu.',
     sec: [['Hisse ve tarihe göre düz indeks (eski hâli)', 0], ['Gereken alanları da içinde taşıyan kapsayan indeks', 1]],
-    yol: 'Takas ve günlük alım satım tablolarına, hisseye göre sıralı ve okunacak değerleri de içeren birer indeks kurdum, eskilerini kaldırdım. Aynı sayfa artık en geç 1,4 saniyede açılıyor.',
+    yol: 'Takas ve günlük alım satım tablolarına, hisseye göre sıralı ve okunacak değerleri de içeren birer indeks kurduk, eskilerini kaldırdık. Aynı sayfa artık en geç 1,4 saniyede açılıyor.',
     neden: 'Düz indeks satırın yerini söylüyor ama değer için yine tabloya gitmek gerekiyordu. Kapsayan indekste değer indeksin içinde, sıralı okunuyor.' },
-  { id: 'b2', soru: 'Kim topladı, kim boşalttı: bunu ne zaman hesaplıyorum?',
+  { id: 'b2', soru: 'Kim topladı, kim boşalttı: bunu ne zaman hesaplıyoruz?',
     dert: 'Panelin asıl sorusu iki gün arasındaki lot farkı. Bazı ekranlar bunu her istekte baştan hesaplıyor, bazıları kaynaktan gelen hazır fark alanını topluyordu. O alan bir günlük farka eşit çıkmadı.',
     sec: [['Kaynağın hazır fark alanını kullanmak', 0], ['Farkı her istekte yeniden hesaplamak', 0], ['Farkı önceden hesaplayıp ayrı tabloda tutmak', 1]],
-    yol: 'Farkı veri toplayıcı hesaplatıyor, sonuç ayrı bir tabloya yazılıyor; panel oradan okuyor. Her günün hangi veriyle hesaplandığını da saklıyorum. Yeni gün gelince ya da eksik bir gün tamamlanınca yalnızca etkilenen günler yeniden hesaplanıyor.',
+    yol: 'Farkı veri toplayıcı hesaplatıyor, sonuç ayrı bir tabloya yazılıyor; panel oradan okuyor. Her günün hangi veriyle hesaplandığını da saklıyoruz. Yeni gün gelince ya da eksik bir gün tamamlanınca yalnızca etkilenen günler yeniden hesaplanıyor.',
     neden: 'Kural tek yerde duruyor; akış, piyasa ve dikkat çekenler ekranları aynı farkı gösteriyor.' },
   { id: 'b3', soru: 'Listede olmayan hisse sıfır mı demek?',
-    dert: 'Büyük bir kurumun portföyü kaynaktan her zaman tek seferde tam gelmiyor. Eksik hisseyi sıfır saysam, kurum elindekinin hepsini satmış gibi görünürdü.',
+    dert: 'Büyük bir kurumun portföyü kaynaktan her zaman tek seferde tam gelmiyor. Eksik hisseyi sıfır saysak, kurum elindekinin hepsini satmış gibi görünürdü.',
     sec: [['Gelmeyen hisseyi sıfır saymak', 0], ['Portföy tam değilse “bilinmiyor” demek', 1]],
-    yol: 'Portföy yarım geldiyse eksik hisseleri tamamlayacak yeni bir iş sıraya giriyor. Gelmeyen hisseyi yalnızca o günün portföyü eksiksizse sıfır sayıyorum; değilse o kurum için fark yazmıyorum.',
+    yol: 'Portföy yarım geldiyse eksik hisseleri tamamlayacak yeni bir iş sıraya giriyor. Gelmeyen hisseyi yalnızca o günün portföyü eksiksizse sıfır sayıyoruz; değilse o kurum için fark yazmıyoruz.',
     neden: 'Yanlış bir satış göstermektense o satırı hiç göstermemek daha doğru.' },
   { id: 'b4', soru: 'İş kuyruğu neden veritabanında?', kod: ['kuyruk'],
     dert: "2020'den bugüne her kurumun her günü ayrı bir iş. Kaynağın istek sınırı var, hepsi bir anda çekilemiyor; süreç yarıda kapanırsa nerede kaldığını bilmesi gerekiyor.",
     sec: null,
     yol: "Her iş PostgreSQL'de bir satır. İşçiler aynı satırı kapmadan iş alıyor; önce yeni günler, sonra geçmiş geliyor. Hata alan iş her seferinde biraz daha uzun bekleyip yeniden deneniyor, yarıda kalan iş 10 dakika sonra sıraya dönüyor. Bütün işçiler aynı hız sınırından geçiyor.",
-    neden: 'Kalınan yer veriyle aynı veritabanında duruyor; ayrı bir kuyruk servisi çalıştırmam gerekmiyor.' },
+    neden: 'Kalınan yer veriyle aynı veritabanında duruyor; ayrı bir kuyruk servisi çalıştırmamız gerekmiyor.' },
   { id: 'b5', soru: 'Panel veriyi neden kaynağa sormuyor?',
     dert: 'İlk sürüm PHP idi. Hisse sayfası açılırken veri önbellekte yoksa kaynağa soruluyordu; sayfa kaynağın cevabını bekliyordu.',
     sec: [['Sayfa açılırken kaynağa sormak, cevabı dosyada saklamak (eski hâli)', 0], ['Veriyi ayrı bir programla toplamak, paneli veritabanından okutmak', 1]],
-    yol: 'Veri toplayıcıyı API’den ayrı bir .NET programı yaptım; sunucuda kendi konteynerinde, kendi bellek sınırıyla çalışıyor. Saat başı son günlerin eksiğine bakıyor, bulduğunu veritabanına yazıyor. Panel piyasa verisini yalnızca oradan okuyor.',
+    yol: 'Veri toplayıcıyı API’den ayrı bir .NET programı yaptık; sunucuda kendi konteynerinde, kendi bellek sınırıyla çalışıyor. Saat başı son günlerin eksiğine bakıyor, bulduğunu veritabanına yazıyor. Panel piyasa verisini yalnızca oradan okuyor.',
     neden: 'Sayfanın açılması kaynağın hızına ve istek sınırına bağlı kalmıyor.' },
 ],
     koddan: [] },
@@ -578,6 +597,6 @@ export function bodrumHTML(p, sn) {
 ${olcu(ilk)}<div class="dugme"><a class="btn tumu" href="#detay">Tüm teknik detaylar</a><a class="tekfilm" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle</a></div>
 <div class="tum" id="detay">
 ${olcu(kalan)}<dl class="kunye">${s.kunye.map(([a, d]) => `<dt>${a}</dt><dd>${d}</dd>`).join('')}</dl>
-${s.karar ? `<h3>Kararlar</h3>\n<div class="kararlar">\n${s.karar.map(k => uzun(k.soru, k.kod ? 'kodu da var' : '', kararAc(k, p, '../'))).join('\n')}\n</div>\n${DEVAM}\n` : ''}${s.koddan.length ? `<h3>Koddan</h3>\n<div class="koddan">\n${s.koddan.map(id => uzun(K[id].ad, K[id].alt, `<p>${K[id].ne}</p>${kesitler([id])}`)).join('\n')}\n</div>\n` : ''}<div class="dugme"><a class="btn iki" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle (${sn} saniye)</a><a href="../?teknik">Bütün projelerin teknik tarafı</a></div>
+${s.karar ? `<h3>Kararlar</h3>\n<div class="kararlar">\n${s.karar.map(k => uzun(k.soru, k.kod ? 'kodu da var' : '', kararAc(k, p, '../'))).join('\n')}\n</div>\n${DEVAM}\n` : ''}${s.koddan.length ? `<h3>Koddan</h3>\n<div class="koddan">\n${s.koddan.map(id => uzun(K[id].ad, K[id].alt, `<p>${K[id].ne}</p>${kesitler([id])}`)).join('\n')}\n</div>\n` : ''}<div class="dugme"><a class="btn iki" href="../film/neyle.html?bolum=${p.id}" data-film="teknik">Teknik filmi izle (${sn} saniye)</a><a href="../teknik/">Bütün projelerin teknik tarafı</a></div>
 </div>`;
 }
